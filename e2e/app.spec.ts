@@ -9,14 +9,13 @@ async function upload(page: Page, file = faceFile) {
   await expect(page.getByText('사진 준비 완료')).toBeVisible();
 }
 async function analyze(page: Page) { await page.getByRole('button', { name: '내 동물상 분석하기' }).click(); }
-async function generatedImage(page: Page, mode: 'blank' | 'multiple' | 'tilted') {
+async function generatedImage(page: Page, mode: 'blank' | 'tilted') {
   const base64 = await page.evaluate(async (mode) => {
     const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 1200;
     const ctx = canvas.getContext('2d')!; ctx.fillStyle = '#f0e7f5'; ctx.fillRect(0, 0, 1200, 1200);
     if (mode !== 'blank') {
       const image = new Image(); image.src = './characters/female/cat.png'; await image.decode();
-      if (mode === 'multiple') { ctx.drawImage(image, 0, 200, 600, 800); ctx.drawImage(image, 600, 200, 600, 800); }
-      else { ctx.translate(600, 600); ctx.rotate(18 * Math.PI / 180); ctx.drawImage(image, -390, -520, 780, 1040); }
+      ctx.translate(600, 600); ctx.rotate(18 * Math.PI / 180); ctx.drawImage(image, -390, -520, 780, 1040);
     }
     return canvas.toDataURL('image/png').split(',')[1];
   }, mode);
@@ -113,10 +112,68 @@ test('no-face photo gives guidance without inventing a result', async ({ page })
   await expect(page.getByTestId('result-panel')).toHaveCount(0);
 });
 
-test('multiple faces require a one-person photo', async ({ page }) => {
+/** A group photo made of the bundled portraits, in rows of five. */
+async function groupImage(page: Page, people: string[]) {
+  const base64 = await page.evaluate(async (people) => {
+    const rows = Math.ceil(people.length / 5), columns = Math.min(5, people.length), size = 256;
+    const canvas = document.createElement('canvas'); canvas.width = columns * size; canvas.height = rows * size * 4 / 3;
+    for (const [i, person] of people.entries()) { const image = new Image(); image.src = `./characters/${person}.png`; await image.decode(); canvas.getContext('2d')!.drawImage(image, i % 5 * size, Math.floor(i / 5) * size * 4 / 3, size, size * 4 / 3); }
+    return canvas.toDataURL('image/png').split(',')[1];
+  }, people);
+  await page.locator('#photo-upload').setInputFiles({ name: 'group.png', mimeType: 'image/png', buffer: Buffer.from(base64, 'base64') });
+  await expect(page.getByText('사진 준비 완료')).toBeVisible();
+}
+
+test('every person in a group photo gets their own result, gender and image', async ({ page }) => {
+  const pageErrors: string[] = []; page.on('pageerror', (error) => pageErrors.push(error.message));
   await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
-  await generatedImage(page, 'multiple'); await analyze(page);
-  await expect(page.getByRole('alert')).toContainText('여러 얼굴');
+  await groupImage(page, ['female/tiger', 'male/deer', 'female/wolf', 'male/horse', 'female/quokka']); await analyze(page);
+  await expect(page.getByTestId('face-scan')).toContainText('5명');
+  const result = page.getByTestId('result-panel'), people = result.locator('.people-picker button');
+  await expect(people).toHaveCount(5);
+  await expect(people.first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(result.locator('.result-topline')).toContainText('5명의 분위기');
+  await expect(result.locator('.result-copy h3')).toContainText('1번 얼굴상은');
+  expect(new Set(await people.locator('img').evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src))).size).toBe(5);
+  const measured = new Set<string>();
+  for (let i = 0; i < 5; i++) {
+    await people.nth(i).click();
+    const animal = (await people.nth(i).locator('strong').innerText()).split(' ').at(-1)!;
+    await expect(result.locator('.result-copy h3')).toContainText(`${i + 1}번 얼굴상은`); await expect(result.locator('.result-copy h3')).toContainText(animal);
+    await expect(result.locator('#share-heading')).toContainText(animal);
+    measured.add(await result.locator('.measurements dl').innerText());
+  }
+  expect(measured.size).toBe(5);
+  await people.nth(1).click();
+  await result.getByRole('radio', { name: '남자', exact: true }).click();
+  await expect(result.locator('.eyebrow')).toContainText('남자 캐릭터');
+  await people.nth(0).click(); await expect(result.locator('.eyebrow')).toContainText('여자 캐릭터');
+  await people.nth(1).click(); await expect(result.locator('.eyebrow')).toContainText('남자 캐릭터');
+  await page.screenshot({ path: 'test-results/group-desktop.png', fullPage: true });
+  await page.getByRole('button', { name: '결과 이미지 만들기', exact: true }).click();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('dialog').getByRole('link', { name: '이미지 저장' }).click()]);
+  await download.saveAs('test-results/group-person-image.jpg');
+  await page.keyboard.press('Escape');
+  for (const width of [390, 320]) { await page.setViewportSize({ width, height: 844 }); expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width); if (width === 390) await result.screenshot({ path: 'test-results/group-mobile.png' }); }
+  await page.getByRole('button', { name: '다른 사진으로 다시하기' }).click();
+  await upload(page); await analyze(page);
+  await expect(result).toBeVisible(); await expect(people).toHaveCount(0);
+  await expect(result.locator('.result-copy h3')).toContainText('내 얼굴상은');
+  expect(pageErrors).toEqual([]);
+});
+
+test('ten small faces are all found', async ({ page }) => {
+  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
+  await groupImage(page, ['tiger', 'deer', 'wolf', 'quokka', 'horse'].flatMap((id) => [`female/${id}`, `male/${id}`])); await analyze(page);
+  await expect(page.locator('.people-picker button')).toHaveCount(10);
+});
+
+test('cancelling a group analysis leaves no result behind', async ({ page }) => {
+  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
+  await groupImage(page, ['female/tiger', 'male/deer', 'female/wolf', 'male/horse', 'female/quokka']); await analyze(page);
+  await page.getByRole('button', { name: '분석 취소' }).click();
+  await page.waitForTimeout(3000);
+  await expect(page.getByTestId('result-panel')).toHaveCount(0); await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
 test('tilted portrait is detected and roll correction is reported', async ({ page }) => {
@@ -458,7 +515,7 @@ test('animal marquee loops without a gap, pauses on hover and stays still for re
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('.animal-ticker').screenshot({ path: 'test-results/ticker-mobile.png' });
   await page.locator('.faq summary').click();
-  await expect(page.locator('.faq li')).toHaveCount(5);
+  await expect(page.locator('.faq li')).toHaveCount(6);
   await page.locator('.faq').screenshot({ path: 'test-results/faq-mobile.png' });
 });
 

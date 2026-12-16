@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { degrees, distance, measureFace, rotatePoint, safeRatio } from '../lib/geometry';
+import { degrees, distance, measureFace, rotatePoint, safeRatio, averageMeasurements, uprightFace } from '../lib/geometry';
 import { syntheticFace } from './fixtures';
 
 describe('geometry and roll correction', () => {
@@ -55,5 +55,32 @@ describe('geometry and roll correction', () => {
     expect(() => measureFace(Array.from({ length: 478 }, () => ({ x: 0, y: 0 })), 200, 300)).toThrow();
     const noWidth = syntheticFace(); noWidth[234] = noWidth[454];
     expect(() => measureFace(noWidth, 200, 300)).toThrow();
+  });
+});
+describe('turned heads and close-ups', () => {
+  /** The synthetic face with the cheeks further back than the middle, turned in space and seen by a flat camera. */
+  const turned = (yaw: number, pitch: number) => syntheticFace().map((point) => {
+    const x = point.x * 200 - 50, y = point.y * 300 - 70, z = Math.abs(x) * 0.8;
+    const side = x * Math.cos(yaw) + z * Math.sin(yaw), depth = -x * Math.sin(yaw) + z * Math.cos(yaw);
+    return { x: (side + 100) / 200, y: (y * Math.cos(pitch) - depth * Math.sin(pitch) + 150) / 300, z: (y * Math.sin(pitch) + depth * Math.cos(pitch)) / 200 };
+  });
+  it('measures the same proportions whichever way the head is turned', () => {
+    const front = measureFace(turned(0, 0), 200, 300);
+    for (const [yaw, pitch] of [[0.4, 0], [-0.4, 0], [0, 0.3], [0.3, -0.2]]) {
+      const side = measureFace(turned(yaw, pitch), 200, 300);
+      for (const key of ['eyeTilt', 'eyeAspect', 'faceAspect', 'jawRatio', 'mouthRatio', 'eyeSpacing'] as const) expect(side[key], key).toBeCloseTo(front[key], 6);
+    }
+    const flat = turned(0.4, 0).map(({ x, y }) => ({ x, y }));
+    expect(measureFace(flat, 200, 300).faceAspect).toBeGreaterThan(front.faceAspect * 1.05);
+  });
+  it('frames a tilted face upright and centred', () => {
+    const face = uprightFace(syntheticFace(), 200, 300);
+    expect(face.roll).toBeCloseTo(0); expect(face.size).toBeCloseTo(150);
+    expect(() => uprightFace([], 200, 300)).toThrow();
+  });
+  it('averages readings', () => {
+    const one = measureFace(syntheticFace(), 200, 300);
+    expect(averageMeasurements([one, { ...one, faceAspect: one.faceAspect + 0.2 }]).faceAspect).toBeCloseTo(one.faceAspect + 0.1);
+    expect(() => averageMeasurements([])).toThrow();
   });
 });

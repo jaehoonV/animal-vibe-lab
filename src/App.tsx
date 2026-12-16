@@ -7,24 +7,26 @@ import { ResultPanel } from './components/ResultPanel';
 import { Encyclopedia } from './components/Encyclopedia';
 import { HandoffResult } from './components/HandoffResult';
 import { prepareImage, type PreparedImage } from './lib/image';
-import { analyzeFace } from './lib/face-landmarker';
-import type { Measurements } from './lib/geometry';
+import { analyzeFaces, type FaceResult } from './lib/face-landmarker';
+import { faceThumbnail } from './lib/people';
 import { scoreAnimals } from './lib/scoring';
 import { runScanAnalysis, type ScanPhase } from './lib/analysis-session';
 import type { FaceScanData } from './lib/scan-geometry';
-import { faceBounds, type Box } from './lib/result-image';
 
 /** Identical copies side by side: the track moves by exactly one copy and repeats without a visible seam, even on very wide screens. */
 const TICKER_COPIES = [0, 1, 2, 3];
+
+/** Each person keeps their own character gender; everyone starts with the one chosen before the analysis. */
+interface Person extends FaceResult { gender: Gender; thumbnail: string }
 
 export default function App() {
   const [gender, setGender] = useState<Gender | null>(null);
   const [image, setImage] = useState<PreparedImage | null>(null);
   const [stage, setStage] = useState<AnalysisStage>('idle');
   const [error, setError] = useState<string | null>(null);
-  const [measurements, setMeasurements] = useState<Measurements | null>(null);
-  const [face, setFace] = useState<Box | null>(null);
-  const [scan, setScan] = useState<FaceScanData | null>(null);
+  const [people, setPeople] = useState<Person[] | null>(null);
+  const [selected, setSelected] = useState(0);
+  const [scan, setScan] = useState<FaceScanData[] | null>(null);
   const [scanPhase, setScanPhase] = useState<ScanPhase>('outline');
   const operation = useRef(0);
   const busy = useRef(false);
@@ -35,13 +37,18 @@ export default function App() {
     if (scrollFrame.current !== null) { cancelAnimationFrame(scrollFrame.current); scrollFrame.current = null; }
   };
   useEffect(() => () => { operation.current++; cancelPending(); }, []);
-  const scores = useMemo(() => measurements && gender ? scoreAnimals(measurements, gender) : null, [measurements, gender]);
-  const chooseGender = (next: Gender) => { if (!busy.current) { setGender(next); setError(null); } };
+  const results = useMemo(() => people?.map((person) => ({ ...person, scores: scoreAnimals(person.measurements, person.gender) })) ?? null, [people]);
+  const chooseGender = (next: Gender) => {
+    if (busy.current) return;
+    setGender(next); setError(null);
+    setPeople((current) => current?.map((person, index) => index === selected ? { ...person, gender: next } : person) ?? null);
+  };
+  const choosePerson = (index: number) => { if (people?.[index]) { setSelected(index); setGender(people[index].gender); } };
   const receiveFile = async (file: File) => {
     cancelPending();
     busy.current = true;
     const current = ++operation.current;
-    setStage('preparing'); setError(null); setMeasurements(null); setScan(null); setFace(null); setImage(null);
+    setStage('preparing'); setError(null); setPeople(null); setScan(null); setImage(null);
     try { const prepared = await prepareImage(file); if (current === operation.current) setImage(prepared); }
     catch (cause) { if (current === operation.current) setError(cause instanceof Error ? cause.message : '사진을 처리하지 못했어요. 다시 시도해 주세요.'); }
     finally { if (current === operation.current) { busy.current = false; setStage('idle'); } }
@@ -57,12 +64,12 @@ export default function App() {
     setStage('loading'); setError(null); setScan(null); setScanPhase('outline');
     try {
       const result = await runScanAnalysis(async (signal) => {
-        const detected = await analyzeFace(image.canvas, () => { if (current === operation.current) setStage('analyzing'); }, signal);
-        if (current === operation.current && !signal.aborted) { setScan(detected.scan); setFace(faceBounds(detected.scan.landmarks)); }
-        return detected.measurements;
+        const detected = await analyzeFaces(image.canvas, () => { if (current === operation.current) setStage('analyzing'); }, signal);
+        if (current === operation.current && !signal.aborted) setScan(detected.scans);
+        return detected.faces;
       }, { signal: controller.signal, onPhase: (phase) => { if (current === operation.current) setScanPhase(phase); } });
       if (current === operation.current) {
-        setMeasurements(result);
+        setSelected(0); setPeople(result.map((face) => ({ ...face, gender, thumbnail: faceThumbnail(image.canvas, face.box) })));
         scrollFrame.current = requestAnimationFrame(() => {
           scrollFrame.current = null;
           if (current === operation.current) document.getElementById('test')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -71,7 +78,7 @@ export default function App() {
     } catch (cause) { if (current === operation.current && !controller.signal.aborted) setError(cause instanceof Error ? cause.message : '분석하지 못했어요. 다른 사진으로 다시 시도해 주세요.'); }
     finally { if (current === operation.current) { analysisController.current = null; busy.current = false; setStage('idle'); setScan(null); } }
   };
-  const reset = () => { operation.current++; cancelPending(); setMeasurements(null); setImage(null); setScan(null); setFace(null); setError(null); setStage('idle'); busy.current = false; };
+  const reset = () => { operation.current++; cancelPending(); setPeople(null); setImage(null); setScan(null); setError(null); setStage('idle'); busy.current = false; };
 
   return <>
     <HandoffResult />
@@ -83,12 +90,12 @@ export default function App() {
         <div className="hero-visual" aria-label="고양이상 여자와 여우상 남자 캐릭터 예시"><div className="hero-orbit" /><div className="hero-star star-one">✳</div><div className="hero-star star-two">✦</div><div className="hero-caption">A little wild. A lot like you.</div><div className="hero-character hero-cat"><CharacterImage animal={getAnimal('cat')} gender="female" eager /><div className="hero-card-label"><div><span>도도한 눈빛, 반전 매력</span><strong>고양이상 <small>CAT TYPE</small></strong></div><span>🐈</span></div><span className="hero-card-chip">COOL & CHARMING</span></div><div className="hero-character hero-fox"><CharacterImage animal={getAnimal('fox')} gender="male" eager /><div className="hero-card-label"><div><span>숨길 수 없는 센스</span><strong>여우상 <small>FOX TYPE</small></strong></div><span>🦊</span></div></div><div className="floating-label"><span>✦</span> 나를 닮은 매력 발견!</div><span className="hero-bottom-label">{ANIMALS.length} ANIMALS. YOUR UNIQUE VIBE.</span></div>
       </section>
       <div className="animal-ticker" aria-label={`${ANIMALS.length}가지 동물상`}><div className="ticker-track">{TICKER_COPIES.map((copy) => <div className="ticker-group" key={copy} aria-hidden={copy > 0 || undefined}>{ANIMALS.map((animal) => <a href="#collection" key={animal.id} tabIndex={copy > 0 ? -1 : undefined}><span>{animal.emoji}</span>{animal.name}<span className="ticker-dot">✦</span></a>)}</div>)}</div></div>
-      <section id="test" className="test-section page-width section-anchor"><div className="section-heading"><div><span className="eyebrow">FIND YOUR ANIMAL VIBE</span><h2>{measurements ? '당신의 동물상 연구 결과' : '나의 동물상 찾기'}<span className="heading-dot">.</span></h2><p>{measurements ? '얼굴의 비율에서 발견한, 당신을 닮은 작은 힌트.' : '있는 그대로의 나, 어떤 동물의 분위기를 닮았을까요?'}</p></div><span className="local-badge"><span />100% 브라우저 분석</span></div>
-        {measurements && gender && scores && image ? <ResultPanel gender={gender} onGender={chooseGender} scores={scores} measurements={measurements} image={image} face={face} onReset={reset} /> : <UploadPanel gender={gender} onGender={chooseGender} image={image} onFile={receiveFile} onClear={reset} stage={stage} error={error} onAnalyze={runAnalysis} scan={scan} scanPhase={scanPhase} />}
+      <section id="test" className="test-section page-width section-anchor"><div className="section-heading"><div><span className="eyebrow">FIND YOUR ANIMAL VIBE</span><h2>{results ? '당신의 동물상 연구 결과' : '나의 동물상 찾기'}<span className="heading-dot">.</span></h2><p>{results ? '얼굴의 비율에서 발견한, 당신을 닮은 작은 힌트.' : '있는 그대로의 나, 어떤 동물의 분위기를 닮았을까요?'}</p></div><span className="local-badge"><span />100% 브라우저 분석</span></div>
+        {results && image ? <ResultPanel people={results} selected={selected} onSelect={choosePerson} onGender={chooseGender} image={image} onReset={reset} /> : <UploadPanel gender={gender} onGender={chooseGender} image={image} onFile={receiveFile} onClear={reset} stage={stage} error={error} onAnalyze={runAnalysis} scan={scan} scanPhase={scanPhase} />}
         <p className="fun-note"><Heart size={12} />나를 알아가는 가벼운 즐거움!</p>
       </section>
       <div className="page-width"><Encyclopedia gender={gender ?? 'female'} onGender={chooseGender} /></div>
-      <section id="how-it-works" className="how-section page-width section-anchor"><div className="section-heading"><div><span className="eyebrow">A LITTLE SCIENCE, A LITTLE FUN</span><h2>가볍게 즐기고, 안심하고 발견해요<span className="heading-dot">.</span></h2></div><span className="how-handnote">오직, 나를 위한 작은 실험 ↗</span></div><div className="how-grid"><article><span className="how-icon"><Fingerprint size={25} strokeWidth={1.4} /></span><span className="how-number">01 / PRIVATE</span><h3>사진은 당신 곁에만</h3><p>사진은 서버에 전송하거나 저장하지 않아요. 내 브라우저의 메모리에서만 처리하고, 다시하기나 창을 닫으면 사라져요.</p></article><article><span className="how-icon"><ScanFace size={25} strokeWidth={1.4} /></span><span className="how-number">02 / ON-DEVICE AI</span><h3>얼굴의 작은 힌트를 찾아요</h3><p>눈의 비율, 눈꼬리 각도, 얼굴 윤곽을 측정해요. 고개 기울기를 보정하고 {ANIMALS.length}가지 동물상 프로필과 비교해요.</p></article><article><span className="how-icon"><Sparkles size={25} strokeWidth={1.4} /></span><span className="how-number">03 / JUST FOR FUN</span><h3>정답보다, 새로운 즐거움</h3><p>당신을 하나의 유형으로 정할 수는 없죠. 조명과 표정에 따라 달라지는 결과를 가벼운 재미로 즐겨 주세요.</p></article></div><details className="faq"><summary>분석이 잘되지 않거나 결과가 달라져요<ChevronDown size={17} /></summary><ul><li>얼굴이 또렷하게 나온 정면 사진을 사용해 주세요.</li><li>한 명만 나온 JPG·PNG·WEBP 사진을 최대 15MB까지 지원합니다.</li><li>얼굴을 가리는 액세서리, 큰 옆모습, 강한 표정이나 조명은 측정에 영향을 줄 수 있어요.</li><li>사진 속 성별은 추정하지 않으며, 선택한 성별은 캐릭터와 소개 문구에 반영합니다.</li><li>두 성별에는 동일한 점수 기준을 적용합니다.</li></ul></details></section>
+      <section id="how-it-works" className="how-section page-width section-anchor"><div className="section-heading"><div><span className="eyebrow">A LITTLE SCIENCE, A LITTLE FUN</span><h2>가볍게 즐기고, 안심하고 발견해요<span className="heading-dot">.</span></h2></div><span className="how-handnote">오직, 나를 위한 작은 실험 ↗</span></div><div className="how-grid"><article><span className="how-icon"><Fingerprint size={25} strokeWidth={1.4} /></span><span className="how-number">01 / PRIVATE</span><h3>사진은 당신 곁에만</h3><p>사진은 서버에 전송하거나 저장하지 않아요. 내 브라우저의 메모리에서만 처리하고, 다시하기나 창을 닫으면 사라져요.</p></article><article><span className="how-icon"><ScanFace size={25} strokeWidth={1.4} /></span><span className="how-number">02 / ON-DEVICE AI</span><h3>얼굴의 작은 힌트를 찾아요</h3><p>눈의 비율, 눈꼬리 각도, 얼굴 윤곽을 측정해요. 고개의 기울기와 방향을 보정하고 {ANIMALS.length}가지 동물상 프로필과 비교해요.</p></article><article><span className="how-icon"><Sparkles size={25} strokeWidth={1.4} /></span><span className="how-number">03 / JUST FOR FUN</span><h3>정답보다, 새로운 즐거움</h3><p>당신을 하나의 유형으로 정할 수는 없죠. 조명과 표정에 따라 달라지는 결과를 가벼운 재미로 즐겨 주세요.</p></article></div><details className="faq"><summary>분석이 잘되지 않거나 결과가 달라져요<ChevronDown size={17} /></summary><ul><li>얼굴이 또렷하게 나온 정면 사진을 사용해 주세요.</li><li>여러 명이 나온 사진은 얼굴마다 따로 분석해요. 작거나 가려진 얼굴은 찾지 못할 수 있어요.</li><li>JPG·PNG·WEBP 사진을 최대 15MB까지 지원합니다.</li><li>얼굴을 가리는 액세서리, 큰 옆모습, 강한 표정이나 조명은 측정에 영향을 줄 수 있어요.</li><li>사진 속 성별은 추정하지 않으며, 선택한 성별은 캐릭터와 소개 문구에 반영합니다.</li><li>두 성별에는 동일한 점수 기준을 적용합니다.</li></ul></details></section>
     </main>
     <footer className="site-footer page-width"><a className="brand footer-brand" href="#"><PawPrint size={20} fill="currentColor" /><span>ANIMAL VIBE LAB</span></a><span>모든 얼굴에는, 저마다의 매력이 있으니까.</span><span>© {new Date().getFullYear()} ANIMAL VIBE LAB</span></footer>
   </>;

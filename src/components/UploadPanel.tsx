@@ -14,7 +14,7 @@ interface Props {
   gender: Gender | null; onGender: (gender: Gender) => void;
   image: PreparedImage | null; onFile: (file: File) => void; onClear: () => void;
   stage: AnalysisStage; error: string | null; onAnalyze: () => void;
-  scan: FaceScanData | null; scanPhase: ScanPhase;
+  scan: readonly FaceScanData[] | null; scanPhase: ScanPhase;
 }
 export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, error, onAnalyze, scan, scanPhase }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -34,7 +34,7 @@ export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, e
         <div className="step-label"><span>01</span> 캐릭터 성별을 골라 주세요</div>
         <p className="step-description">나와 닮은 캐릭터를 만나기 위한 첫 단계</p>
         <GenderSelector value={gender} onChange={onGender} disabled={busy} />
-        <div className="photo-tip"><ScanFace size={23} strokeWidth={1.4} /><div><strong>이런 사진이면 더 좋아요</strong><p>얼굴이 잘 보이는 밝은 정면 사진<br />안경과 마스크 없이, 한 명만 나오게</p></div></div>
+        <div className="photo-tip"><ScanFace size={23} strokeWidth={1.4} /><div><strong>이런 사진이면 더 좋아요</strong><p>얼굴이 잘 보이는 밝은 정면 사진<br />여러 명이면 한 명씩 결과를 볼 수 있어요</p></div></div>
       </div>
       <div className="photo-step">
         <div className="step-label"><span>02</span> 얼굴 사진을 올려 주세요</div>
