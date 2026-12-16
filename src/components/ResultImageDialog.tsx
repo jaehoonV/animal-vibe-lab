@@ -47,13 +47,13 @@ export function ResultImageDialog({ animal, gender, scores, photo, face, forInst
     if (!result || !autoSavePending.current || !saveLink.current) return;
     autoSavePending.current = false;
     saveLink.current.click();
-    setMessage('이미지를 자동으로 저장했어요. 저장되지 않았다면 이미지 저장을 눌러 주세요.');
+    setMessage('이미지를 자동으로 저장했어요.\n저장되지 않았다면 이미지 저장을 눌러 주세요.');
   }, [result]);
 
   const inApp = isInAppBrowser(navigator.userAgent);
   const shareable = result !== null && canShareFile(result.file);
-  const share = async () => { if (result && await shareFile(result.file) === 'failed') setMessage('공유 창을 열지 못했어요. 이미지를 저장한 뒤 올려 주세요.'); };
-  const saved = () => setMessage(inApp ? '저장되지 않았다면 위 이미지를 길게 눌러 저장해 주세요.' : '이미지를 저장했어요. 다운로드한 파일을 확인해 주세요.');
+  const share = async () => { if (result && await shareFile(result.file) === 'failed') setMessage('공유 창을 열지 못했어요.\n이미지를 저장한 뒤 올려 주세요.'); };
+  const saved = () => setMessage(inApp ? '저장되지 않았다면 위 이미지를 길게 눌러 저장해 주세요.' : '이미지를 저장했어요.\n다운로드한 파일을 확인해 주세요.');
   return <dialog ref={dialogRef} className="animal-dialog image-dialog" aria-labelledby="image-dialog-title" onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}>
     <div className="image-dialog-content">
       <button type="button" className="icon-button dialog-close" onClick={() => dialogRef.current?.close()} aria-label="결과 이미지 닫기"><X size={20} /></button>
@@ -62,17 +62,17 @@ export function ResultImageDialog({ animal, gender, scores, photo, face, forInst
       </div>
       <div className="image-dialog-copy">
         <h2 id="image-dialog-title">{forInstagram ? '인스타그램에 올리기' : '내 결과 이미지'}</h2>
-        {forInstagram && <p>인스타그램은 링크 대신 이미지로 올려요. {shareable ? '이미지 공유를 누르고 인스타그램을 골라 주세요.' : '이미지를 저장한 뒤 인스타그램 앱에서 올려 주세요.'}</p>}
+        {forInstagram && <p>{'인스타그램은 링크 대신 이미지로 올려요.\n'}{shareable ? '이미지 공유를 누르고 인스타그램을 골라 주세요.' : '이미지를 저장한 뒤 인스타그램 앱에서 올려 주세요.'}</p>}
         {photo && <label className="photo-toggle"><input type="checkbox" checked={includePhoto} onChange={(event) => setIncludePhoto(event.target.checked)} />내 사진 넣기</label>}
-        <p>{includePhoto ? '이미지를 받는 사람에게 내 사진이 보여요.' : '캐릭터만 들어간 이미지예요.'} 이미지는 이 기기에서만 만들어요.</p>
+        <p>{includePhoto ? '이미지를 받는 사람에게 내 사진이 보여요.' : '캐릭터만 들어간 이미지예요.'}{'\n이미지는 이 기기에서만 만들어요.'}</p>
         <div className="image-actions">
           {!result ? <button type="button" className="button button-primary" disabled><Download size={17} />이미지 저장</button>
-            : method === 'handoff' ? <a className="button button-primary" href={result.saveUrl}><ExternalLink size={17} />브라우저에서 이미지 저장</a>
+            : method === 'handoff' ? <a className="button button-primary" href={result.saveUrl}><Download size={17} />이미지 저장</a>
               : <a ref={saveLink} className="button button-primary" href={result.saveUrl} download={result.file.name} onClick={saved}><Download size={17} />이미지 저장</a>}
           {shareable && <button type="button" className="button button-light" onClick={share}><Share2 size={17} />이미지 공유</button>}
         </div>
         <p className="share-status" role="status">{message}</p>
-        {method === 'handoff' && <p>누르면 휴대폰 브라우저가 열리고 이미지가 자동으로 저장돼요.{includePhoto && ' 사진은 서버에 올리지 않고 링크에 담아 넘겨서, 휴대폰 브라우저 방문 기록에는 남을 수 있어요.'}</p>}
+        {method === 'handoff' && <p>휴대폰 브라우저가 열리면서 자동으로 저장돼요.{includePhoto && '\n사진은 서버에 올리지 않아요.\n휴대폰 브라우저 방문 기록에는 남을 수 있어요.'}</p>}
         {forInstagram && isPhone(navigator.userAgent) && <a className="instagram-open" href={appLink('instagram', 'https://www.instagram.com/', navigator.userAgent)}>저장했다면 인스타그램 열기<ExternalLink size={14} /></a>}
       </div>
     </div>

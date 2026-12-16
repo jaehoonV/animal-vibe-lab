@@ -4,7 +4,6 @@ import type { Gender } from '../data/animals';
 import type { PreparedImage } from '../lib/image';
 import { GenderSelector } from './GenderSelector';
 import { FaceScan } from './FaceScan';
-import { InAppNotice } from './InAppNotice';
 import type { FaceScanData } from '../lib/scan-geometry';
 import type { ScanPhase } from '../lib/analysis-session';
 
@@ -27,7 +26,6 @@ export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, e
     if (event.dataTransfer.files[0]) onFile(event.dataTransfer.files[0]);
   };
   return <div className="upload-panel" aria-busy={stage === 'preparing'}>
-    <InAppNotice>휴대폰 브라우저로 열면 이미지를 저장하고 공유하기 더 편해요.</InAppNotice>
     <div className="upload-grid">
       <div className="gender-step">
         <div className="step-label"><span>01</span> 캐릭터 성별을 골라 주세요</div>

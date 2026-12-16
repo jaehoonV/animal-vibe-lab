@@ -348,11 +348,11 @@ test('result image is made on request, with or without the photo, and can be sav
 
 test.describe('KakaoTalk in-app browser on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.1 (INAPP)' });
-  test('centres the gender check, offers another browser and falls back to copying for KakaoTalk', async ({ page, context, browser }) => {
+  test('centres the gender check, saves through the phone browser and falls back to copying for KakaoTalk', async ({ page, context, browser }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }); });
     await page.reload();
-    await expect(page.locator('.upload-panel').getByRole('link', { name: '다른 브라우저로 열기' })).toHaveAttribute('href', /^kakaotalk:\/\/web\/openExternal\?url=http/);
+    await expect(page.getByText('다른 브라우저로 열기')).toHaveCount(0);
     for (const width of [390, 320, 820]) {
       await page.setViewportSize({ width, height: 844 });
       for (const gender of ['남자', '여자']) {
@@ -379,7 +379,7 @@ test.describe('KakaoTalk in-app browser on a phone', () => {
     const facebook = share.locator('a', { hasText: '페이스북' });
     await expect(facebook).toHaveAttribute('href', /^intent:\/\/www\.facebook\.com\/.+package=com\.facebook\.katana;S\.browser_fallback_url=https/);
     await expect(facebook).not.toHaveAttribute('target', '_blank');
-    const save = dialog.getByRole('link', { name: '브라우저에서 이미지 저장' });
+    const save = dialog.getByRole('link', { name: '이미지 저장', exact: true });
     const href = (await save.getAttribute('href'))!;
     expect(href).toMatch(/^kakaotalk:\/\/web\/openExternal\?url=/); expect(href.length).toBeLessThan(60_000);
     await page.screenshot({ path: 'test-results/image-dialog-kakao.png' });
