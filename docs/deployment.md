@@ -9,9 +9,9 @@
 
 ## 최초 설정
 
-저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 선택합니다. 브랜치의 소스 파일을 직접 배포하는 방식 대신, 워크플로가 빌드한 `dist` 폴더만 배포합니다. 별도 API 키나 사용자 토큰을 저장소 Secrets에 등록할 필요가 없습니다.
+저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 선택합니다. 브랜치의 소스 파일을 직접 배포하는 방식 대신, 워크플로가 빌드한 `dist` 폴더만 배포합니다. 별도 사용자 토큰을 저장소 Secrets에 등록할 필요가 없습니다. 카카오톡 공유를 쓰려면 저장소 Variables에 `KAKAO_JS_KEY`를 추가하세요([설정 방법](sharing.md#카카오톡-공유-설정)).
 
-`main` 푸시와 Actions의 **Run workflow**가 배포를 시작합니다. Node.js 24 환경에서 `npm ci`, `npm run setup:assets`, `npm test`, `npm run typecheck`, `npm run build`를 순서대로 수행합니다. 빌드 작업에는 소스 읽기만 허용하고, 배포 작업에만 Pages 쓰기와 OIDC 권한을 부여합니다.
+`main` 푸시와 Actions의 **Run workflow**가 배포를 시작합니다. Node.js 24 환경에서 `npm ci`, `npm run setup:assets`, `npm test`, `npm run typecheck`, `npm run build`를 순서대로 수행하고, 하나라도 실패하면 배포하지 않습니다. 빌드 작업에는 소스 읽기만 허용하고, 배포 작업에만 Pages 쓰기와 OIDC 권한을 부여합니다.
 
 ## 경로와 파일
 
@@ -32,6 +32,6 @@ npm run test:browser
 
 배포 후에는 사이트 첫 화면·도감·남녀 전환·얼굴 사진 분석을 확인하세요. 사진은 서버로 보내지 않으며, 브라우저가 사이트의 정적 모델 파일을 내려받아 기기에서 분석합니다.
 
-로컬 개발 URL은 `http://127.0.0.1:5173/animal-vibe-lab/`입니다. 하위 경로를 바꾸면 Vite `base`와 Playwright `baseURL`을 함께 변경하세요.
+로컬 개발 URL은 `http://127.0.0.1:5173/animal-vibe-lab/`입니다. 하위 경로를 바꾸면 Vite `base`와 Playwright `baseURL`을 함께 변경하세요. 다른 호스트의 루트 경로로 배포할 때는 `npm run build -- --base=/`로 빌드 경로를 바꿀 수 있습니다. 정적 서버는 `.wasm`을 `application/wasm`으로 제공해야 합니다. 별도 클라이언트 라우터 없이 해시 링크로 화면 내에서 이동하므로 경로 재작성 설정은 필요하지 않습니다.
 
 공식 문서: [Vite의 GitHub Pages 배포](https://vite.dev/guide/static-deploy.html#github-pages), [GitHub Pages 사용자 지정 워크플로](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

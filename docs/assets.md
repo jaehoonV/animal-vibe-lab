@@ -25,6 +25,14 @@
 
 32개 경로에 각각 독립적인 인물·동물 PNG를 제공합니다. 말상·수달상의 추가 4장은 기존의 미형 유지 스타일에 맞춘 v4 확장입니다. `CharacterImage`의 `onError`는 손상 파일이나 로딩 실패에 대비해 유지합니다. 실패 시 동물 이름을 포함한 접근성 레이블, 동물 이모지와 성별 배지를 렌더링합니다. 성별을 바꾸면 새 경로를 시도하며 카드 비율은 유지됩니다. 이미지 교체 후 페이지 새로고침과 재빌드 시 반영됩니다.
 
+## 이미지 교체
+
+아래 경로의 PNG 파일을 바꾸고 다시 빌드합니다. 공유 카드에도 같은 이미지가 들어가므로 [공유 카드](sharing.md#sns-공유-카드)도 다시 만드세요.
+
+```text
+public/characters/{male,female}/{cat,fox,dog,rabbit,snake,owl,alpaca,hamster,leopard,bear,tiger,deer,wolf,quokka,horse,otter}.png
+```
+
 ## 도감 미리보기
 
 실제 프로덕션 빌드에서 캡처한 [남자 16종](previews/collection-male.png) · [여자 16종](previews/collection-female.png).
