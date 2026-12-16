@@ -116,6 +116,21 @@ export async function shareFile(file: File, nav: Navigator = navigator): Promise
   try { await nav.share({ files: [file] }); return 'shared'; } catch (cause) { return cause instanceof Error && cause.name === 'AbortError' ? 'cancelled' : 'failed'; }
 }
 
+const isAndroid = (userAgent: string): boolean => /Android/i.test(userAgent);
+export const isPhone = (userAgent: string): boolean => /Android|iPhone|iPad|iPod/i.test(userAgent);
+const ANDROID_APPS = { facebook: 'com.facebook.katana', threads: 'com.instagram.barcelona', x: 'com.twitter.android', instagram: 'com.instagram.android' };
+/** On Android, names the installed app to open and falls back to the web page without it. iPhones open apps from the https link itself. */
+export function appLink(service: keyof typeof ANDROID_APPS, url: string, userAgent: string): string {
+  if (!isAndroid(userAgent)) return url;
+  return `intent://${url.replace(/^https:\/\//, '')}#Intent;scheme=https;package=${ANDROID_APPS[service]};S.browser_fallback_url=${encodeURIComponent(url)};end`;
+}
+
+/** KakaoTalk saves only server files on Android and only data URLs on iPhones (Kakao DevTalk 146168). */
+export function saveMethod(userAgent: string): 'file' | 'data-url' | 'handoff' {
+  if (!/KAKAOTALK/i.test(userAgent)) return 'file';
+  return isAndroid(userAgent) ? 'handoff' : 'data-url';
+}
+
 /** Browsers inside apps often block downloads and the share sheet. */
 export const isInAppBrowser = (userAgent: string): boolean => /KAKAOTALK|Instagram|FBAN|FBAV|Barcelona|NAVER\(inapp|Line\//i.test(userAgent);
 export const kakaoExternalUrl = (userAgent: string, url: string): string | null => /KAKAOTALK/i.test(userAgent) ? `kakaotalk://web/openExternal?url=${encodeURIComponent(url)}` : null;

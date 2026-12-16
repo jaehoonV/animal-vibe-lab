@@ -348,7 +348,7 @@ test('result image is made on request, with or without the photo, and can be sav
 
 test.describe('KakaoTalk in-app browser on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.1 (INAPP)' });
-  test('centres the gender check, offers another browser and falls back to copying for KakaoTalk', async ({ page, context }) => {
+  test('centres the gender check, offers another browser and falls back to copying for KakaoTalk', async ({ page, context, browser }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }); });
     await page.reload();
@@ -376,9 +376,47 @@ test.describe('KakaoTalk in-app browser on a phone', () => {
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByRole('img')).toBeVisible();
     await expect(dialog.getByRole('button', { name: '이미지 공유' })).toHaveCount(0);
-    await expect(dialog.getByRole('link', { name: '다른 브라우저로 열기' })).toBeVisible();
+    const facebook = share.locator('a', { hasText: '페이스북' });
+    await expect(facebook).toHaveAttribute('href', /^intent:\/\/www\.facebook\.com\/.+package=com\.facebook\.katana;S\.browser_fallback_url=https/);
+    await expect(facebook).not.toHaveAttribute('target', '_blank');
+    const save = dialog.getByRole('link', { name: '브라우저에서 이미지 저장' });
+    const href = (await save.getAttribute('href'))!;
+    expect(href).toMatch(/^kakaotalk:\/\/web\/openExternal\?url=/); expect(href.length).toBeLessThan(60_000);
     await page.screenshot({ path: 'test-results/image-dialog-kakao.png' });
+
+    // What the phone's own browser receives: a fresh browser without any shared state.
+    const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' });
+    const received = await phone.newPage();
+    const requested: string[] = [];
+    received.on('request', (request) => requested.push(request.url().split('#')[0] + (request.postData() ?? '') + JSON.stringify(request.headers())));
+    await received.goto(new URL(href).searchParams.get('url')!);
+    const receivedDialog = received.getByRole('dialog');
+    await expect(receivedDialog.getByRole('img', { name: /결과 이미지/ })).toBeVisible();
+    await expect(receivedDialog.getByRole('checkbox', { name: '내 사진 넣기' })).toBeChecked();
+    expect(new URL(received.url()).hash).toBe('');
+    expect(requested.filter((entry) => entry.startsWith('http') && (entry.includes('_9j_') || entry.includes('result=')))).toEqual([]);
+    const [download] = await Promise.all([received.waitForEvent('download'), receivedDialog.getByRole('link', { name: '이미지 저장' }).click()]);
+    await download.saveAs('test-results/result-image-handoff.jpg');
+    await received.screenshot({ path: 'test-results/handoff-received.png' });
+    await received.reload();
+    await expect(received.locator('.upload-panel')).toBeVisible();
+    await expect(receivedDialog).toHaveCount(0);
+    await phone.close();
     await page.setViewportSize({ width: 320, height: 700 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
+});
+
+test('KakaoTalk on an iPhone saves through a data URL and links to Instagram', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 KAKAOTALK 25.9.1' });
+  const page = await context.newPage();
+  await page.goto(baseURL!);
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await upload(page); await analyze(page);
+  await page.getByRole('button', { name: '인스타그램' }).click();
+  const save = page.getByRole('dialog').getByRole('link', { name: '이미지 저장' });
+  await expect(save).toHaveAttribute('href', /^data:image\/jpeg;base64,/);
+  await expect(save).toHaveAttribute('download', /\.jpg$/);
+  await expect(page.getByRole('dialog').getByRole('link', { name: /인스타그램 열기/ })).toHaveAttribute('href', 'https://www.instagram.com/');
+  await context.close();
 });

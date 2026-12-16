@@ -53,6 +53,12 @@ SNS는 JavaScript를 실행하지 않고 메타 태그만 읽으므로, 빌드�
 
 카드 이미지는 `public/share-cards/`에 커밋합니다. 캐릭터 이미지나 동물 문구를 바꾸면 `npm run setup:share-cards`(Microsoft Edge 필요)로 다시 만들고, SNS 캐시가 갱신되도록 `src/lib/share.ts`의 `CARD_REVISION`을 올리세요. 사이트 주소가 바뀌면 같은 파일의 `SITE_URL`도 바꿔야 합니다.
 
+### 휴대폰 앱 안에서의 저장과 앱 연결
+
+카카오톡 안의 브라우저는 안드로이드에서 서버 파일만, 아이폰에서 data URL만 저장합니다([카카오 안내](https://devtalk.kakao.com/t/topic/146168)). 그래서 안드로이드 카카오톡에서는 `src/lib/handoff.ts`가 결과와 줄인 얼굴 사진을 URL의 `#` 뒤에 담아 휴대폰 브라우저로 넘깁니다. `#` 뒤의 내용은 서버 요청에 포함되지 않고 받은 즉시 주소창에서 지우지만, 휴대폰 브라우저의 방문 기록에는 남을 수 있습니다.
+
+페이스북·스레드·X는 안드로이드에서 `intent://` 링크로 설치된 앱을 지정해 열고, 앱이 없으면 웹으로 엽니다. 아이폰은 일반 https 링크를 앱이 이어받습니다.
+
 ### 카카오톡 공유 설정
 
 카카오톡 공유에는 카카오 JavaScript 키가 필요합니다. 키가 없으면 카카오톡 버튼은 기기의 공유 창을 열거나 링크를 복사합니다.
@@ -61,6 +67,8 @@ SNS는 JavaScript를 실행하지 않고 메타 태그만 읽으므로, 빌드�
 2. **[앱] > [플랫폼 키] > [JavaScript 키]** 의 JavaScript SDK 도메인에 `https://jaehoonv.github.io`를 등록합니다.
 3. **[앱] > [제품 링크 관리] > [웹 도메인]** 에도 같은 주소를 등록합니다.
 4. GitHub 저장소 **Settings > Secrets and variables > Actions > Variables**에 `KAKAO_JS_KEY`로 JavaScript 키를 추가하고 다시 배포합니다. 로컬에서는 `.env.local`에 `VITE_KAKAO_JS_KEY=키`를 넣고, 1·2번에 로컬 주소도 등록합니다.
+
+공유 메시지 아래의 앱 아이콘은 **[앱] > [일반] > [앱 기본 정보]** 에서 `docs/kakao-app-icon.png`(128×128)를 올려 설정합니다.
 
 JavaScript 키는 웹페이지에 공개되는 키이며 등록한 도메인에서만 동작합니다. REST API 키나 어드민 키는 넣지 마세요. 카카오 SDK는 카카오톡 버튼을 누를 때만 불러옵니다.
 

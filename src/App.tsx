@@ -5,6 +5,7 @@ import { CharacterImage } from './components/CharacterImage';
 import { UploadPanel, type AnalysisStage } from './components/UploadPanel';
 import { ResultPanel } from './components/ResultPanel';
 import { Encyclopedia } from './components/Encyclopedia';
+import { HandoffResult } from './components/HandoffResult';
 import { prepareImage, type PreparedImage } from './lib/image';
 import { analyzeFace } from './lib/face-landmarker';
 import type { Measurements } from './lib/geometry';
@@ -70,6 +71,7 @@ export default function App() {
   const reset = () => { operation.current++; cancelPending(); setMeasurements(null); setImage(null); setScan(null); setFace(null); setError(null); setStage('idle'); busy.current = false; };
 
   return <>
+    <HandoffResult />
     <a className="skip-link" href="#test">동물상 테스트로 건너뛰기</a>
     <header className="site-header"><div className="header-inner"><a className="brand" href="#" aria-label="Animal Vibe Lab 홈"><span className="brand-mark"><PawPrint size={23} fill="currentColor" strokeWidth={1.3} /></span><span>ANIMAL VIBE<span className="brand-lab">LAB</span></span></a><nav aria-label="주 메뉴"><a className="nav-test" href="#test">동물상 테스트</a><a href="#collection">동물상 도감</a><a href="#how-it-works">이용 안내</a></nav><span className="header-privacy"><span />사진 전송 없는, 프라이빗 AI</span><a className="header-cta" href="#test">내 동물상 찾기<ArrowUpRight size={16} /></a></div></header>
     <main>

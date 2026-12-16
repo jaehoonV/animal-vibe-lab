@@ -27,7 +27,7 @@ export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, e
     if (event.dataTransfer.files[0]) onFile(event.dataTransfer.files[0]);
   };
   return <div className="upload-panel" aria-busy={stage === 'preparing'}>
-    <InAppNotice>카카오톡 안에서는 결과 이미지 저장이 안 될 수 있어요.</InAppNotice>
+    <InAppNotice>휴대폰 브라우저로 열면 이미지를 저장하고 공유하기 더 편해요.</InAppNotice>
     <div className="upload-grid">
       <div className="gender-step">
         <div className="step-label"><span>01</span> 캐릭터 성별을 골라 주세요</div>

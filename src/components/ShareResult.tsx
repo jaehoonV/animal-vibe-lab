@@ -4,7 +4,7 @@ import type { Animal, Gender } from '../data/animals';
 import type { AnimalScore } from '../lib/scoring';
 import type { Box } from '../lib/result-image';
 import { KAKAO_KEY, shareToKakao } from '../lib/kakao';
-import { CARD_HEIGHT, CARD_WIDTH, copyLink, shareCardPath, sharePagePath, shareResult, shareSlug, shareText, shareTitle, SITE_URL, socialLinks } from '../lib/share';
+import { appLink, CARD_HEIGHT, CARD_WIDTH, copyLink, isInAppBrowser, shareCardPath, sharePagePath, shareResult, shareSlug, shareText, shareTitle, SITE_URL, socialLinks } from '../lib/share';
 import { ResultImageDialog } from './ResultImageDialog';
 
 const KakaoIcon = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C6.9 4 2.8 7.2 2.8 11.2c0 2.6 1.7 4.8 4.3 6.1l-.9 3.4c-.1.3.3.6.6.4l4-2.7 1.2.1c5.1 0 9.2-3.3 9.2-7.3S17.1 4 12 4z" /></svg>;
@@ -39,7 +39,8 @@ export function ShareResult({ animal, gender, scores, photo, face }: Props) {
     }
     await sheet('링크를 복사했어요. 카카오톡 대화방에 붙여 넣으면 카드가 보여요.');
   };
-  const external = { target: '_blank', rel: 'noopener noreferrer' };
+  // In-app browsers hand app links over only from the current page, not from a new tab.
+  const external = isInAppBrowser(navigator.userAgent) ? {} : { target: '_blank', rel: 'noopener noreferrer' };
   return <section className="share-result" aria-labelledby="share-heading">
     <img src={`${import.meta.env.BASE_URL}${cardPath}`} width={CARD_WIDTH} height={CARD_HEIGHT} alt={`${shareTitle(animal)} 공유 카드 미리보기`} />
     <div className="share-copy">
@@ -48,9 +49,9 @@ export function ShareResult({ animal, gender, scores, photo, face }: Props) {
       <div className="share-targets">
         <button type="button" onClick={kakao}><span className="share-icon kakao"><KakaoIcon /></span>카카오톡</button>
         <button type="button" onClick={() => setDialog('instagram')}><span className="share-icon instagram"><InstagramIcon /></span>인스타그램</button>
-        <a href={links.facebook} {...external}><span className="share-icon facebook"><FacebookIcon /></span>페이스북</a>
-        <a href={links.threads} {...external}><span className="share-icon threads"><AtSign /></span>스레드</a>
-        <a href={links.x} {...external}><span className="share-icon x"><XIcon /></span>X</a>
+        <a href={appLink('facebook', links.facebook, navigator.userAgent)} {...external}><span className="share-icon facebook"><FacebookIcon /></span>페이스북</a>
+        <a href={appLink('threads', links.threads, navigator.userAgent)} {...external}><span className="share-icon threads"><AtSign /></span>스레드</a>
+        <a href={appLink('x', links.x, navigator.userAgent)} {...external}><span className="share-icon x"><XIcon /></span>X</a>
         <button type="button" onClick={() => copy()}><span className="share-icon"><Link2 /></span>링크 복사</button>
         {typeof navigator.share === 'function' && <button type="button" onClick={() => sheet()}><span className="share-icon"><Share2 /></span>더보기</button>}
       </div>

@@ -1,16 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, LoaderCircle, Share2, X } from 'lucide-react';
+import { Download, ExternalLink, LoaderCircle, Share2, X } from 'lucide-react';
 import { getAnimal, type Animal, type Gender } from '../data/animals';
 import type { AnimalScore } from '../lib/scoring';
 import { createResultImage, RESULT_IMAGE_HEIGHT, RESULT_IMAGE_WIDTH, type Box } from '../lib/result-image';
-import { canShareFile, isInAppBrowser, shareFile } from '../lib/share';
-import { InAppNotice } from './InAppNotice';
+import { appLink, canShareFile, isInAppBrowser, isPhone, kakaoExternalUrl, saveMethod, shareFile } from '../lib/share';
+import { encodeHandoff, packPhoto } from '../lib/handoff';
 
-interface Props { animal: Animal; gender: Gender; scores: AnimalScore[]; photo: HTMLCanvasElement; face: Box | null; forInstagram: boolean; onClose: () => void }
+const readDataUrl = (blob: Blob) => new Promise<string>((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result as string);
+  reader.onerror = () => reject(new Error('이미지를 만들지 못했어요. 다시 시도해 주세요.'));
+  reader.readAsDataURL(blob);
+});
+
+interface Props { animal: Animal; gender: Gender; scores: AnimalScore[]; photo: HTMLCanvasElement | null; face: Box | null; forInstagram: boolean; onClose: () => void }
 export function ResultImageDialog({ animal, gender, scores, photo, face, forInstagram, onClose }: Props) {
+  const method = saveMethod(navigator.userAgent);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [includePhoto, setIncludePhoto] = useState(true);
-  const [result, setResult] = useState<{ file: File; url: string } | null>(null);
+  const [includePhoto, setIncludePhoto] = useState(photo !== null);
+  const [result, setResult] = useState<{ file: File; url: string; saveUrl: string } | null>(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   useEffect(() => { const dialog = dialogRef.current; if (dialog && !dialog.open) dialog.showModal(); }, []);
@@ -18,13 +26,19 @@ export function ResultImageDialog({ animal, gender, scores, photo, face, forInst
     let active = true, url = '';
     setResult(null); setMessage(''); setError('');
     const top = scores.slice(0, 3).map((score) => ({ score, animal: getAnimal(score.id) }));
-    createResultImage({ animal, gender, top, photo: includePhoto ? { canvas: photo, face } : null }).then((blob) => {
+    createResultImage({ animal, gender, top, photo: includePhoto && photo ? { canvas: photo, face } : null }).then(async (blob) => {
+      const dataUrl = method === 'data-url' ? await readDataUrl(blob) : null;
       if (!active) return;
       url = URL.createObjectURL(blob);
-      setResult({ file: new File([blob], `animal-vibe-${animal.id}.jpg`, { type: 'image/jpeg' }), url });
+      let saveUrl = dataUrl ?? url;
+      if (method === 'handoff') {
+        const hash = encodeHandoff({ animal: animal.id, gender, scores, photo: includePhoto && photo ? packPhoto(photo, face) : null });
+        saveUrl = kakaoExternalUrl(navigator.userAgent, new URL(import.meta.env.BASE_URL, window.location.href).href + hash) ?? url;
+      }
+      setResult({ file: new File([blob], `animal-vibe-${animal.id}.jpg`, { type: 'image/jpeg' }), url, saveUrl });
     }, (cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : '이미지를 만들지 못했어요. 다시 시도해 주세요.'); });
     return () => { active = false; if (url) URL.revokeObjectURL(url); };
-  }, [animal, gender, scores, photo, face, includePhoto]);
+  }, [animal, gender, scores, photo, face, includePhoto, method]);
 
   const inApp = isInAppBrowser(navigator.userAgent);
   const shareable = result !== null && canShareFile(result.file);
@@ -39,14 +53,17 @@ export function ResultImageDialog({ animal, gender, scores, photo, face, forInst
       <div className="image-dialog-copy">
         <h2 id="image-dialog-title">{forInstagram ? '인스타그램에 올리기' : '내 결과 이미지'}</h2>
         {forInstagram && <p>인스타그램은 링크 대신 이미지로 올려요. {shareable ? '이미지 공유를 누르고 인스타그램을 골라 주세요.' : '이미지를 저장한 뒤 인스타그램 앱에서 올려 주세요.'}</p>}
-        <label className="photo-toggle"><input type="checkbox" checked={includePhoto} onChange={(event) => setIncludePhoto(event.target.checked)} />내 사진 넣기</label>
+        {photo && <label className="photo-toggle"><input type="checkbox" checked={includePhoto} onChange={(event) => setIncludePhoto(event.target.checked)} />내 사진 넣기</label>}
         <p>{includePhoto ? '이미지를 받는 사람에게 내 사진이 보여요.' : '캐릭터만 들어간 이미지예요.'} 이미지는 이 기기에서만 만들어요.</p>
         <div className="image-actions">
-          {result ? <a className="button button-primary" href={result.url} download={result.file.name} onClick={saved}><Download size={17} />이미지 저장</a> : <button type="button" className="button button-primary" disabled><Download size={17} />이미지 저장</button>}
+          {!result ? <button type="button" className="button button-primary" disabled><Download size={17} />이미지 저장</button>
+            : method === 'handoff' ? <a className="button button-primary" href={result.saveUrl}><ExternalLink size={17} />브라우저에서 이미지 저장</a>
+              : <a className="button button-primary" href={result.saveUrl} download={result.file.name} onClick={saved}><Download size={17} />이미지 저장</a>}
           {shareable && <button type="button" className="button button-light" onClick={share}><Share2 size={17} />이미지 공유</button>}
         </div>
         <p className="share-status" role="status">{message}</p>
-        <InAppNotice>카카오톡 안에서는 이미지 저장이 안 될 수 있어요. 다른 브라우저에서는 사진을 다시 올려야 해요.</InAppNotice>
+        {method === 'handoff' && <p>카카오톡 안에서는 저장할 수 없어서 휴대폰 브라우저로 결과를 넘겨요. 거기서 이미지 저장을 눌러 주세요.{includePhoto && ' 사진은 서버에 올리지 않고 링크에 담아 넘겨서, 휴대폰 브라우저 방문 기록에는 남을 수 있어요.'}</p>}
+        {forInstagram && isPhone(navigator.userAgent) && <a className="instagram-open" href={appLink('instagram', 'https://www.instagram.com/', navigator.userAgent)}>저장했다면 인스타그램 열기<ExternalLink size={14} /></a>}
       </div>
     </div>
   </dialog>;
