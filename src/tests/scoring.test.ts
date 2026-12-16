@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ANIMALS, ANIMAL_IDS, FEATURE_KEYS, type AnimalId, type Gender } from '../data/animals';
+import { ANIMALS, ANIMAL_IDS, FEATURE_CENTERS, FEATURE_KEYS, FEATURE_SCALES, type AnimalId, type Gender } from '../data/animals';
 import { percentages, scoreAnimals, softmax } from '../lib/scoring';
 import { measureFace } from '../lib/geometry';
 import { syntheticFace } from './fixtures';
@@ -21,6 +21,24 @@ describe('sixteen animal profiles', () => {
   });
   it.each(ANIMALS.map((animal) => [animal.id, animal] as const))('ranks %s first for its own exact target', (_, animal) => {
     expect(scoreAnimals(animal.profiles.female.target, 'female')[0].id).toBe(animal.id);
+  });
+});
+describe('balance across ordinary faces', () => {
+  it('lets every animal win sometimes and none dominate', () => {
+    // Deterministic pseudo-random faces spread around the measured centre.
+    let seed = 1;
+    const random = () => { seed = seed * 48271 % 2147483647; return seed / 2147483647; };
+    const normal = () => Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random());
+    const wins = Object.fromEntries(ANIMAL_IDS.map((id) => [id, 0])) as Record<AnimalId, number>;
+    const total = 6000;
+    for (let i = 0; i < total; i++) {
+      const face = Object.fromEntries(FEATURE_KEYS.map((key) => [key, FEATURE_CENTERS[key] + normal() * FEATURE_SCALES[key]])) as typeof FEATURE_CENTERS;
+      wins[scoreAnimals(face, 'female')[0].id]++;
+    }
+    for (const id of ANIMAL_IDS) {
+      expect(wins[id] / total, id).toBeGreaterThan(0.015);
+      expect(wins[id] / total, id).toBeLessThan(0.13);
+    }
   });
 });
 describe('pure scoring', () => {
