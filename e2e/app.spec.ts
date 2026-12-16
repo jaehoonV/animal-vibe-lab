@@ -389,18 +389,27 @@ test.describe('KakaoTalk in-app browser on a phone', () => {
     const received = await phone.newPage();
     const requested: string[] = [];
     received.on('request', (request) => requested.push(request.url().split('#')[0] + (request.postData() ?? '') + JSON.stringify(request.headers())));
-    await received.goto(new URL(href).searchParams.get('url')!);
+    const downloads: string[] = [];
+    received.on('download', (file) => downloads.push(file.suggestedFilename()));
+    const [automatic] = await Promise.all([received.waitForEvent('download'), received.goto(new URL(href).searchParams.get('url')!)]);
+    await automatic.saveAs('test-results/result-image-handoff.jpg');
     const receivedDialog = received.getByRole('dialog');
     await expect(receivedDialog.getByRole('img', { name: /결과 이미지/ })).toBeVisible();
     await expect(receivedDialog.getByRole('checkbox', { name: '내 사진 넣기' })).toBeChecked();
     expect(new URL(received.url()).hash).toBe('');
     expect(requested.filter((entry) => entry.startsWith('http') && (entry.includes('_9j_') || entry.includes('result=')))).toEqual([]);
-    const [download] = await Promise.all([received.waitForEvent('download'), receivedDialog.getByRole('link', { name: '이미지 저장' }).click()]);
-    await download.saveAs('test-results/result-image-handoff.jpg');
+    await expect(receivedDialog.getByRole('status')).toContainText('자동으로 저장했어요');
     await received.screenshot({ path: 'test-results/handoff-received.png' });
+    const preview = receivedDialog.getByRole('img', { name: /결과 이미지/ });
+    const first = await preview.getAttribute('src');
+    await receivedDialog.getByRole('checkbox', { name: '내 사진 넣기' }).uncheck();
+    await expect(preview).not.toHaveAttribute('src', first!);
+    expect(downloads).toHaveLength(1);
+    await Promise.all([received.waitForEvent('download'), receivedDialog.getByRole('link', { name: '이미지 저장' }).click()]);
     await received.reload();
     await expect(received.locator('.upload-panel')).toBeVisible();
     await expect(receivedDialog).toHaveCount(0);
+    expect(downloads).toHaveLength(2);
     await phone.close();
     await page.setViewportSize({ width: 320, height: 700 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
@@ -419,4 +428,37 @@ test('KakaoTalk on an iPhone saves through a data URL and links to Instagram', a
   await expect(save).toHaveAttribute('download', /\.jpg$/);
   await expect(page.getByRole('dialog').getByRole('link', { name: /인스타그램 열기/ })).toHaveAttribute('href', 'https://www.instagram.com/');
   await context.close();
+});
+
+test('animal marquee loops without a gap, pauses on hover and stays still for reduced motion', async ({ page }) => {
+  const track = page.locator('.ticker-track');
+  const left = () => track.evaluate((element) => element.getBoundingClientRect().left);
+  const start = await left();
+  await expect.poll(left).toBeLessThan(start - 5);
+  for (const width of [320, 1440, 3840]) {
+    await page.setViewportSize({ width, height: 900 });
+    const seam = await track.evaluate((element) => {
+      const animation = element.getAnimations()[0];
+      const groups = [...element.children].map((group) => group.getBoundingClientRect().width);
+      animation.pause(); animation.currentTime = 0; const from = element.getBoundingClientRect();
+      animation.currentTime = Number(animation.effect!.getTiming().duration) - 0.001; const to = element.getBoundingClientRect();
+      animation.play();
+      return { shift: from.left - to.left, group: groups[0], rightEdge: to.right };
+    });
+    expect(Math.abs(seam.shift - seam.group)).toBeLessThan(1);
+    expect(seam.rightEdge).toBeGreaterThanOrEqual(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.locator('.animal-ticker').hover();
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await expect(page.locator('.animal-ticker').getByRole('link')).toHaveCount(16);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(track).toHaveCSS('animation-name', 'none');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('.animal-ticker').screenshot({ path: 'test-results/ticker-mobile.png' });
+  await page.locator('.faq summary').click();
+  await expect(page.locator('.faq li')).toHaveCount(5);
+  await page.locator('.faq').screenshot({ path: 'test-results/faq-mobile.png' });
 });

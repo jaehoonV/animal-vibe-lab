@@ -15,5 +15,5 @@ export function HandoffResult() {
     unpackPhoto(handoff.photo).then((canvas) => { if (active) setPhoto(canvas); }, () => undefined).finally(() => { if (active) setReady(true); });
     return () => { active = false; };
   }, []);
-  return handoff && open && ready && <ResultImageDialog animal={getAnimal(handoff.animal)} gender={handoff.gender} scores={handoff.scores} photo={photo} face={null} forInstagram={false} onClose={() => setOpen(false)} />;
+  return handoff && open && ready && <ResultImageDialog animal={getAnimal(handoff.animal)} gender={handoff.gender} scores={handoff.scores} photo={photo} face={null} forInstagram={false} autoSave onClose={() => setOpen(false)} />;
 }

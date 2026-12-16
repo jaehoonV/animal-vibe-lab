@@ -13,8 +13,8 @@ const readDataUrl = (blob: Blob) => new Promise<string>((resolve, reject) => {
   reader.readAsDataURL(blob);
 });
 
-interface Props { animal: Animal; gender: Gender; scores: AnimalScore[]; photo: HTMLCanvasElement | null; face: Box | null; forInstagram: boolean; onClose: () => void }
-export function ResultImageDialog({ animal, gender, scores, photo, face, forInstagram, onClose }: Props) {
+interface Props { animal: Animal; gender: Gender; scores: AnimalScore[]; photo: HTMLCanvasElement | null; face: Box | null; forInstagram: boolean; autoSave?: boolean; onClose: () => void }
+export function ResultImageDialog({ animal, gender, scores, photo, face, forInstagram, autoSave = false, onClose }: Props) {
   const method = saveMethod(navigator.userAgent);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [includePhoto, setIncludePhoto] = useState(photo !== null);
@@ -40,6 +40,16 @@ export function ResultImageDialog({ animal, gender, scores, photo, face, forInst
     return () => { active = false; if (url) URL.revokeObjectURL(url); };
   }, [animal, gender, scores, photo, face, includePhoto, method]);
 
+  // A result handed over from KakaoTalk saves itself once; the button stays for browsers that block this.
+  const saveLink = useRef<HTMLAnchorElement>(null);
+  const autoSavePending = useRef(autoSave);
+  useEffect(() => {
+    if (!result || !autoSavePending.current || !saveLink.current) return;
+    autoSavePending.current = false;
+    saveLink.current.click();
+    setMessage('이미지를 자동으로 저장했어요. 저장되지 않았다면 이미지 저장을 눌러 주세요.');
+  }, [result]);
+
   const inApp = isInAppBrowser(navigator.userAgent);
   const shareable = result !== null && canShareFile(result.file);
   const share = async () => { if (result && await shareFile(result.file) === 'failed') setMessage('공유 창을 열지 못했어요. 이미지를 저장한 뒤 올려 주세요.'); };
@@ -58,11 +68,11 @@ export function ResultImageDialog({ animal, gender, scores, photo, face, forInst
         <div className="image-actions">
           {!result ? <button type="button" className="button button-primary" disabled><Download size={17} />이미지 저장</button>
             : method === 'handoff' ? <a className="button button-primary" href={result.saveUrl}><ExternalLink size={17} />브라우저에서 이미지 저장</a>
-              : <a className="button button-primary" href={result.saveUrl} download={result.file.name} onClick={saved}><Download size={17} />이미지 저장</a>}
+              : <a ref={saveLink} className="button button-primary" href={result.saveUrl} download={result.file.name} onClick={saved}><Download size={17} />이미지 저장</a>}
           {shareable && <button type="button" className="button button-light" onClick={share}><Share2 size={17} />이미지 공유</button>}
         </div>
         <p className="share-status" role="status">{message}</p>
-        {method === 'handoff' && <p>카카오톡 안에서는 저장할 수 없어서 휴대폰 브라우저로 결과를 넘겨요. 거기서 이미지 저장을 눌러 주세요.{includePhoto && ' 사진은 서버에 올리지 않고 링크에 담아 넘겨서, 휴대폰 브라우저 방문 기록에는 남을 수 있어요.'}</p>}
+        {method === 'handoff' && <p>누르면 휴대폰 브라우저가 열리고 이미지가 자동으로 저장돼요.{includePhoto && ' 사진은 서버에 올리지 않고 링크에 담아 넘겨서, 휴대폰 브라우저 방문 기록에는 남을 수 있어요.'}</p>}
         {forInstagram && isPhone(navigator.userAgent) && <a className="instagram-open" href={appLink('instagram', 'https://www.instagram.com/', navigator.userAgent)}>저장했다면 인스타그램 열기<ExternalLink size={14} /></a>}
       </div>
     </div>
