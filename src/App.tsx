@@ -11,6 +11,7 @@ import type { Measurements } from './lib/geometry';
 import { scoreAnimals } from './lib/scoring';
 import { runScanAnalysis, type ScanPhase } from './lib/analysis-session';
 import type { FaceScanData } from './lib/scan-geometry';
+import { faceBounds, type Box } from './lib/result-image';
 
 export default function App() {
   const [gender, setGender] = useState<Gender | null>(null);
@@ -18,6 +19,7 @@ export default function App() {
   const [stage, setStage] = useState<AnalysisStage>('idle');
   const [error, setError] = useState<string | null>(null);
   const [measurements, setMeasurements] = useState<Measurements | null>(null);
+  const [face, setFace] = useState<Box | null>(null);
   const [scan, setScan] = useState<FaceScanData | null>(null);
   const [scanPhase, setScanPhase] = useState<ScanPhase>('outline');
   const operation = useRef(0);
@@ -35,7 +37,7 @@ export default function App() {
     cancelPending();
     busy.current = true;
     const current = ++operation.current;
-    setStage('preparing'); setError(null); setMeasurements(null); setScan(null); setImage(null);
+    setStage('preparing'); setError(null); setMeasurements(null); setScan(null); setFace(null); setImage(null);
     try { const prepared = await prepareImage(file); if (current === operation.current) setImage(prepared); }
     catch (cause) { if (current === operation.current) setError(cause instanceof Error ? cause.message : '사진을 처리하지 못했어요. 다시 시도해 주세요.'); }
     finally { if (current === operation.current) { busy.current = false; setStage('idle'); } }
@@ -52,7 +54,7 @@ export default function App() {
     try {
       const result = await runScanAnalysis(async (signal) => {
         const detected = await analyzeFace(image.canvas, () => { if (current === operation.current) setStage('analyzing'); }, signal);
-        if (current === operation.current && !signal.aborted) setScan(detected.scan);
+        if (current === operation.current && !signal.aborted) { setScan(detected.scan); setFace(faceBounds(detected.scan.landmarks)); }
         return detected.measurements;
       }, { signal: controller.signal, onPhase: (phase) => { if (current === operation.current) setScanPhase(phase); } });
       if (current === operation.current) {
@@ -65,7 +67,7 @@ export default function App() {
     } catch (cause) { if (current === operation.current && !controller.signal.aborted) setError(cause instanceof Error ? cause.message : '분석하지 못했어요. 다른 사진으로 다시 시도해 주세요.'); }
     finally { if (current === operation.current) { analysisController.current = null; busy.current = false; setStage('idle'); setScan(null); } }
   };
-  const reset = () => { operation.current++; cancelPending(); setMeasurements(null); setImage(null); setScan(null); setError(null); setStage('idle'); busy.current = false; };
+  const reset = () => { operation.current++; cancelPending(); setMeasurements(null); setImage(null); setScan(null); setFace(null); setError(null); setStage('idle'); busy.current = false; };
 
   return <>
     <a className="skip-link" href="#test">동물상 테스트로 건너뛰기</a>
@@ -77,7 +79,7 @@ export default function App() {
       </section>
       <div className="animal-ticker" aria-label={`${ANIMALS.length}가지 동물상`}><div>{ANIMALS.map((animal) => <a href="#collection" key={animal.id}><span>{animal.emoji}</span>{animal.name}<span className="ticker-dot">✦</span></a>)}</div></div>
       <section id="test" className="test-section page-width section-anchor"><div className="section-heading"><div><span className="eyebrow">FIND YOUR ANIMAL VIBE</span><h2>{measurements ? '당신의 동물상 연구 결과' : '나의 동물상 찾기'}<span className="heading-dot">.</span></h2><p>{measurements ? '얼굴의 비율에서 발견한, 당신을 닮은 작은 힌트.' : '있는 그대로의 나, 어떤 동물의 분위기를 닮았을까요?'}</p></div><span className="local-badge"><span />100% 브라우저 분석</span></div>
-        {measurements && gender && scores && image ? <ResultPanel gender={gender} onGender={chooseGender} scores={scores} measurements={measurements} preview={image.preview} onReset={reset} /> : <UploadPanel gender={gender} onGender={chooseGender} image={image} onFile={receiveFile} onClear={reset} stage={stage} error={error} onAnalyze={runAnalysis} scan={scan} scanPhase={scanPhase} />}
+        {measurements && gender && scores && image ? <ResultPanel gender={gender} onGender={chooseGender} scores={scores} measurements={measurements} image={image} face={face} onReset={reset} /> : <UploadPanel gender={gender} onGender={chooseGender} image={image} onFile={receiveFile} onClear={reset} stage={stage} error={error} onAnalyze={runAnalysis} scan={scan} scanPhase={scanPhase} />}
         <p className="fun-note"><Heart size={12} />나를 알아가는 가벼운 즐거움!</p>
       </section>
       <div className="page-width"><Encyclopedia gender={gender ?? 'female'} onGender={chooseGender} /></div>

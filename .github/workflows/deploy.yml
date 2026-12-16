@@ -36,6 +36,9 @@ jobs:
         run: npm run typecheck
       - name: Build production site
         run: npm run build
+        env:
+          # Public JavaScript key, limited to the domains registered with Kakao. Optional.
+          VITE_KAKAO_JS_KEY: ${{ vars.KAKAO_JS_KEY }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

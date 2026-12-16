@@ -1,0 +1,53 @@
+import { useEffect, useRef, useState } from 'react';
+import { Download, LoaderCircle, Share2, X } from 'lucide-react';
+import { getAnimal, type Animal, type Gender } from '../data/animals';
+import type { AnimalScore } from '../lib/scoring';
+import { createResultImage, RESULT_IMAGE_HEIGHT, RESULT_IMAGE_WIDTH, type Box } from '../lib/result-image';
+import { canShareFile, isInAppBrowser, shareFile } from '../lib/share';
+import { InAppNotice } from './InAppNotice';
+
+interface Props { animal: Animal; gender: Gender; scores: AnimalScore[]; photo: HTMLCanvasElement; face: Box | null; forInstagram: boolean; onClose: () => void }
+export function ResultImageDialog({ animal, gender, scores, photo, face, forInstagram, onClose }: Props) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [includePhoto, setIncludePhoto] = useState(true);
+  const [result, setResult] = useState<{ file: File; url: string } | null>(null);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  useEffect(() => { const dialog = dialogRef.current; if (dialog && !dialog.open) dialog.showModal(); }, []);
+  useEffect(() => {
+    let active = true, url = '';
+    setResult(null); setMessage(''); setError('');
+    const top = scores.slice(0, 3).map((score) => ({ score, animal: getAnimal(score.id) }));
+    createResultImage({ animal, gender, top, photo: includePhoto ? { canvas: photo, face } : null }).then((blob) => {
+      if (!active) return;
+      url = URL.createObjectURL(blob);
+      setResult({ file: new File([blob], `animal-vibe-${animal.id}.jpg`, { type: 'image/jpeg' }), url });
+    }, (cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : '이미지를 만들지 못했어요. 다시 시도해 주세요.'); });
+    return () => { active = false; if (url) URL.revokeObjectURL(url); };
+  }, [animal, gender, scores, photo, face, includePhoto]);
+
+  const inApp = isInAppBrowser(navigator.userAgent);
+  const shareable = result !== null && canShareFile(result.file);
+  const share = async () => { if (result && await shareFile(result.file) === 'failed') setMessage('공유 창을 열지 못했어요. 이미지를 저장한 뒤 올려 주세요.'); };
+  const saved = () => setMessage(inApp ? '저장되지 않았다면 위 이미지를 길게 눌러 저장해 주세요.' : '이미지를 저장했어요. 다운로드한 파일을 확인해 주세요.');
+  return <dialog ref={dialogRef} className="animal-dialog image-dialog" aria-labelledby="image-dialog-title" onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}>
+    <div className="image-dialog-content">
+      <button type="button" className="icon-button dialog-close" onClick={() => dialogRef.current?.close()} aria-label="결과 이미지 닫기"><X size={20} /></button>
+      <div className="image-preview" aria-busy={!result && !error}>
+        {result ? <img src={result.url} width={RESULT_IMAGE_WIDTH} height={RESULT_IMAGE_HEIGHT} alt={`내 얼굴상은 ${animal.name} 결과 이미지`} /> : error ? <p role="alert">{error}</p> : <p role="status"><LoaderCircle className="spin" size={18} />이미지를 만들고 있어요</p>}
+      </div>
+      <div className="image-dialog-copy">
+        <h2 id="image-dialog-title">{forInstagram ? '인스타그램에 올리기' : '내 결과 이미지'}</h2>
+        {forInstagram && <p>인스타그램은 링크 대신 이미지로 올려요. {shareable ? '이미지 공유를 누르고 인스타그램을 골라 주세요.' : '이미지를 저장한 뒤 인스타그램 앱에서 올려 주세요.'}</p>}
+        <label className="photo-toggle"><input type="checkbox" checked={includePhoto} onChange={(event) => setIncludePhoto(event.target.checked)} />내 사진 넣기</label>
+        <p>{includePhoto ? '이미지를 받는 사람에게 내 사진이 보여요.' : '캐릭터만 들어간 이미지예요.'} 이미지는 이 기기에서만 만들어요.</p>
+        <div className="image-actions">
+          {result ? <a className="button button-primary" href={result.url} download={result.file.name} onClick={saved}><Download size={17} />이미지 저장</a> : <button type="button" className="button button-primary" disabled><Download size={17} />이미지 저장</button>}
+          {shareable && <button type="button" className="button button-light" onClick={share}><Share2 size={17} />이미지 공유</button>}
+        </div>
+        <p className="share-status" role="status">{message}</p>
+        <InAppNotice>카카오톡 안에서는 이미지 저장이 안 될 수 있어요. 다른 브라우저에서는 사진을 다시 올려야 해요.</InAppNotice>
+      </div>
+    </div>
+  </dialog>;
+}

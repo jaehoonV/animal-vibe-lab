@@ -283,13 +283,19 @@ test('result can be shared as a link whose page carries its own card', async ({ 
   await expect(result.locator('.result-copy h3')).toContainText('내 얼굴상은');
   const card = result.locator('.share-result>img');
   await expect.poll(() => card.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1200);
-  await result.getByRole('button', { name: '공유하기', exact: true }).click();
+  await result.getByRole('button', { name: '더보기', exact: true }).click();
   const shared = await page.evaluate(() => (window as unknown as { shared: ShareData }).shared);
   expect(shared.text).toMatch(/내 얼굴상은 .+상!/);
   expect(shared.url).toMatch(new RegExp(`^${baseURL}share/[a-z]+-female/$`));
   await result.getByRole('button', { name: '링크 복사' }).click();
   await expect(result.getByRole('status')).toContainText('링크를 복사했어요');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(shared.url);
+  const published = `https://jaehoonv.github.io/animal-vibe-lab/${new URL(shared.url!).pathname.split('/animal-vibe-lab/')[1]}`;
+  for (const [name, parameter] of [['페이스북', 'u'], ['스레드', 'url'], ['X', 'url']]) {
+    const link = result.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('target', '_blank');
+    expect(new URL((await link.getAttribute('href'))!).searchParams.get(parameter)).toBe(published);
+  }
   await page.evaluate(() => document.fonts.ready);
   await result.screenshot({ path: 'test-results/share-desktop.png' });
   await page.setViewportSize({ width: 320, height: 844 });
@@ -307,4 +313,72 @@ test('result can be shared as a link whose page carries its own card', async ({ 
   await page.screenshot({ path: 'test-results/share-page.png' });
   await page.getByRole('link', { name: '나도 동물상 찾기' }).click();
   await expect(page.locator('.upload-panel')).toBeVisible();
+});
+
+test('result image is made on request, with or without the photo, and can be saved or shared', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: (data: ShareData) => { (window as unknown as { shared: string }).shared = data.files![0].type; return Promise.resolve(); } });
+  });
+  await page.reload();
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await upload(page); await analyze(page);
+  await page.getByRole('button', { name: '내 사진으로 결과 이미지 만들기' }).click();
+  const dialog = page.getByRole('dialog');
+  const preview = dialog.getByRole('img', { name: /내 얼굴상은 .+상 결과 이미지/ });
+  await expect.poll(() => preview.evaluate((img) => `${(img as HTMLImageElement).naturalWidth}x${(img as HTMLImageElement).naturalHeight}`)).toBe('1080x1920');
+  const withPhoto = await preview.getAttribute('src');
+  const save = async (path: string) => {
+    const [download] = await Promise.all([page.waitForEvent('download'), dialog.getByRole('link', { name: '이미지 저장' }).click()]);
+    expect(download.suggestedFilename()).toMatch(/^animal-vibe-[a-z]+\.jpg$/); await download.saveAs(path);
+  };
+  await save('test-results/result-image-photo.jpg');
+  await expect(dialog.getByText('이미지를 저장했어요')).toBeVisible();
+  await page.screenshot({ path: 'test-results/image-dialog-desktop.png' });
+  await dialog.getByRole('button', { name: '이미지 공유' }).click();
+  expect(await page.evaluate(() => (window as unknown as { shared: string }).shared)).toBe('image/jpeg');
+  await dialog.getByRole('checkbox', { name: '내 사진 넣기' }).uncheck();
+  await expect(preview).not.toHaveAttribute('src', withPhoto!);
+  await save('test-results/result-image-character.jpg');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await page.getByRole('button', { name: '인스타그램' }).click();
+  await expect(dialog.getByRole('heading', { name: '인스타그램에 올리기' })).toBeVisible();
+});
+
+test.describe('KakaoTalk in-app browser on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.1 (INAPP)' });
+  test('centres the gender check, offers another browser and falls back to copying for KakaoTalk', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }); });
+    await page.reload();
+    await expect(page.locator('.upload-panel').getByRole('link', { name: '다른 브라우저로 열기' })).toHaveAttribute('href', /^kakaotalk:\/\/web\/openExternal\?url=http/);
+    for (const width of [390, 320, 820]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const gender of ['남자', '여자']) {
+        await genderGroup(page).getByRole('radio', { name: gender, exact: true }).click();
+        const offset = await page.locator('.gender-options .selected .radio-check').evaluate((circle) => {
+          const a = circle.getBoundingClientRect(), b = circle.querySelector('svg')!.getBoundingClientRect();
+          return { x: Math.abs(a.x + a.width / 2 - b.x - b.width / 2), y: Math.abs(a.y + a.height / 2 - b.y - b.height / 2), fits: b.width <= a.width };
+        });
+        expect(offset.x).toBeLessThan(0.6); expect(offset.y).toBeLessThan(0.6); expect(offset.fits).toBe(true);
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.upload-panel').screenshot({ path: 'test-results/upload-kakao.png' });
+    await upload(page); await analyze(page);
+    const share = page.locator('.share-result');
+    await expect(share.getByRole('button', { name: '더보기' })).toHaveCount(0);
+    await share.getByRole('button', { name: '카카오톡' }).click();
+    await expect(share.getByRole('status')).toContainText('카카오톡 대화방에 붙여 넣으면');
+    await share.screenshot({ path: 'test-results/share-kakao.png' });
+    await share.getByRole('button', { name: '내 사진으로 결과 이미지 만들기' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('img')).toBeVisible();
+    await expect(dialog.getByRole('button', { name: '이미지 공유' })).toHaveCount(0);
+    await expect(dialog.getByRole('link', { name: '다른 브라우저로 열기' })).toBeVisible();
+    await page.screenshot({ path: 'test-results/image-dialog-kakao.png' });
+    await page.setViewportSize({ width: 320, height: 700 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
 });

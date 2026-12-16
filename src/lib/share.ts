@@ -100,3 +100,22 @@ export async function shareResult(payload: SharePayload, nav: Navigator = naviga
   }
   return copyLink(payload.url, nav);
 }
+
+/** Services with a public share URL. Instagram has none and takes images only; KakaoTalk needs its SDK (see kakao.ts). */
+export function socialLinks({ text, url }: Pick<SharePayload, 'text' | 'url'>): Record<'facebook' | 'threads' | 'x', string> {
+  const query = (values: Record<string, string>) => new URLSearchParams(values).toString().replace(/\+/g, '%20');
+  return {
+    facebook: `https://www.facebook.com/sharer/sharer.php?${query({ u: url })}`,
+    threads: `https://www.threads.com/intent/post?${query({ text, url })}`,
+    x: `https://x.com/intent/post?${query({ text, url })}`,
+  };
+}
+
+export const canShareFile = (file: File, nav: Navigator = navigator): boolean => typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files: [file] });
+export async function shareFile(file: File, nav: Navigator = navigator): Promise<'shared' | 'cancelled' | 'failed'> {
+  try { await nav.share({ files: [file] }); return 'shared'; } catch (cause) { return cause instanceof Error && cause.name === 'AbortError' ? 'cancelled' : 'failed'; }
+}
+
+/** Browsers inside apps often block downloads and the share sheet. */
+export const isInAppBrowser = (userAgent: string): boolean => /KAKAOTALK|Instagram|FBAN|FBAV|Barcelona|NAVER\(inapp|Line\//i.test(userAgent);
+export const kakaoExternalUrl = (userAgent: string, url: string): string | null => /KAKAOTALK/i.test(userAgent) ? `kakaotalk://web/openExternal?url=${encodeURIComponent(url)}` : null;
