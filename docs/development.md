@@ -10,6 +10,7 @@
 | [assets.md](assets.md) | 캐릭터 이미지 목록, 교체 방법, 제작 프롬프트 |
 | [plan.md](plan.md) | 기획과 구현 계획 |
 | [testing.md](testing.md) | 테스트 기록과 수동 점검 목록 |
+| [security.md](security.md) | 공개 소스·사진 처리·배포 설정 보안 검토 |
 
 ## 실행
 
@@ -43,6 +44,7 @@ npm run test:browser # 실제 모델을 사용하는 Playwright 테스트 (Micro
 - `src/components/FaceScan.tsx`, `src/lib/scan-geometry.ts`: 실제 업로드 사진 위에 검출 좌표의 점·연결선·스캔라인 표시. 모션 감소 설정에서는 정적인 점·선과 상태 문구를 사용합니다.
 - `src/components/`: 업로드, 공유 성별 선택, 결과 카드, 측정값, 분포, 도감과 키보드를 지원하는 상세 dialog.
 - `src/lib/share.ts`, `src/lib/kakao.ts`, `src/lib/result-image.ts`, `src/lib/handoff.ts`와 관련 컴포넌트: 공유와 결과 이미지 저장. [sharing.md](sharing.md)에서 설명합니다.
+- `src/lib/security.ts`: 홈페이지·정적 공유 페이지의 프로덕션 CSP. `src/main.tsx`는 iframe 안에서 사진 UI를 렌더링하지 않습니다. [security.md](security.md)에 보완 내용과 한계를 기록합니다.
 - `src/tests/`, `e2e/`: 단위 테스트와 실제 브라우저 통합 테스트.
 
 ## 성별과 점수

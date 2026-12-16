@@ -1,9 +1,18 @@
-import { describe, expect, it } from 'vitest';
-import { decodeHandoff, encodeHandoff, type Handoff } from '../lib/handoff';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { decodeHandoff, encodeHandoff, MAX_PHOTO_CHARS, unpackPhoto, type Handoff } from '../lib/handoff';
 import { appLink, saveMethod } from '../lib/share';
 
 const scores = [{ id: 'otter', percent: 14.9, probability: 14.9 / 100 }, { id: 'cat', percent: 13.7, probability: 13.7 / 100 }, { id: 'owl', percent: 100, probability: 1 }] as Handoff['scores'];
-const result: Handoff = { animal: 'otter', gender: 'female', scores, photo: '/9j/4AAQ+Sk/ZJRg' };
+const base64 = (bytes: number[]) => btoa(String.fromCharCode(...bytes)).replace(/=+$/, '');
+// Header-only fixture; real JPEG decoding and canvas-generated photos are covered in Edge.
+const jpegHeader = (width = 450, height = 600, marker = 0xc0) => [
+  0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0,
+  0xff, marker, 0, 17, 8, height >> 8, height & 255, width >> 8, width & 255, 3,
+  1, 0x11, 0, 2, 0x11, 0, 3, 0x11, 0,
+  0xff, 0xda, 0, 12, 3, 1, 0, 2, 0, 3, 0, 0, 63, 0, 0, 0xff, 0xd9,
+];
+const result: Handoff = { animal: 'otter', gender: 'female', scores, photo: base64(jpegHeader()) };
+afterEach(() => vi.unstubAllGlobals());
 
 describe('handing a result to the phone browser', () => {
   it('round-trips the result inside the fragment, with and without a photo', () => {
@@ -18,6 +27,39 @@ describe('handing a result to the phone browser', () => {
     expect(decodeHandoff(link(animal, gender, top, photo))).not.toBeNull();
     for (const bad of ['', '#test', '#result=', link('dragon', gender, top, photo), link(animal, 'other', top, photo), link(animal, gender, '%%%', photo), link(animal, gender, btoa('otter-999'), photo),
       link(animal, gender, btoa('cat-10'), photo), link(animal, gender, btoa('<b>-10'), photo), link(animal, gender, top, 'PHN2Zz4'), link(animal, gender, top, '_9j_"x'), link(animal, gender, top, photo, 'extra'), link(animal, gender, top, `_9j_${'A'.repeat(70_000)}`)]) expect(decodeHandoff(bad), bad.slice(0, 60)).toBeNull();
+  });
+  it('accepts bounded baseline/progressive headers and rejects oversized or malformed JPEGs', () => {
+    const decodePhoto = (photo: string) => decodeHandoff(encodeHandoff({ ...result, photo }));
+    for (const [width, height] of [[450, 600], [360, 480], [270, 360]]) for (const marker of [0xc0, 0xc1, 0xc2]) {
+      expect(decodePhoto(base64(jpegHeader(width, height, marker)))).not.toBeNull();
+    }
+    for (const [width, height] of [[451, 600], [450, 601], [2048, 2048], [0, 600], [450, 0]]) {
+      expect(decodePhoto(base64(jpegHeader(width, height)))).toBeNull();
+    }
+    const header = jpegHeader();
+    for (const bytes of [header.slice(0, -2), [0xff, 0xd8, 0xff, 0xda, 0, 2, 0xff, 0xd9],
+      [...header.slice(0, 8), 0xff, 0xe1, 0xff, 0xff, ...header.slice(8)],
+      [...header.slice(0, 27), ...header.slice(8)], jpegHeader(450, 600, 0xc3)]) {
+      expect(decodePhoto(base64(bytes))).toBeNull();
+    }
+    const hash = encodeHandoff({ ...result, photo: `/9j/${'A'.repeat(MAX_PHOTO_CHARS)}` });
+    expect(hash.length).toBeLessThan(60_000);
+    expect(decodeHandoff(hash)).toBeNull();
+  });
+  it('rejects dangerous input before constructing a browser image', async () => {
+    const image = vi.fn();
+    vi.stubGlobal('Image', image);
+    for (const photo of [base64(jpegHeader(2048, 2048)), '/9j/broken', `/9j/${'A'.repeat(MAX_PHOTO_CHARS)}`]) {
+      await expect(unpackPhoto(photo)).rejects.toThrow();
+    }
+    expect(image).not.toHaveBeenCalled();
+  });
+  it('checks decoded dimensions again before allocating a canvas', async () => {
+    vi.stubGlobal('Image', class { naturalWidth = 2048; naturalHeight = 2048; decode = () => Promise.resolve(); });
+    const createElement = vi.fn();
+    vi.stubGlobal('document', { createElement });
+    await expect(unpackPhoto(result.photo!)).rejects.toThrow('해상도');
+    expect(createElement).not.toHaveBeenCalled();
   });
 });
 

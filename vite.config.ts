@@ -1,6 +1,7 @@
 import { runnerImport, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { securityMeta } from './src/lib/security.ts';
 
 /** Adds social meta tags to the home page and emits one static share page per animal and gender. */
 function sharePages(): Plugin {
@@ -16,7 +17,7 @@ function sharePages(): Plugin {
     configResolved(config) { root = config.root; },
     async transformIndexHtml(html) {
       const { share } = await load();
-      return html.replace('</title>', `</title>\n    ${share.homeMeta()}`);
+      return html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${securityMeta()}`).replace('</title>', `</title>\n    ${share.homeMeta()}`);
     },
     async generateBundle() {
       const { ANIMALS, share } = await load();

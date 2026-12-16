@@ -1,4 +1,5 @@
 import type { Animal, Gender } from '../data/animals';
+import { securityMeta } from './security';
 
 /** Social crawlers need absolute URLs and do not run JavaScript, so the deployed address is fixed here. */
 export const SITE_URL = 'https://jaehoonv.github.io/animal-vibe-lab/';
@@ -55,6 +56,8 @@ export function renderSharePage(animal: Animal, gender: Gender): string {
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    ${securityMeta(true)}
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="${e(animal.background)}" />
     <meta name="description" content="${e(description)}" />

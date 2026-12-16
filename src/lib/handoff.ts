@@ -10,11 +10,49 @@ import type { AnimalScore } from './scoring';
 const PREFIX = '#result=';
 /** Keeps the whole link far below Android's limit for data passed between apps. */
 export const MAX_PHOTO_CHARS = 48_000;
+export const MAX_PHOTO_WIDTH = 450;
+export const MAX_PHOTO_HEIGHT = 600;
 const MAX_HASH_CHARS = 60_000;
 export interface Handoff { animal: AnimalId; gender: Gender; scores: AnimalScore[]; photo: string | null }
 
 const toUrlSafe = (base64: string) => base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const fromUrlSafe = (value: string) => value.replace(/-/g, '+').replace(/_/g, '/');
+
+const validPhotoSize = (width: number, height: number): boolean => width > 0 && height > 0 && width <= MAX_PHOTO_WIDTH && height <= MAX_PHOTO_HEIGHT;
+
+/** Check bounded JPEG headers before asking the browser to allocate decoded pixels. */
+function photoDimensions(base64: string): { width: number; height: number } | null {
+  if (base64.length > MAX_PHOTO_CHARS || !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(base64)) return null;
+  let bytes: string;
+  try { bytes = atob(base64); } catch { return null; }
+  const byte = (offset: number) => bytes.charCodeAt(offset);
+  const word = (offset: number) => byte(offset) * 256 + byte(offset + 1);
+  if (bytes.length < 4 || word(0) !== 0xffd8 || word(bytes.length - 2) !== 0xffd9) return null;
+  let offset = 2;
+  let size: { width: number; height: number } | null = null;
+  while (offset < bytes.length - 2) {
+    if (byte(offset++) !== 0xff) return null;
+    while (byte(offset) === 0xff) offset++;
+    const marker = byte(offset++);
+    if (marker === 0 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd9)) return null;
+    const length = word(offset);
+    if (!Number.isFinite(length) || length < 2 || offset + length > bytes.length - 2) return null;
+    if (marker === 0xda) {
+      const components = byte(offset + 2);
+      return size && components >= 1 && components <= 4 && length === 6 + 2 * components ? size : null;
+    }
+    // Baseline, extended sequential and progressive JPEG; reject duplicate/unsupported frames.
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      if (size || ![0xc0, 0xc1, 0xc2].includes(marker) || length < 8 || byte(offset + 2) !== 8) return null;
+      const components = byte(offset + 7);
+      const height = word(offset + 3), width = word(offset + 5);
+      if (components < 1 || components > 4 || length !== 8 + 3 * components || !validPhotoSize(width, height)) return null;
+      size = { width, height };
+    }
+    offset += length;
+  }
+  return null;
+}
 
 export function encodeHandoff({ animal, gender, scores, photo }: Handoff): string {
   const top = scores.slice(0, 3).map(({ id, percent }) => `${id}-${percent}`).join(',');
@@ -29,6 +67,8 @@ export function decodeHandoff(hash: string): Handoff | null {
   if (rest.length || photo === undefined || !isAnimal(animal) || (gender !== 'male' && gender !== 'female')) return null;
   // "/9j/" is how every base64 JPEG begins.
   if (photo && !/^_9j_[\w-]+$/.test(photo)) return null;
+  const base64 = photo ? fromUrlSafe(photo) : null;
+  if (base64 && !photoDimensions(base64)) return null;
   let text: string;
   try { text = atob(fromUrlSafe(encodedScores)); } catch { return null; }
   const scores: AnimalScore[] = [];
@@ -38,13 +78,13 @@ export function decodeHandoff(hash: string): Handoff | null {
     scores.push({ id: match[1], percent: Number(match[2]), probability: Number(match[2]) / 100 });
   }
   if (scores.length > 3 || scores[0].id !== animal) return null;
-  return { animal, gender, scores, photo: photo ? fromUrlSafe(photo) : null };
+  return { animal, gender, scores, photo: base64 };
 }
 
 /** The same face crop the result image uses, as a JPEG small enough to fit in a link. */
 export function packPhoto(source: HTMLCanvasElement, face: Box | null): string | null {
   const crop = cropAroundFace(source.width, source.height, 0.75, face);
-  for (const [width, height] of [[450, 600], [360, 480], [270, 360]]) {
+  for (const [width, height] of [[MAX_PHOTO_WIDTH, MAX_PHOTO_HEIGHT], [360, 480], [270, 360]]) {
     const canvas = document.createElement('canvas');
     canvas.width = width; canvas.height = height;
     const context = canvas.getContext('2d');
@@ -60,12 +100,17 @@ export function packPhoto(source: HTMLCanvasElement, face: Box | null): string |
 }
 
 export async function unpackPhoto(base64: string): Promise<HTMLCanvasElement> {
+  const expected = photoDimensions(base64);
+  if (!expected) throw new Error('올바르지 않은 결과 사진이에요.');
   const image = new Image();
   image.src = `data:image/jpeg;base64,${base64}`;
   await image.decode();
+  if (!validPhotoSize(image.naturalWidth, image.naturalHeight) || image.naturalWidth !== expected.width || image.naturalHeight !== expected.height) throw new Error('결과 사진의 해상도가 올바르지 않아요.');
   const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
-  canvas.getContext('2d')!.drawImage(image, 0, 0);
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('결과 사진을 열지 못했어요.');
+  context.drawImage(image, 0, 0);
   return canvas;
 }
 

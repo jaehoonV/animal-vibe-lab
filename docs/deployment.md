@@ -35,3 +35,11 @@ npm run test:browser
 로컬 개발 URL은 `http://127.0.0.1:5173/animal-vibe-lab/`입니다. 하위 경로를 바꾸면 Vite `base`와 Playwright `baseURL`을 함께 변경하세요. 다른 호스트의 루트 경로로 배포할 때는 `npm run build -- --base=/`로 빌드 경로를 바꿀 수 있습니다. 정적 서버는 `.wasm`을 `application/wasm`으로 제공해야 합니다. 별도 클라이언트 라우터 없이 해시 링크로 화면 내에서 이동하므로 경로 재작성 설정은 필요하지 않습니다.
 
 공식 문서: [Vite의 GitHub Pages 배포](https://vite.dev/guide/static-deploy.html#github-pages), [GitHub Pages 사용자 지정 워크플로](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+## 페이지 보안 정책
+
+프로덕션 빌드의 홈페이지와 32개 공유 HTML에는 CSP meta와 `referrer=no-referrer`가 포함됩니다. 홈페이지 정책은 로컬 MediaPipe 모델·WASM 실행과 카카오 SDK·공유를 허용하며 임의의 외부 연결·인라인 JavaScript를 차단합니다. 공유 페이지는 JavaScript를 실행하지 않습니다. 개발 서버에는 프로덕션 CSP를 삽입하지 않아 Vite HMR을 유지합니다.
+
+`netlify.toml`의 응답 헤더는 GitHub Pages에 적용되지 않습니다. CSP meta의 `frame-ancestors`도 동작하지 않으므로 이를 추가하지 않았습니다. 대신 앱은 iframe 안에서 사진 업로드·분석 UI를 렌더링하지 않고 사이트를 직접 여는 링크를 표시합니다. 이는 HTTP 프레임 차단 헤더와 동일한 기능이 아니며, 응답 헤더를 제어할 수 있는 호스팅에서는 `frame-ancestors`·`X-Frame-Options` 등을 추가할 수 있습니다.
+
+저장소의 브랜치 보호·ruleset과 카카오 콘솔의 허용 도메인은 별도 운영 설정이며 코드 변경으로 적용되지 않습니다. [보안 검토와 코드 보완](security.md)을 참고하세요.
