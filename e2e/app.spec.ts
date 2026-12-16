@@ -1,0 +1,274 @@
+import { test, expect, type Page } from '@playwright/test';
+import { resolve } from 'node:path';
+
+const faceFile = resolve('public/characters/female/cat.png');
+const maleFile = resolve('public/characters/male/fox.png');
+const genderGroup = (page: Page) => page.locator('.upload-panel').getByRole('radiogroup');
+async function upload(page: Page, file = faceFile) {
+  await page.locator('#photo-upload').setInputFiles(file);
+  await expect(page.getByText('사진 준비 완료')).toBeVisible();
+}
+async function analyze(page: Page) { await page.getByRole('button', { name: '내 동물상 분석하기' }).click(); }
+async function generatedImage(page: Page, mode: 'blank' | 'multiple' | 'tilted') {
+  const base64 = await page.evaluate(async (mode) => {
+    const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 1200;
+    const ctx = canvas.getContext('2d')!; ctx.fillStyle = '#f0e7f5'; ctx.fillRect(0, 0, 1200, 1200);
+    if (mode !== 'blank') {
+      const image = new Image(); image.src = './characters/female/cat.png'; await image.decode();
+      if (mode === 'multiple') { ctx.drawImage(image, 0, 200, 600, 800); ctx.drawImage(image, 600, 200, 600, 800); }
+      else { ctx.translate(600, 600); ctx.rotate(18 * Math.PI / 180); ctx.drawImage(image, -390, -520, 780, 1040); }
+    }
+    return canvas.toDataURL('image/png').split(',')[1];
+  }, mode);
+  await page.locator('#photo-upload').setInputFiles({ name: `${mode}.png`, mimeType: 'image/png', buffer: Buffer.from(base64, 'base64') });
+  await expect(page.getByText('사진 준비 완료')).toBeVisible();
+}
+
+test.beforeEach(async ({ page }) => { await page.goto('./'); });
+
+test('requires gender and a photo, with no default selection', async ({ page }) => {
+  await expect(genderGroup(page).getByRole('radio', { checked: true })).toHaveCount(0);
+  await analyze(page); await expect(page.getByRole('alert')).toContainText('먼저 남자 또는 여자');
+  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
+  await analyze(page); await expect(page.getByRole('alert')).toContainText('사진을 먼저');
+});
+
+test('renders all sixteen animals and handles an intentionally missing portrait', async ({ page }) => {
+  await page.route('**/characters/male/cat.png*', (route) => route.abort());
+  await expect(page.locator('.animal-card')).toHaveCount(16);
+  await page.getByRole('radiogroup', { name: '도감 캐릭터 성별' }).getByRole('radio', { name: '남자', exact: true }).click();
+  await page.locator('.animal-card').first().click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByRole('dialog').getByRole('img', { name: '고양이상 남자 캐릭터 이미지 준비 중' })).toBeVisible();
+  await page.getByRole('radiogroup', { name: '상세 캐릭터 성별' }).getByRole('radio', { name: '여자', exact: true }).click();
+  await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('src', /female\/cat.png/);
+  await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).not.toBeVisible();
+});
+
+test('rejects unsupported, oversized, empty and corrupt images', async ({ page }) => {
+  const input = page.locator('#photo-upload');
+  await input.setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('test') });
+  await expect(page.getByRole('alert')).toContainText('JPG, PNG, WEBP');
+  await input.setInputFiles({ name: 'huge.png', mimeType: 'image/png', buffer: Buffer.alloc(15 * 1024 * 1024 + 1) });
+  await expect(page.getByRole('alert')).toContainText('최대 15MB');
+  await input.setInputFiles({ name: 'empty.png', mimeType: 'image/png', buffer: Buffer.alloc(0) });
+  await expect(page.getByRole('alert')).toContainText('비어 있는');
+  await input.setInputFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not a picture') });
+  await expect(page.getByRole('alert')).toContainText('사진을 열지 못했어요');
+});
+
+for (const gender of ['남자', '여자']) {
+  test(`real local model analyzes a portrait for ${gender}, switches character, resets and sends no remote requests`, async ({ page }) => {
+    const externalRequests: string[] = [];
+    const pageErrors: string[] = [];
+    page.on('request', (request) => {
+      const url = new URL(request.url());
+      if (['http:', 'https:'].includes(url.protocol) && !['127.0.0.1', 'localhost'].includes(url.hostname)) externalRequests.push(request.url());
+    });
+    page.on('pageerror', (error) => pageErrors.push(error.message));
+    await genderGroup(page).getByRole('radio', { name: gender, exact: true }).click();
+    await upload(page, gender === '남자' ? maleFile : faceFile);
+    const started = Date.now();
+    await analyze(page);
+    const scan = page.getByTestId('face-scan');
+    await expect(scan).toBeVisible();
+    await expect(scan.locator('img')).toHaveAttribute('src', /^data:image\/jpeg/);
+    await expect(scan).toHaveAttribute('data-detected', 'true');
+    expect(await scan.locator('circle').count()).toBeGreaterThan(30);
+    for (const region of ['outline', 'eyes', 'details']) expect(await scan.locator(`[data-region="${region}"] line`).count()).toBeGreaterThan(4);
+    await page.locator('.upload-panel').screenshot({ path: `test-results/scan-${gender === '남자' ? 'male' : 'female'}.png` });
+    const result = page.getByTestId('result-panel');
+    await expect(result).toBeVisible();
+    expect(Date.now() - started).toBeGreaterThanOrEqual(2000);
+    await expect(scan).toHaveCount(0);
+    await expect(result.locator('.eyebrow')).toContainText(`${gender} 캐릭터`);
+    await expect(result.locator('.result-art').getByRole('img', { name: new RegExp(`${gender} 캐릭터`) })).toBeVisible();
+    await expect(result.locator('.score-row')).toHaveCount(16);
+    await expect(result.locator('.score-list')).toContainText('말상');
+    await expect(result.locator('.score-list')).toContainText('수달상');
+    const total = await result.locator('.score-percent').allTextContents();
+    expect(total.reduce((sum, text) => sum + parseFloat(text), 0)).toBeCloseTo(100, 6);
+    await expect(result.locator('.measurements dl>div')).toHaveCount(7);
+    const other = gender === '남자' ? '여자' : '남자';
+    await result.getByRole('radio', { name: other, exact: true }).click();
+    await expect(result.locator('.eyebrow')).toContainText(`${other} 캐릭터`);
+    await expect(page.getByRole('radiogroup', { name: '도감 캐릭터 성별' }).getByRole('radio', { name: other, exact: true })).toBeChecked();
+    await page.screenshot({ path: `test-results/result-${gender === '남자' ? 'male' : 'female'}.png`, fullPage: true });
+    if (gender === '여자') {
+      await page.setViewportSize({ width: 390, height: 844 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      await page.screenshot({ path: 'test-results/result-mobile.png', fullPage: true });
+    }
+    await page.getByRole('button', { name: '다른 사진으로 다시하기' }).click();
+    await expect(page.locator('.upload-panel')).toBeVisible();
+    await expect(page.locator('.upload-preview')).toHaveCount(0);
+    expect(externalRequests).toEqual([]); expect(pageErrors).toEqual([]);
+  });
+}
+
+test('no-face photo gives guidance without inventing a result', async ({ page }) => {
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await generatedImage(page, 'blank'); await analyze(page);
+  await expect(page.getByRole('alert')).toContainText('얼굴을 찾지 못했어요');
+  await expect(page.getByTestId('result-panel')).toHaveCount(0);
+});
+
+test('multiple faces require a one-person photo', async ({ page }) => {
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await generatedImage(page, 'multiple'); await analyze(page);
+  await expect(page.getByRole('alert')).toContainText('여러 얼굴');
+});
+
+test('tilted portrait is detected and roll correction is reported', async ({ page }) => {
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await generatedImage(page, 'tilted'); await analyze(page);
+  await expect(page.getByTestId('result-panel')).toBeVisible();
+  const roll = parseFloat(await page.locator('.measurements dl>div').last().locator('dd').innerText());
+  expect(Math.abs(roll)).toBeGreaterThan(10); expect(Math.abs(roll)).toBeLessThan(35);
+});
+
+test('model failure displays a recoverable error and a retry succeeds', async ({ page }) => {
+  await page.route('**/models/face_landmarker.task', (route) => route.abort());
+  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
+  await upload(page); await analyze(page);
+  await expect(page.getByRole('alert')).toContainText('분석 모델을 불러오지 못했어요');
+  await page.unroute('**/models/face_landmarker.task');
+  await analyze(page); await expect(page.getByTestId('result-panel')).toBeVisible();
+});
+
+test('drag and drop prepares an image', async ({ page }) => {
+  const transfer = await page.evaluateHandle(async () => {
+    const blob = await (await fetch('./characters/female/cat.png')).blob();
+    const data = new DataTransfer(); data.items.add(new File([blob], 'dropped.png', { type: 'image/png' })); return data;
+  });
+  await page.locator('.dropzone').dispatchEvent('drop', { dataTransfer: transfer });
+  await expect(page.getByText('사진 준비 완료')).toBeVisible();
+  await expect(page.locator('.preview-info')).toContainText('dropped.png');
+});
+
+test('desktop and mobile layouts have no horizontal overflow', async ({ page }) => {
+  for (const width of [1440, 900, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: `test-results/home-${width}.png`, fullPage: true });
+    const layout = await page.evaluate(() => ({
+      width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth,
+      outside: Array.from(document.querySelectorAll('body *')).filter((el) => el.getBoundingClientRect().right > innerWidth + 1).map((el) => ({ tag: el.tagName, cls: el.className, right: el.getBoundingClientRect().right })).slice(0, 20),
+    }));
+    expect(layout.scrollWidth, JSON.stringify(layout)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('GitHub Pages subpath loads static assets and the real model without root-path requests', async ({ page }) => {
+  const assetPaths: string[] = [];
+  const failedAssets: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.protocol.startsWith('http') && /\/(assets|characters|models|wasm)\//.test(url.pathname)) assetPaths.push(url.pathname);
+  });
+  page.on('response', (response) => {
+    if (response.status() >= 400) failedAssets.push(`${response.status()} ${response.url()}`);
+  });
+  await page.reload();
+  await expect(page).toHaveURL(/\/animal-vibe-lab\/$/);
+  await expect.poll(() => page.locator('.hero-cat img').evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const icon = await page.request.get('./favicon.svg');
+  expect(icon.ok()).toBe(true);
+  expect(icon.headers()['content-type']).toContain('image/svg+xml');
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await upload(page); await analyze(page);
+  await expect(page.getByTestId('result-panel')).toBeVisible();
+  expect(assetPaths.some((path) => path.includes('/wasm/'))).toBe(true);
+  expect(assetPaths.some((path) => path.endsWith('/face_landmarker.task'))).toBe(true);
+  expect(assetPaths.every((path) => path.startsWith('/animal-vibe-lab/'))).toBe(true);
+  expect(failedAssets).toEqual([]);
+});
+
+test('all thirty-two portraits load and the six added animals open for both genders', async ({ page }) => {
+  const ids = ['cat', 'fox', 'dog', 'rabbit', 'snake', 'owl', 'alpaca', 'hamster', 'leopard', 'bear', 'tiger', 'deer', 'wolf', 'quokka', 'horse', 'otter'];
+  for (const [gender, label] of [['male', '남자'], ['female', '여자']]) {
+    await page.getByRole('radiogroup', { name: '도감 캐릭터 성별' }).getByRole('radio', { name: label, exact: true }).click();
+    for (let i = 0; i < ids.length; i++) {
+      const card = page.locator('.animal-card').nth(i);
+      await card.scrollIntoViewIfNeeded();
+      const portrait = card.locator('img');
+      await expect(portrait).toHaveAttribute('src', new RegExp(`${gender}/${ids[i]}\\.png`));
+      await expect.poll(() => portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      if (i >= 10) {
+        await card.click();
+        const dialog = page.getByRole('dialog');
+        await expect(dialog).toBeVisible();
+        await expect(dialog.locator('img')).toHaveAttribute('src', new RegExp(`${gender}/${ids[i]}\\.png`));
+        await expect(dialog.locator('.trait-list li')).toHaveCount(3);
+        await expect(dialog.locator('.appearance-summary')).toContainText('외형 포인트');
+        await page.keyboard.press('Escape');
+      }
+    }
+    await expect(page.locator('.animal-grid .character-fallback')).toHaveCount(0);
+    await page.keyboard.press('Tab');
+    await page.locator('.animal-grid').screenshot({ path: `test-results/collection-${gender}.png` });
+  }
+});
+
+test('horse and otter keep gender-aware fallbacks and portrait layout when images fail', async ({ page }) => {
+  await page.route('**/characters/**/horse.png*', (route) => route.abort());
+  await page.route('**/characters/**/otter.png*', (route) => route.abort());
+  await page.reload();
+  for (const gender of ['남자', '여자']) {
+    await page.getByRole('radiogroup', { name: '도감 캐릭터 성별' }).getByRole('radio', { name: gender, exact: true }).click();
+    for (const name of ['말상', '수달상']) {
+      const card = page.getByRole('button', { name: `${name} ${gender} 자세히 보기`, exact: true });
+      await card.scrollIntoViewIfNeeded();
+      await expect(card.getByRole('img', { name: `${name} ${gender} 캐릭터 이미지 준비 중` })).toBeVisible();
+      const box = await card.locator('.character-image').boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height / box!.width).toBeCloseTo(4 / 3, 1);
+      await card.click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog.getByRole('img', { name: `${name} ${gender} 캐릭터 이미지 준비 중` })).toBeVisible();
+      await expect(dialog.locator('.trait-list li')).toHaveCount(3);
+      await page.keyboard.press('Escape');
+    }
+  }
+  await expect(page.locator('.animal-card')).toHaveCount(16);
+});
+
+test('replacing a photo and cancelling a scan discard pending work and allow a fresh analysis', async ({ page }) => {
+  let releaseModel!: () => void;
+  const modelGate = new Promise<void>((resolve) => { releaseModel = resolve; });
+  await page.route('**/models/face_landmarker.task', async (route) => { await modelGate; await route.continue(); });
+  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
+  await upload(page); await analyze(page);
+  await expect(page.getByTestId('face-scan')).toBeVisible();
+  // A pending model load has no invented facial points.
+  await expect(page.getByTestId('face-scan').locator('circle')).toHaveCount(0);
+  await upload(page, maleFile);
+  await expect(page.getByTestId('face-scan')).toHaveCount(0);
+  await expect(page.locator('.preview-info')).toContainText('fox.png');
+  releaseModel();
+  await analyze(page);
+  await expect(page.getByTestId('face-scan')).toHaveAttribute('data-detected', 'true');
+  await page.getByRole('button', { name: '분석 취소', exact: true }).click();
+  await expect(page.getByTestId('face-scan')).toHaveCount(0);
+  await expect(page.locator('.upload-preview')).toHaveCount(0);
+  await expect(page.getByTestId('result-panel')).toHaveCount(0);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await upload(page); await analyze(page);
+  await expect(page.getByTestId('result-panel')).toBeVisible();
+});
+
+test('reduced motion keeps static landmark feedback and the scan fits a narrow mobile screen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 900 });
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await upload(page); await analyze(page);
+  const scan = page.getByTestId('face-scan');
+  await expect(scan).toBeVisible();
+  await expect(scan.locator('.scan-sweep')).toHaveCSS('display', 'none');
+  await expect(scan.getByRole('status')).toContainText('중');
+  await expect(scan).toHaveAttribute('data-detected', 'true');
+  expect(await scan.evaluate((element) => element.getAnimations({ subtree: true }).filter((animation) => animation.playState === 'running').length)).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator('.upload-panel').screenshot({ path: 'test-results/scan-reduced-mobile.png' });
+  await expect(page.getByTestId('result-panel')).toBeVisible();
+});
