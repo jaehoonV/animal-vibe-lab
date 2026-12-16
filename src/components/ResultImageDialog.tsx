@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, ExternalLink, LoaderCircle, Share2, X } from 'lucide-react';
+import { Download, LoaderCircle, Share2, X } from 'lucide-react';
 import { getAnimal, type Animal, type Gender } from '../data/animals';
 import type { AnimalScore } from '../lib/scoring';
 import { createResultImage, RESULT_IMAGE_HEIGHT, RESULT_IMAGE_WIDTH, type Box } from '../lib/result-image';
-import { appLink, canShareFile, isInAppBrowser, isPhone, kakaoExternalUrl, saveMethod, shareFile } from '../lib/share';
+import { canShareFile, isInAppBrowser, kakaoExternalUrl, saveMethod, shareFile } from '../lib/share';
 import { encodeHandoff, packPhoto } from '../lib/handoff';
 
 const readDataUrl = (blob: Blob) => new Promise<string>((resolve, reject) => {
@@ -13,8 +13,8 @@ const readDataUrl = (blob: Blob) => new Promise<string>((resolve, reject) => {
   reader.readAsDataURL(blob);
 });
 
-interface Props { animal: Animal; gender: Gender; scores: AnimalScore[]; photo: HTMLCanvasElement | null; face: Box | null; forInstagram: boolean; autoSave?: boolean; onClose: () => void }
-export function ResultImageDialog({ animal, gender, scores, photo, face, forInstagram, autoSave = false, onClose }: Props) {
+interface Props { animal: Animal; gender: Gender; scores: AnimalScore[]; photo: HTMLCanvasElement | null; face: Box | null; autoSave?: boolean; onClose: () => void }
+export function ResultImageDialog({ animal, gender, scores, photo, face, autoSave = false, onClose }: Props) {
   const method = saveMethod(navigator.userAgent);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [includePhoto, setIncludePhoto] = useState(photo !== null);
@@ -61,8 +61,7 @@ export function ResultImageDialog({ animal, gender, scores, photo, face, forInst
         {result ? <img src={result.url} width={RESULT_IMAGE_WIDTH} height={RESULT_IMAGE_HEIGHT} alt={`내 얼굴상은 ${animal.name} 결과 이미지`} /> : error ? <p role="alert">{error}</p> : <p role="status"><LoaderCircle className="spin" size={18} />이미지를 만들고 있어요</p>}
       </div>
       <div className="image-dialog-copy">
-        <h2 id="image-dialog-title">{forInstagram ? '인스타그램에 올리기' : '내 결과 이미지'}</h2>
-        {forInstagram && <p>{'인스타그램은 링크 대신 이미지로 올려요.\n'}{shareable ? '이미지 공유를 누르고 인스타그램을 골라 주세요.' : '이미지를 저장한 뒤 인스타그램 앱에서 올려 주세요.'}</p>}
+        <h2 id="image-dialog-title">내 결과 이미지</h2>
         {photo && <label className="photo-toggle"><input type="checkbox" checked={includePhoto} onChange={(event) => setIncludePhoto(event.target.checked)} />내 사진 넣기</label>}
         <p>{includePhoto ? '이미지를 받는 사람에게 내 사진이 보여요.' : '캐릭터만 들어간 이미지예요.'}{'\n이미지는 이 기기에서만 만들어요.'}</p>
         <div className="image-actions">
@@ -73,7 +72,6 @@ export function ResultImageDialog({ animal, gender, scores, photo, face, forInst
         </div>
         <p className="share-status" role="status">{message}</p>
         {method === 'handoff' && <p>휴대폰 브라우저가 열리면서 자동으로 저장돼요.{includePhoto && '\n사진은 서버에 올리지 않아요.\n휴대폰 브라우저 방문 기록에는 남을 수 있어요.'}</p>}
-        {forInstagram && isPhone(navigator.userAgent) && <a className="instagram-open" href={appLink('instagram', 'https://www.instagram.com/', navigator.userAgent)}>저장했다면 인스타그램 열기<ExternalLink size={14} /></a>}
       </div>
     </div>
   </dialog>;

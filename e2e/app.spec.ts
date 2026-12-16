@@ -76,7 +76,7 @@ for (const gender of ['남자', '여자']) {
     await expect(scan).toHaveAttribute('data-detected', 'true');
     expect(await scan.locator('circle').count()).toBeGreaterThan(30);
     for (const region of ['outline', 'eyes', 'details']) expect(await scan.locator(`[data-region="${region}"] line`).count()).toBeGreaterThan(4);
-    await page.locator('.upload-panel').screenshot({ path: `test-results/scan-${gender === '남자' ? 'male' : 'female'}.png` });
+    await page.screenshot({ fullPage: true, path: `test-results/scan-${gender === '남자' ? 'male' : 'female'}.png` });
     const result = page.getByTestId('result-panel');
     await expect(result).toBeVisible();
     expect(Date.now() - started).toBeGreaterThanOrEqual(2000);
@@ -323,7 +323,7 @@ test('result image is made on request, with or without the photo, and can be sav
   await page.reload();
   await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await upload(page); await analyze(page);
-  await page.getByRole('button', { name: '내 사진으로 결과 이미지 만들기' }).click();
+  await page.getByRole('button', { name: '결과 이미지 만들기', exact: true }).click();
   const dialog = page.getByRole('dialog');
   const preview = dialog.getByRole('img', { name: /내 얼굴상은 .+상 결과 이미지/ });
   await expect.poll(() => preview.evaluate((img) => `${(img as HTMLImageElement).naturalWidth}x${(img as HTMLImageElement).naturalHeight}`)).toBe('1080x1920');
@@ -342,8 +342,8 @@ test('result image is made on request, with or without the photo, and can be sav
   await save('test-results/result-image-character.jpg');
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
-  await page.getByRole('button', { name: '인스타그램' }).click();
-  await expect(dialog.getByRole('heading', { name: '인스타그램에 올리기' })).toBeVisible();
+  await expect(page.locator('.share-targets').getByText('인스타그램')).toHaveCount(0);
+  await page.locator('.share-result').screenshot({ path: 'test-results/share-desktop.png' });
 });
 
 test.describe('KakaoTalk in-app browser on a phone', () => {
@@ -372,7 +372,7 @@ test.describe('KakaoTalk in-app browser on a phone', () => {
     await share.getByRole('button', { name: '카카오톡' }).click();
     await expect(share.getByRole('status')).toContainText('카카오톡 대화방에 붙여 넣으면');
     await share.screenshot({ path: 'test-results/share-kakao.png' });
-    await share.getByRole('button', { name: '내 사진으로 결과 이미지 만들기' }).click();
+    await share.getByRole('button', { name: '결과 이미지 만들기', exact: true }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByRole('img')).toBeVisible();
     await expect(dialog.getByRole('button', { name: '이미지 공유' })).toHaveCount(0);
@@ -416,17 +416,16 @@ test.describe('KakaoTalk in-app browser on a phone', () => {
   });
 });
 
-test('KakaoTalk on an iPhone saves through a data URL and links to Instagram', async ({ browser, baseURL }) => {
+test('KakaoTalk on an iPhone saves through a data URL', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 KAKAOTALK 25.9.1' });
   const page = await context.newPage();
   await page.goto(baseURL!);
   await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await upload(page); await analyze(page);
-  await page.getByRole('button', { name: '인스타그램' }).click();
+  await page.getByRole('button', { name: '결과 이미지 만들기', exact: true }).click();
   const save = page.getByRole('dialog').getByRole('link', { name: '이미지 저장' });
   await expect(save).toHaveAttribute('href', /^data:image\/jpeg;base64,/);
   await expect(save).toHaveAttribute('download', /\.jpg$/);
-  await expect(page.getByRole('dialog').getByRole('link', { name: /인스타그램 열기/ })).toHaveAttribute('href', 'https://www.instagram.com/');
   await context.close();
 });
 
@@ -461,4 +460,23 @@ test('animal marquee loops without a gap, pauses on hover and stays still for re
   await page.locator('.faq summary').click();
   await expect(page.locator('.faq li')).toHaveCount(5);
   await page.locator('.faq').screenshot({ path: 'test-results/faq-mobile.png' });
+});
+
+test('phones can take a photo directly while computers only see the file picker', async ({ page, browser, baseURL }) => {
+  await expect(page.getByRole('button', { name: '사진 찍기' })).toHaveCount(0);
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.1 (INAPP)' });
+  const phone = await context.newPage();
+  await phone.goto(baseURL!);
+  await expect(phone.locator('#photo-camera')).toHaveAttribute('capture', 'user');
+  await phone.locator('.upload-panel').screenshot({ path: 'test-results/upload-camera.png' });
+  await genderGroup(phone).getByRole('radio', { name: '여자', exact: true }).click();
+  const [chooser] = await Promise.all([phone.waitForEvent('filechooser'), phone.getByRole('button', { name: '사진 찍기' }).click()]);
+  await chooser.setFiles('public/characters/female/cat.png');
+  await expect(phone.getByText('사진 준비 완료')).toBeVisible();
+  await expect(phone.getByRole('button', { name: '다시 찍기' })).toBeVisible();
+  await phone.locator('.upload-panel').screenshot({ path: 'test-results/upload-camera-ready.png' });
+  await analyze(phone);
+  await phone.setViewportSize({ width: 320, height: 700 });
+  expect(await phone.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await context.close();
 });

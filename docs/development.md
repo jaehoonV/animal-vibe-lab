@@ -42,6 +42,7 @@ npm run test:browser # 실제 모델을 사용하는 Playwright 테스트 (Micro
 - `src/lib/face-landmarker.ts`: 지연 로딩되는 로컬 모델과 WASM, CPU 단일 이미지 분석, 최대 5개 얼굴 검출. 두 개 이상이면 분석 결과를 만들지 않습니다.
 - `src/lib/analysis-session.ts`: 기본 2초 스캔 연출과 추론을 함께 기다리는 세션. 윤곽 → 눈매 → 코·입 상태 전환, 취소 시 타이머·프레임 정리.
 - `src/components/FaceScan.tsx`, `src/lib/scan-geometry.ts`: 실제 업로드 사진 위에 검출 좌표의 점·연결선·스캔라인 표시. 모션 감소 설정에서는 정적인 점·선과 상태 문구를 사용합니다.
+- `src/components/UploadPanel.tsx`의 `사진 찍기`: 휴대폰에서만 보이며 `<input capture="user">`로 휴대폰의 카메라 앱을 엽니다. 페이지가 카메라 권한을 요청하지 않습니다.
 - `src/components/`: 업로드, 공유 성별 선택, 결과 카드, 측정값, 분포, 도감과 키보드를 지원하는 상세 dialog.
 - `src/lib/share.ts`, `src/lib/kakao.ts`, `src/lib/result-image.ts`, `src/lib/handoff.ts`와 관련 컴포넌트: 공유와 결과 이미지 저장. [sharing.md](sharing.md)에서 설명합니다.
 - `src/lib/security.ts`: 홈페이지·정적 공유 페이지의 프로덕션 CSP. `src/main.tsx`는 iframe 안에서 사진 UI를 렌더링하지 않습니다. [security.md](security.md)에 보완 내용과 한계를 기록합니다.
@@ -52,6 +53,12 @@ npm run test:browser # 실제 모델을 사용하는 Playwright 테스트 (Micro
 성별은 자동 추정하지 않습니다. 사용자가 고른 성별을 캐릭터 이미지·문구·도감과 결과에 공유합니다. `scoreAnimals(features, gender)`는 해당 성별 프로필을 읽습니다. 현재 두 프로필의 점수 기준은 동일합니다. 검증된 성별 보정 데이터가 없는 상태에서 임의의 성별 편향을 추가하지 않기 위한 선택입니다. 성별별 프로필은 추후 근거 있는 데이터로 교체할 수 있습니다.
 
 점수는 6개 얼굴 지표와 임의의 동물상 프로필 사이의 상대 유사도입니다. 학습된 동물상 분류 모델의 정확도나 검증된 확률이 아니며, 표정·촬영 각도·얼굴 가림·조명에 영향을 받습니다. roll만 보정하며 큰 yaw/pitch와 원근을 복원하지는 않습니다.
+
+### 기준값 조절 (2026-12-16)
+
+`FEATURE_CENTERS`와 `FEATURE_SCALES`는 캐릭터 사진 32장 중 모델이 한 얼굴로 인식한 31장을 실제로 측정한 평균과 퍼진 정도(표준편차의 1.25배)입니다. 16종의 `target`은 이 평균을 중심으로 배치했습니다. 이전 기준은 실제 측정 범위를 벗어나 있어, 31장 중 24장이 호랑이상으로 나오고 토끼·뱀·사슴 등은 거의 나올 수 없었습니다.
+
+측정값과 같은 분포로 만든 가상의 얼굴 4만 개에서는 동물별 1위 비율이 3.1~9.0%입니다. `src/tests/scoring.test.ts`가 한 동물로 쏠리거나 나오지 않는 동물이 생기는지 검사합니다. 실제 사람들의 사진으로 검증한 값은 아니며, AI로 만든 젊은 인물 사진에 맞춘 기준입니다.
 
 ## 분석 흐름
 

@@ -1,11 +1,12 @@
-import { useRef, useState, type DragEvent } from 'react';
-import { ArrowRight, ImagePlus, LockKeyhole, ScanFace, Check, X, LoaderCircle, AlertCircle } from 'lucide-react';
+import { useRef, useState, type ChangeEvent, type DragEvent } from 'react';
+import { ArrowRight, Camera, ImagePlus, LockKeyhole, ScanFace, Check, X, LoaderCircle, AlertCircle } from 'lucide-react';
 import type { Gender } from '../data/animals';
 import type { PreparedImage } from '../lib/image';
 import { GenderSelector } from './GenderSelector';
 import { FaceScan } from './FaceScan';
 import type { FaceScanData } from '../lib/scan-geometry';
 import type { ScanPhase } from '../lib/analysis-session';
+import { isPhone } from '../lib/share';
 
 export type AnalysisStage = 'idle' | 'preparing' | 'loading' | 'analyzing';
 const STAGE_LABEL = { idle: '내 동물상 분석하기', preparing: '사진을 준비하고 있어요', loading: '로컬 분석 모델을 불러오는 중', analyzing: '얼굴의 비율과 분위기를 살펴보는 중' };
@@ -17,6 +18,7 @@ interface Props {
 }
 export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, error, onAnalyze, scan, scanPhase }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const dragDepth = useRef(0);
   const busy = stage !== 'idle';
@@ -25,6 +27,7 @@ export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, e
     event.preventDefault(); dragDepth.current = 0; setIsDragging(false);
     if (event.dataTransfer.files[0]) onFile(event.dataTransfer.files[0]);
   };
+  const handlePick = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (file) onFile(file); event.target.value = ''; };
   return <div className="upload-panel" aria-busy={stage === 'preparing'}>
     <div className="upload-grid">
       <div className="gender-step">
@@ -36,7 +39,7 @@ export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, e
       <div className="photo-step">
         <div className="step-label"><span>02</span> 얼굴 사진을 올려 주세요</div>
         <input ref={inputRef} id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" aria-label="얼굴 사진 파일 선택" disabled={stage === 'preparing'}
-          onChange={(event) => { const file = event.target.files?.[0]; if (file) onFile(file); event.target.value = ''; }} />
+          onChange={handlePick} />
         <div className={`dropzone ${isDragging ? 'dragging' : ''} ${image ? 'has-image' : ''} ${scanning ? 'is-scanning' : ''}`}
           onDragEnter={(e) => { e.preventDefault(); dragDepth.current++; setIsDragging(true); }}
           onDragOver={(e) => e.preventDefault()}
@@ -53,6 +56,11 @@ export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, e
             <small>JPG, PNG, WEBP · 최대 15MB</small>
           </button>}
         </div>
+        {/* Opens the phone's own camera app, so this page never needs camera permission. Computers ignore `capture`. */}
+        {isPhone(navigator.userAgent) && !scanning && <>
+          <input ref={cameraRef} id="photo-camera" type="file" accept="image/*" capture="user" className="sr-only" tabIndex={-1} aria-hidden="true" disabled={busy} onChange={handlePick} />
+          <button type="button" className="button button-light camera-button" onClick={() => cameraRef.current?.click()} disabled={busy}><Camera size={18} />{image ? '다시 찍기' : '사진 찍기'}</button>
+        </>}
       </div>
     </div>
     {error && <div className="error-message" role="alert"><AlertCircle size={18} /><span>{error}</span></div>}

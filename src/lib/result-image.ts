@@ -3,7 +3,7 @@ import type { Point } from './geometry';
 import type { AnimalScore } from './scoring';
 import { SITE_URL } from './share';
 
-/** 9:16, so it fills an Instagram story. */
+/** 9:16, so it fills a phone screen or a story. */
 export const RESULT_IMAGE_WIDTH = 1080;
 export const RESULT_IMAGE_HEIGHT = 1920;
 export interface Box { x: number; y: number; width: number; height: number }

@@ -21,5 +21,5 @@ export function HandoffResult() {
     }, () => { if (active) setHandoff(null); });
     return () => { active = false; };
   }, []);
-  return handoff && ready && <ResultImageDialog animal={getAnimal(handoff.animal)} gender={handoff.gender} scores={handoff.scores} photo={photo} face={null} forInstagram={false} autoSave onClose={() => { setHandoff(null); setPhoto(null); }} />;
+  return handoff && ready && <ResultImageDialog animal={getAnimal(handoff.animal)} gender={handoff.gender} scores={handoff.scores} photo={photo} face={null} autoSave onClose={() => { setHandoff(null); setPhoto(null); }} />;
 }

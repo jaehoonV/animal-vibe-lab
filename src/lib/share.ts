@@ -104,7 +104,7 @@ export async function shareResult(payload: SharePayload, nav: Navigator = naviga
   return copyLink(payload.url, nav);
 }
 
-/** Services with a public share URL. Instagram has none and takes images only; KakaoTalk needs its SDK (see kakao.ts). */
+/** Services with a public share URL. KakaoTalk needs its SDK (see kakao.ts). */
 export function socialLinks({ text, url }: Pick<SharePayload, 'text' | 'url'>): Record<'facebook' | 'threads' | 'x', string> {
   const query = (values: Record<string, string>) => new URLSearchParams(values).toString().replace(/\+/g, '%20');
   return {
@@ -121,7 +121,7 @@ export async function shareFile(file: File, nav: Navigator = navigator): Promise
 
 const isAndroid = (userAgent: string): boolean => /Android/i.test(userAgent);
 export const isPhone = (userAgent: string): boolean => /Android|iPhone|iPad|iPod/i.test(userAgent);
-const ANDROID_APPS = { facebook: 'com.facebook.katana', threads: 'com.instagram.barcelona', x: 'com.twitter.android', instagram: 'com.instagram.android' };
+const ANDROID_APPS = { facebook: 'com.facebook.katana', threads: 'com.instagram.barcelona', x: 'com.twitter.android' };
 /** On Android, names the installed app to open and falls back to the web page without it. iPhones open apps from the https link itself. */
 export function appLink(service: keyof typeof ANDROID_APPS, url: string, userAgent: string): string {
   if (!isAndroid(userAgent)) return url;

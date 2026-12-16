@@ -1,6 +1,6 @@
 # 공유와 결과 이미지
 
-- `src/lib/share.ts`, `src/components/ShareResult.tsx`: 카카오톡·인스타그램·페이스북·스레드·X 공유와 링크 복사. 기기의 공유 창을 지원하면 `더보기`도 표시합니다.
+- `src/lib/share.ts`, `src/components/ShareResult.tsx`: 카카오톡·페이스북·스레드·X 공유와 링크 복사. 기기의 공유 창을 지원하면 `더보기`도 표시합니다.
 - `src/lib/kakao.ts`: 카카오 SDK 로딩과 카카오톡 공유.
 - `src/lib/result-image.ts`, `src/components/ResultImageDialog.tsx`: 1080×1920 결과 이미지를 canvas로 만들어 저장·공유. 얼굴 위치를 기준으로 사진을 자르며, 내 사진을 뺄 수 있습니다.
 - `src/lib/handoff.ts`, `src/components/HandoffResult.tsx`: 안드로이드 카카오톡에서 휴대폰 브라우저로 결과 전달.
