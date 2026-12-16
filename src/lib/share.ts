@@ -1,0 +1,102 @@
+import type { Animal, Gender } from '../data/animals';
+
+/** Social crawlers need absolute URLs and do not run JavaScript, so the deployed address is fixed here. */
+export const SITE_URL = 'https://jaehoonv.github.io/animal-vibe-lab/';
+export const SHARE_GENDERS: readonly Gender[] = ['female', 'male'];
+export const CARD_WIDTH = 1200;
+export const CARD_HEIGHT = 630;
+/** Bump after regenerating the cards: social apps cache preview images by URL. */
+const CARD_REVISION = '1';
+
+export const shareSlug = (animal: Pick<Animal, 'id'>, gender: Gender): string => `${animal.id}-${gender}`;
+export const sharePagePath = (animal: Pick<Animal, 'id'>, gender: Gender): string => `share/${shareSlug(animal, gender)}/`;
+export const shareCardPath = (slug: string): string => `share-cards/${slug}.jpg?v=${CARD_REVISION}`;
+export const shareTitle = (animal: Pick<Animal, 'name'>): string => `내 얼굴상은 ${animal.name}!`;
+export const shareText = (animal: Pick<Animal, 'name' | 'emoji'>): string => `${animal.emoji} ${shareTitle(animal)} 너는 어떤 동물상이야?`;
+
+const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+
+export function socialMeta({ title, description, url, image, imageAlt }: { title: string; description: string; url: string; image: string; imageAlt: string }): string {
+  const tags: [attribute: 'property' | 'name', key: string, content: string][] = [
+    ['property', 'og:type', 'website'],
+    ['property', 'og:site_name', 'ANIMAL VIBE LAB'],
+    ['property', 'og:locale', 'ko_KR'],
+    ['property', 'og:title', title],
+    ['property', 'og:description', description],
+    ['property', 'og:url', url],
+    ['property', 'og:image', image],
+    ['property', 'og:image:type', 'image/jpeg'],
+    ['property', 'og:image:width', String(CARD_WIDTH)],
+    ['property', 'og:image:height', String(CARD_HEIGHT)],
+    ['property', 'og:image:alt', imageAlt],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', title],
+    ['name', 'twitter:description', description],
+    ['name', 'twitter:image', image],
+  ];
+  return tags.map(([attribute, key, content]) => `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`).join('\n    ');
+}
+
+export const homeMeta = (): string => socialMeta({
+  title: '나는 어떤 동물상일까? · ANIMAL VIBE LAB',
+  description: '사진 한 장으로 찾는 16가지 동물상. 사진은 전송되지 않아요.',
+  url: SITE_URL,
+  image: SITE_URL + shareCardPath('home'),
+  imageAlt: '나는 어떤 동물상일까? ANIMAL VIBE LAB',
+});
+
+/** A small static page per result: crawlers read its card, people see the result and a link to the test. */
+export function renderSharePage(animal: Animal, gender: Gender): string {
+  const title = shareTitle(animal);
+  const description = `${animal.headline} · 사진 한 장으로 나의 동물상도 찾아보세요.`;
+  const card = shareCardPath(shareSlug(animal, gender));
+  const e = escapeHtml;
+  return `<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="${e(animal.background)}" />
+    <meta name="description" content="${e(description)}" />
+    ${socialMeta({ title, description, url: SITE_URL + sharePagePath(animal, gender), image: SITE_URL + card, imageAlt: `${title} ${animal.headline}` })}
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <title>${e(title)} · ANIMAL VIBE LAB</title>
+    <style>
+      *{box-sizing:border-box}
+      body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:${e(animal.background)};color:#2d2933;font-family:Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;word-break:keep-all}
+      main{width:min(640px,100%)}
+      img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 18px 50px #3a274526}
+      h1{margin:28px 0 6px;font-size:28px;line-height:1.35}
+      p{margin:0;font-size:15px;line-height:1.7;color:#625b69}
+      a{display:inline-block;margin-top:24px;padding:15px 28px;border-radius:11px;background:#7851c9;color:#fff;font-size:16px;font-weight:650;text-decoration:none}
+      a:focus-visible{outline:3px solid #2d2933;outline-offset:3px}
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="../../${e(card)}" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" alt="${e(`${animal.name} 결과 카드`)}" />
+      <h1>${e(title)}</h1>
+      <p>${e(animal.headline)}</p>
+      <a href="../../#test">나도 동물상 찾기</a>
+    </main>
+  </body>
+</html>
+`;
+}
+
+export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed';
+export interface SharePayload { title: string; text: string; url: string }
+
+export async function copyLink(url: string, nav: Navigator = navigator): Promise<ShareOutcome> {
+  try { await nav.clipboard.writeText(url); return 'copied'; } catch { return 'failed'; }
+}
+
+/** Use the device share sheet when there is one; otherwise copy the link. Closing the sheet is not an error. */
+export async function shareResult(payload: SharePayload, nav: Navigator = navigator): Promise<ShareOutcome> {
+  if (typeof nav.share === 'function') {
+    try { await nav.share(payload); return 'shared'; } catch (cause) {
+      if (cause instanceof Error && cause.name === 'AbortError') return 'cancelled';
+    }
+  }
+  return copyLink(payload.url, nav);
+}

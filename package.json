@@ -10,7 +10,8 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:browser": "playwright test",
-    "setup:assets": "node scripts/setup-assets.mjs"
+    "setup:assets": "node scripts/setup-assets.mjs",
+    "setup:share-cards": "node scripts/generate-share-cards.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.4.0",

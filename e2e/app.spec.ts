@@ -272,3 +272,39 @@ test('reduced motion keeps static landmark feedback and the scan fits a narrow m
   await page.locator('.upload-panel').screenshot({ path: 'test-results/scan-reduced-mobile.png' });
   await expect(page.getByTestId('result-panel')).toBeVisible();
 });
+
+test('result can be shared as a link whose page carries its own card', async ({ page, context, baseURL }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: (data: ShareData) => { (window as unknown as { shared: ShareData }).shared = data; return Promise.resolve(); } }); });
+  await page.reload();
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await upload(page); await analyze(page);
+  const result = page.getByTestId('result-panel');
+  await expect(result.locator('.result-copy h3')).toContainText('내 얼굴상은');
+  const card = result.locator('.share-result>img');
+  await expect.poll(() => card.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1200);
+  await result.getByRole('button', { name: '공유하기', exact: true }).click();
+  const shared = await page.evaluate(() => (window as unknown as { shared: ShareData }).shared);
+  expect(shared.text).toMatch(/내 얼굴상은 .+상!/);
+  expect(shared.url).toMatch(new RegExp(`^${baseURL}share/[a-z]+-female/$`));
+  await result.getByRole('button', { name: '링크 복사' }).click();
+  await expect(result.getByRole('status')).toContainText('링크를 복사했어요');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(shared.url);
+  await page.evaluate(() => document.fonts.ready);
+  await result.screenshot({ path: 'test-results/share-desktop.png' });
+  await page.setViewportSize({ width: 320, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await result.screenshot({ path: 'test-results/share-mobile.png' });
+
+  const html = await (await page.request.get(shared.url!)).text();
+  expect(html).toContain(`<meta property="og:title" content="${shared.title}" />`);
+  const image = html.match(/property="og:image" content="([^"]+)"/)![1];
+  const local = await page.request.get(new URL(image).pathname + new URL(image).search);
+  expect(local.headers()['content-type']).toContain('image/jpeg');
+  await page.goto(shared.url!);
+  await expect(page.getByRole('heading', { name: shared.title! })).toBeVisible();
+  await page.screenshot({ path: 'test-results/share-page.png' });
+  await page.getByRole('link', { name: '나도 동물상 찾기' }).click();
+  await expect(page.locator('.upload-panel')).toBeVisible();
+});

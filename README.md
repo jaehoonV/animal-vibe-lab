@@ -33,6 +33,7 @@ npm run test:browser # 실제 모델을 사용하는 Playwright 테스트 (Micro
 - `src/lib/analysis-session.ts`: 기본 2초 스캔 연출과 추론을 함께 기다리는 세션. 윤곽 → 눈매 → 코·입 상태 전환, 취소 시 타이머·프레임 정리.
 - `src/components/FaceScan.tsx`, `src/lib/scan-geometry.ts`: 실제 업로드 사진 위에 검출 좌표의 점·연결선·스캔라인 표시. 모션 감소 설정에서는 정적인 점·선과 상태 문구를 사용합니다.
 - `src/components/`: 업로드, 공유 성별 선택, 결과 카드, 측정값, 분포, 도감과 키보드를 지원하는 상세 dialog.
+- `src/lib/share.ts`, `src/components/ShareResult.tsx`: 결과 공유. 기기의 공유 창을 열고, 지원하지 않으면 링크를 복사합니다.
 - `src/tests/`, `e2e/`: 단위 테스트와 실제 브라우저 통합 테스트.
 
 성별은 자동 추정하지 않습니다. 사용자가 고른 성별을 캐릭터 이미지·문구·도감과 결과에 공유합니다. `scoreAnimals(features, gender)`는 해당 성별 프로필을 읽습니다. 현재 두 프로필의 점수 기준은 동일합니다. 검증된 성별 보정 데이터가 없는 상태에서 임의의 성별 편향을 추가하지 않기 위한 선택입니다. 성별별 프로필은 추후 근거 있는 데이터로 교체할 수 있습니다.
@@ -44,6 +45,12 @@ npm run test:browser # 실제 모델을 사용하는 Playwright 테스트 (Micro
 ## 개인정보
 
 사진은 `createObjectURL`로 브라우저에서 열고 canvas로 축소합니다. 원본 object URL은 처리가 끝나면 해제합니다. 축소된 미리보기와 측정값은 React 메모리에만 있습니다. 네트워크 전송, 쿠키, localStorage, IndexedDB, 분석 추적 도구를 사용하지 않습니다. 다시하기·사진 교체 시 관련 상태를 해제하고 새로고침·창 닫기 시 메모리가 사라집니다. 배포된 페이지와 정적 모델은 호스팅 서버에서 내려받지만 사진은 전송하지 않습니다. 운영체제 수준의 즉시 메모리 소거까지 보장하는 기능은 아닙니다.
+
+## SNS 공유 카드
+
+SNS는 JavaScript를 실행하지 않고 메타 태그만 읽으므로, 빌드할 때 `vite.config.ts`가 동물상·성별마다 정적 페이지 `share/{동물}-{성별}/`(32개)를 만듭니다. 각 페이지는 "내 얼굴상은 ○○상!" 제목과 1200×630 카드 이미지를 갖습니다. 공유 링크에는 동물상과 캐릭터 성별만 들어가며, 업로드한 사진과 측정값은 포함하지 않습니다.
+
+카드 이미지는 `public/share-cards/`에 커밋합니다. 캐릭터 이미지나 동물 문구를 바꾸면 `npm run setup:share-cards`(Microsoft Edge 필요)로 다시 만들고, SNS 캐시가 갱신되도록 `src/lib/share.ts`의 `CARD_REVISION`을 올리세요. 사이트 주소가 바뀌면 같은 파일의 `SITE_URL`도 바꿔야 합니다.
 
 ## 이미지 교체
 
