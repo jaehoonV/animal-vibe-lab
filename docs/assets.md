@@ -47,4 +47,10 @@ public/characters/{male,female}/{cat,fox,dog,rabbit,snake,owl,alpaca,hamster,leo
 
 ## 도감 미리보기
 
-실제 프로덕션 빌드에서 캡처한 [남자 16종](previews/collection-male.png) · [여자 16종](previews/collection-female.png).
+2026-12-18 현재 로컬 프로덕션 빌드에서 캡처한 [남자 16종](previews/collection-male.png) · [여자 16종](previews/collection-female.png).
+
+## 표시 문구 관리
+
+현재 표시 문구의 정본은 `src/data/animals.ts`이며, [content.md](content.md)에 16종의 헤드라인·태그·외형 포인트·3줄 특징을 정리합니다. 이 네 항목은 남녀 공통입니다. 문구를 고칠 때 목록도 함께 갱신합니다.
+
+`character-prompts*.json`의 설명과 프롬프트는 이미지 생성 당시 기록입니다. 이후 문구를 다듬었다고 과거 제작 기록을 새 문구로 덮어쓰지 않습니다. 코·턱 등 설명을 바꾸는 것만으로 측정 지표·target이 자동 변경되지는 않습니다.

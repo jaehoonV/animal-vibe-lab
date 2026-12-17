@@ -1,11 +1,11 @@
 # GitHub Pages 배포
 
-- 저장소: https://github.com/jaehoonV/animal-vibe-lab
-- 사이트: https://jaehoonv.github.io/animal-vibe-lab/
+- 저장소: [jaehoonV/animal-vibe-lab](https://github.com/jaehoonV/animal-vibe-lab)
+- 사이트: [ANIMAL VIBE LAB](https://jaehoonv.github.io/animal-vibe-lab/)
 - 브랜치: `main`
 - 배포 소스: **GitHub Actions**
 - 워크플로: [.github/workflows/deploy.yml](../.github/workflows/deploy.yml)
-- 실행 내역: https://github.com/jaehoonV/animal-vibe-lab/actions
+- 실행 내역: [GitHub Actions](https://github.com/jaehoonV/animal-vibe-lab/actions)
 
 ## 최초 설정
 
@@ -13,11 +13,13 @@
 
 `main` 푸시와 Actions의 **Run workflow**가 배포를 시작합니다. Node.js 24 환경에서 `npm ci`, `npm run setup:assets`, `npm test`, `npm run typecheck`, `npm run build`를 순서대로 수행하고, 하나라도 실패하면 배포하지 않습니다. 빌드 작업에는 소스 읽기만 허용하고, 배포 작업에만 Pages 쓰기와 OIDC 권한을 부여합니다.
 
+워크플로에는 브라우저 테스트와 공유 JPG 재생성이 없습니다. 푸시 전에 로컬에서 브라우저 테스트를 수행하고, 캐릭터나 카드에 인쇄하는 내용을 바꿨다면 [공유 카드 재생성](sharing.md#sns-공유-카드)도 완료해야 합니다. 문서·문구를 로컬에서 고친 것만으로 서비스가 갱신되지는 않습니다.
+
 ## 경로와 파일
 
 `vite.config.ts`의 `base`는 `/animal-vibe-lab/`입니다. JavaScript·CSS·글꼴·아이콘은 빌드 경로를 사용하고, 인물 PNG는 `import.meta.env.BASE_URL`을 앞에 붙입니다. 모델과 WASM은 `new URL(BASE_URL, document.baseURI)`를 기준으로 읽습니다. 따라서 모델 다운로드 주소가 사이트 루트 `/models/`로 빠지지 않습니다.
 
-32개 캐릭터 PNG, 얼굴 모델, WASM과 라이선스는 `public`에 포함합니다. 가장 큰 개별 파일은 약 15MB로 GitHub의 100MB 제한 이내입니다. `node_modules`, `dist`, 테스트 산출물, `.env`와 이미지 작업용 `output`은 커밋하지 않습니다.
+32개 캐릭터 PNG, 공유 카드 33장, 얼굴 모델, WASM과 라이선스는 `public`에 포함합니다. 가장 큰 개별 파일은 약 15MB로 GitHub의 100MB 제한 이내입니다. `node_modules`, `dist`, 테스트 산출물, `.env`, `.claude/`와 이미지 작업용 `output`은 커밋하지 않습니다. 기준값 보정용 인물 사진 64장은 배포하지 않습니다.
 
 ## 확인
 
@@ -32,7 +34,13 @@ npm run test:browser
 
 배포 후에는 사이트 첫 화면·도감·남녀 전환·얼굴 사진 분석을 확인하세요. 사진은 서버로 보내지 않으며, 브라우저가 사이트의 정적 모델 파일을 내려받아 기기에서 분석합니다.
 
-로컬 개발 URL은 `http://127.0.0.1:5173/animal-vibe-lab/`입니다. 하위 경로를 바꾸면 Vite `base`와 Playwright `baseURL`을 함께 변경하세요. 다른 호스트의 루트 경로로 배포할 때는 `npm run build -- --base=/`로 빌드 경로를 바꿀 수 있습니다. 정적 서버는 `.wasm`을 `application/wasm`으로 제공해야 합니다. 별도 클라이언트 라우터 없이 해시 링크로 화면 내에서 이동하므로 경로 재작성 설정은 필요하지 않습니다.
+로컬 개발 URL은 `http://127.0.0.1:5173/animal-vibe-lab/`입니다. 하위 경로를 바꾸면 Vite `base`, Playwright `baseURL`, `src/lib/share.ts`의 `SITE_URL`을 함께 확인하고 공유 카드·정적 공유 페이지도 새 주소로 재생성해야 합니다. 다른 호스트의 루트 경로로 배포할 때 `npm run build -- --base=/`로 빌드 경로를 바꿀 수 있지만 공유 주소까지 자동 변경되지는 않습니다. 카카오 허용 도메인도 새 origin에 맞춰야 합니다. 정적 서버는 `.wasm`을 `application/wasm`으로 제공해야 합니다. 별도 클라이언트 라우터 없이 해시 링크로 화면 내에서 이동하므로 경로 재작성 설정은 필요하지 않습니다.
+
+## 배포 확인 기록 (2026-12-18)
+
+08:20(KST) 문서 점검 시점의 로컬 HEAD와 원격 `main`은 `3f0b5e4ceb310525a908e514bb020ff777fcb0e2`였으며 해당 푸시의 GitHub Pages 워크플로는 성공했습니다. 실제 홈페이지 JavaScript에 캐릭터 버전 `20261217-16types-v5`가 있고, 홈·여자 고양이 공유 페이지가 카드 버전 `2`를 참조하는 것을 HTTP 응답으로 확인했습니다. 홈페이지 CSP와 공유 페이지의 스크립트 차단 정책도 확인했습니다.
+
+이때 서비스 번들에는 고양이의 이전 표현인 `깔끔함 속 가끔은 변덕도`가 남아 있었고, 로컬에서 다듬은 `자신만의 취향이 또렷한 매력`은 없었습니다. [content.md](content.md)는 수정한 소스와 함께 반영하는 문구 목록입니다. 이 절은 문서 점검 당시의 비교 기록이며, 이후 문구·문서 커밋의 배포 상태를 뜻하지 않습니다. 최신 배포는 Actions의 대상 커밋·성공 여부와 실제 서비스 응답으로 확인합니다.
 
 공식 문서: [Vite의 GitHub Pages 배포](https://vite.dev/guide/static-deploy.html#github-pages), [GitHub Pages 사용자 지정 워크플로](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 

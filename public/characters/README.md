@@ -1,5 +1,11 @@
-All 32 photorealistic portraits are included: 16 types in male/ and female/.
-Names: cat, fox, dog, rabbit, snake, owl, alpaca, hamster, leopard, bear, tiger, deer, wolf, quokka, horse, otter.
-The original female/cat.png and male/fox.png starter portraits are preserved; the other 26 use the 2026-12-16 polished refinements.
-The gender/animal fallback remains available for unexpected image loading failures.
-See docs/assets.md, docs/character-prompts-v3.json and docs/character-prompts-v4.json for the complete inventory and prompts.
+# 동물상 캐릭터 이미지
+
+남자·여자 각 16종, 총 32장의 실사풍 PNG를 포함합니다. 모두 1086×1448px이며 인물과 동물이 함께 나온 세로 3:4 이미지입니다.
+
+파일 이름은 `male/`·`female/` 아래 `cat`, `fox`, `dog`, `rabbit`, `snake`, `owl`, `alpaca`, `hamster`, `leopard`, `bear`, `tiger`, `deer`, `wolf`, `quokka`, `horse`, `otter`입니다.
+
+2026-12-17 적용 구성은 승인된 v5 얼굴 비율 편집본 24장과 v4 유지본 8장입니다. 유지본은 여자 강아지·햄스터·표범·곰·호랑이·쿼카, 남자 곰·말입니다. 여자 쿼카는 편집 후보 적용을 보류하고 기존 이미지를 유지합니다. 메인의 여자 고양이·남자 여우도 v5 이미지입니다.
+
+앱의 이미지 버전은 `20261217-16types-v5`입니다. 로딩 실패 시 동물 이름·이모지·성별 배지 폴백을 제공합니다.
+
+저장소의 [캐릭터 에셋 안내](../../docs/assets.md)와 [v5 제작 기록](../../docs/character-prompts-v5.json)에 전체 목록·승인 내역·이전 버전 기록이 있습니다. 제작 프롬프트는 생성 당시 기록이며 현재 표시 문구는 [animals.ts](../../src/data/animals.ts)와 [문구 목록](../../docs/content.md)을 참고하세요.
