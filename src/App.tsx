@@ -9,7 +9,7 @@ import { HandoffResult } from './components/HandoffResult';
 import { prepareImage, type PreparedImage } from './lib/image';
 import { analyzeFaces, type FaceResult } from './lib/face-landmarker';
 import { faceThumbnail } from './lib/people';
-import { scoreAnimals } from './lib/scoring';
+import { scoreAnimals, withoutSmile } from './lib/scoring';
 import { runScanAnalysis, type ScanPhase } from './lib/analysis-session';
 import type { FaceScanData } from './lib/scan-geometry';
 
@@ -37,7 +37,7 @@ export default function App() {
     if (scrollFrame.current !== null) { cancelAnimationFrame(scrollFrame.current); scrollFrame.current = null; }
   };
   useEffect(() => () => { operation.current++; cancelPending(); }, []);
-  const results = useMemo(() => people?.map((person) => ({ ...person, scores: scoreAnimals(person.measurements, person.gender) })) ?? null, [people]);
+  const results = useMemo(() => people?.map((person) => ({ ...person, scores: scoreAnimals(withoutSmile(person.measurements, person.measurements.smile), person.gender) })) ?? null, [people]);
   const chooseGender = (next: Gender) => {
     if (busy.current) return;
     setGender(next); setError(null);
@@ -95,7 +95,7 @@ export default function App() {
         <p className="fun-note"><Heart size={12} />나를 알아가는 가벼운 즐거움!</p>
       </section>
       <div className="page-width"><Encyclopedia gender={gender ?? 'female'} onGender={chooseGender} /></div>
-      <section id="how-it-works" className="how-section page-width section-anchor"><div className="section-heading"><div><span className="eyebrow">A LITTLE SCIENCE, A LITTLE FUN</span><h2>가볍게 즐기고, 안심하고 발견해요<span className="heading-dot">.</span></h2></div><span className="how-handnote">오직, 나를 위한 작은 실험 ↗</span></div><div className="how-grid"><article><span className="how-icon"><Fingerprint size={25} strokeWidth={1.4} /></span><span className="how-number">01 / PRIVATE</span><h3>사진은 당신 곁에만</h3><p>사진은 서버에 전송하거나 저장하지 않아요. 내 브라우저의 메모리에서만 처리하고, 다시하기나 창을 닫으면 사라져요.</p></article><article><span className="how-icon"><ScanFace size={25} strokeWidth={1.4} /></span><span className="how-number">02 / ON-DEVICE AI</span><h3>얼굴의 작은 힌트를 찾아요</h3><p>눈의 비율, 눈꼬리 각도, 얼굴 윤곽을 측정해요. 고개의 기울기와 방향을 보정하고 {ANIMALS.length}가지 동물상 프로필과 비교해요.</p></article><article><span className="how-icon"><Sparkles size={25} strokeWidth={1.4} /></span><span className="how-number">03 / JUST FOR FUN</span><h3>정답보다, 새로운 즐거움</h3><p>당신을 하나의 유형으로 정할 수는 없죠. 조명과 표정에 따라 달라지는 결과를 가벼운 재미로 즐겨 주세요.</p></article></div><details className="faq"><summary>분석이 잘되지 않거나 결과가 달라져요<ChevronDown size={17} /></summary><ul><li>얼굴이 또렷하게 나온 정면 사진을 사용해 주세요.</li><li>여러 명이 나온 사진은 얼굴마다 따로 분석해요. 작거나 가려진 얼굴은 찾지 못할 수 있어요.</li><li>JPG·PNG·WEBP 사진을 최대 15MB까지 지원합니다.</li><li>얼굴을 가리는 액세서리, 큰 옆모습, 강한 표정이나 조명은 측정에 영향을 줄 수 있어요.</li><li>사진 속 성별은 추정하지 않으며, 선택한 성별은 캐릭터와 소개 문구에 반영합니다.</li><li>두 성별에는 동일한 점수 기준을 적용합니다.</li></ul></details></section>
+      <section id="how-it-works" className="how-section page-width section-anchor"><div className="section-heading"><div><span className="eyebrow">A LITTLE SCIENCE, A LITTLE FUN</span><h2>가볍게 즐기고, 안심하고 발견해요<span className="heading-dot">.</span></h2></div><span className="how-handnote">오직, 나를 위한 작은 실험 ↗</span></div><div className="how-grid"><article><span className="how-icon"><Fingerprint size={25} strokeWidth={1.4} /></span><span className="how-number">01 / PRIVATE</span><h3>사진은 당신 곁에만</h3><p>사진은 서버에 전송하거나 저장하지 않아요. 내 브라우저의 메모리에서만 처리하고, 다시하기나 창을 닫으면 사라져요.</p></article><article><span className="how-icon"><ScanFace size={25} strokeWidth={1.4} /></span><span className="how-number">02 / ON-DEVICE AI</span><h3>얼굴의 작은 힌트를 찾아요</h3><p>눈의 비율, 눈꼬리 각도, 눈썹 모양과 기울기, 코 길이, 얼굴 윤곽을 측정해요. 고개 방향과 미소의 영향을 줄여 {ANIMALS.length}가지 동물상 프로필과 비교해요.</p></article><article><span className="how-icon"><Sparkles size={25} strokeWidth={1.4} /></span><span className="how-number">03 / JUST FOR FUN</span><h3>정답보다, 새로운 즐거움</h3><p>당신을 하나의 유형으로 정할 수는 없죠. 조명과 표정에 따라 달라지는 결과를 가벼운 재미로 즐겨 주세요.</p></article></div><details className="faq"><summary>분석이 잘되지 않거나 결과가 달라져요<ChevronDown size={17} /></summary><ul><li>얼굴이 또렷하게 나온 정면 사진을 사용해 주세요.</li><li>여러 명이 나온 사진은 얼굴마다 따로 분석해요. 작거나 가려진 얼굴은 찾지 못할 수 있어요.</li><li>JPG·PNG·WEBP 사진을 최대 15MB까지 지원합니다.</li><li>미소의 영향을 줄여 비교하지만, 큰 옆모습·강한 표정·얼굴 가림·조명은 결과를 바꿀 수 있어요.</li><li>사진 속 성별은 추정하지 않으며, 선택한 성별은 캐릭터와 소개 문구에 반영합니다.</li><li>두 성별에는 동일한 점수 기준을 적용합니다.</li></ul></details></section>
     </main>
     <footer className="site-footer page-width"><a className="brand footer-brand" href="#"><PawPrint size={20} fill="currentColor" /><span>ANIMAL VIBE LAB</span></a><span>모든 얼굴에는, 저마다의 매력이 있으니까.</span><span>© {new Date().getFullYear()} ANIMAL VIBE LAB</span></footer>
   </>;

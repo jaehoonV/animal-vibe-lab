@@ -1,52 +1,50 @@
 # 캐릭터 에셋 · 16종 × 2성별, 총 32개
 
-성별 선택은 아래의 `public/characters` 경로와 연결됩니다. 현재 버전은 **2026-12-16 미형 유지 보정본(v3) + 16종 확장본(v4)**입니다. 20~30대의 잘생기고 예쁜 인물이라는 기존 분위기를 유지하면서 눈매·얼굴형·미소로 유형 차이를 강화했습니다. PNG는 모두 1086×1448이며 도감과 결과 카드에 세로 3:4 비율로 표시합니다.
+현재 버전은 **2026-12-17 얼굴 비율 편집본(v5)**입니다. 기존 v4의 인물·동물·배경·조명·옷·머리 모양·구도를 참조해 사람 얼굴 비율을 조정했습니다. 자연스럽고 매력적인 얼굴을 우선했고, 검토 후 승인된 24장을 교체했습니다. 기존 1위 이미지 7장과 적용 보류 1장을 합한 8장은 v4 원본을 유지합니다.
 
-과한 잡티, 거친 피부, 수염과 노화 표현으로 자연스러움을 강조한 실험본(v2)은 사용하지 않았습니다. 원본 28장은 `output/character-archive/v1/`에 별도 보관하고, 수정본 26장과 기존 예시 2장, 신규 말상·수달상 4장을 서비스에 연결합니다. 이미지 경로에는 버전 쿼리 `20261216-16types-v4`를 붙여 이전 캐시와 구분합니다.
+모든 PNG는 1086×1448이며 도감·상세·결과 카드에서 세로 3:4로 표시합니다. 이미지 경로의 버전 쿼리는 `20261217-16types-v5`, SNS 공유 카드의 버전 쿼리는 `2`입니다. 공유 카드는 현재 적용된 이미지 조합으로 다시 만들었습니다.
 
 | 동물상 | 남자 | 여자 |
 |---|---|---|
-| 고양이 | `male/cat.png` · 제공 | `female/cat.png` · 기존 예시 유지 |
-| 여우 | `male/fox.png` · 기존 예시 유지 | `female/fox.png` · 제공 |
-| 강아지 | `male/dog.png` · 제공 | `female/dog.png` · 제공 |
-| 토끼 | `male/rabbit.png` · 제공 | `female/rabbit.png` · 제공 |
-| 뱀 | `male/snake.png` · 제공 | `female/snake.png` · 제공 |
-| 부엉이 | `male/owl.png` · 제공 | `female/owl.png` · 제공 |
-| 알파카 | `male/alpaca.png` · 제공 | `female/alpaca.png` · 제공 |
-| 햄스터 | `male/hamster.png` · 제공 | `female/hamster.png` · 제공 |
-| 표범 | `male/leopard.png` · 제공 | `female/leopard.png` · 제공 |
-| 곰 | `male/bear.png` · 제공 | `female/bear.png` · 제공 |
-| 호랑이 | `male/tiger.png` · 제공 | `female/tiger.png` · 제공 |
-| 사슴 | `male/deer.png` · 제공 | `female/deer.png` · 제공 |
-| 늑대 | `male/wolf.png` · 제공 | `female/wolf.png` · 제공 |
-| 쿼카 | `male/quokka.png` · 제공 | `female/quokka.png` · 제공 |
-| 말 | `male/horse.png` · 제공 | `female/horse.png` · 제공 |
-| 수달 | `male/otter.png` · 제공 | `female/otter.png` · 제공 |
+| 고양이 | v5 교체 | v5 교체 |
+| 여우 | v5 교체 · 사용자 추가 승인 | v5 교체 |
+| 강아지 | v5 교체 | v4 유지 · 기존 1위 |
+| 토끼 | v5 교체 · 사용자 추가 승인 | v5 교체 · 사용자 추가 승인 |
+| 뱀 | v5 교체 | v5 교체 |
+| 부엉이 | v5 교체 | v5 교체 |
+| 알파카 | v5 교체 · 사용자 추가 승인 | v5 교체 · 사용자 추가 승인 |
+| 햄스터 | v5 교체 | v4 유지 · 기존 1위 |
+| 표범 | v5 교체 | v4 유지 · 기존 1위 |
+| 곰 | v4 유지 · 기존 1위 | v4 유지 · 기존 1위 |
+| 호랑이 | v5 교체 | v4 유지 · 기존 1위 |
+| 사슴 | v5 교체 | v5 교체 |
+| 늑대 | v5 교체 | v5 교체 |
+| 쿼카 | v5 교체 | v4 유지 · 보류 |
+| 말 | v4 유지 · 기존 1위 | v5 교체 |
+| 수달 | v5 교체 | v5 교체 |
 
-32개 경로에 각각 독립적인 인물·동물 PNG를 제공합니다. 말상·수달상의 추가 4장은 기존의 미형 유지 스타일에 맞춘 v4 확장입니다. `CharacterImage`의 `onError`는 손상 파일이나 로딩 실패에 대비해 유지합니다. 실패 시 동물 이름을 포함한 접근성 레이블, 동물 이모지와 성별 배지를 렌더링합니다. 성별을 바꾸면 새 경로를 시도하며 카드 비율은 유지됩니다. 이미지 교체 후 페이지 새로고침과 재빌드 시 반영됩니다.
+여우 남자(5위), 토끼 남자(5위)·여자(4위), 알파카 남자·여자(각 6위)는 3위 이내 조건을 충족하지 않았지만 사용자가 자연스러움과 개선된 결과를 검토한 뒤 추가 적용을 명시적으로 승인했습니다. 쿼카 여자는 후보 순위가 5위에서 9위로 나빠져 보류했고 사용자가 추후 재작업하기로 했습니다. 쿼카 여자는 기존 이미지를 유지합니다.
+
+## 제작·측정 기록
+
+모든 캐릭터는 내장 이미지 생성 도구로 만든 가상의 성인입니다. 사용자의 업로드 사진이나 실존 인물을 참조하지 않았습니다. v5는 각 v4 원본을 참조한 편집이며, 첫 시도는 준비된 프롬프트를 그대로 사용했습니다. 재시도는 아직 먼 특징의 강도만 조절했고 원본에서 다시 편집했습니다. 승인된 이미지의 최종 프롬프트·참조 원본·저장 경로·작업 전후 순위는 [character-prompts-v5.json](character-prompts-v5.json)에 있습니다.
+
+작업 전 32장은 로컬 `output/character-archive/v4/{male,female}/`에 보관했습니다. 새 후보와 전체 비교·시도별 측정 기록은 로컬 `output/character-v5/`에 있습니다. 해당 작업용 폴더는 저장소에 포함하지 않습니다. 과거 제작 기록은 [최초 생성](character-prompts.json), [v3 보정](character-prompts-v3.json), [v4 확장](character-prompts-v4.json)에 남겨 둡니다.
+
+고정된 사이트 측정 코드로 적용 이미지 32장을 검사했습니다. 자기 동물상이 1위인 이미지는 7장에서 15장, 3위 이내인 이미지는 16장에서 26장으로 바뀌었습니다. 이는 캐릭터 이미지의 결과이며 실제 사람에 대한 정확도 근거가 아닙니다. 측정 코드·기준값·가중치·테스트는 이미지 작업으로 변경하지 않았습니다.
+
+`src/tests/portrait-reference.json`은 v4 이미지에서 잰 값이며, v5 이미지로 다시 만들지 않는다. v5는 측정 기준에 맞춰 만든 이미지이므로 기준 계산이나 정확도 근거로 쓰지 않는다.
 
 ## 이미지 교체
 
-아래 경로의 PNG 파일을 바꾸고 다시 빌드합니다. 공유 카드에도 같은 이미지가 들어가므로 [공유 카드](sharing.md#sns-공유-카드)도 다시 만드세요.
+아래 경로의 PNG 파일을 바꾸고 `src/data/animals.ts`의 `CHARACTER_IMAGE_REVISION`을 갱신한 뒤 다시 빌드합니다. 공유 카드에도 같은 이미지가 들어가므로 [공유 카드](sharing.md#sns-공유-카드)를 다시 만들고 `src/lib/share.ts`의 `CARD_REVISION`도 갱신합니다.
 
 ```text
 public/characters/{male,female}/{cat,fox,dog,rabbit,snake,owl,alpaca,hamster,leopard,bear,tiger,deer,wolf,quokka,horse,otter}.png
 ```
 
+32개 경로에 각각 인물 한 명과 동물 한 마리가 있는 PNG를 제공합니다. `CharacterImage`의 로딩 실패 처리는 유지하며, 이미지가 없으면 동물 이름을 포함한 접근성 레이블·이모지·성별 배지를 표시합니다.
+
 ## 도감 미리보기
 
 실제 프로덕션 빌드에서 캡처한 [남자 16종](previews/collection-male.png) · [여자 16종](previews/collection-female.png).
-
-# 예시 이미지 제작 기록
-
-기존 28개와 추가 말상·수달상 4개, 총 32개는 모두 내장 `image_gen` 도구로 생성한 가상 인물입니다. 기존 고양이상 여자·여우상 남자 2개는 유지하고, 26개는 각 원본 이미지를 참조해 미형을 유지하며 보정했습니다. 신규 4장의 최종 프롬프트와 경로는 [character-prompts-v4.json](character-prompts-v4.json)에 있습니다. 최종 파일은 위 표의 `public/characters/` 경로에 저장했습니다. 사용자의 업로드 사진을 사용하지 않았습니다.
-
-보정본 26개의 **최종 프롬프트·참조 원본·저장 경로**는 [character-prompts-v3.json](character-prompts-v3.json)에 있습니다. 최초 생성 기록은 [character-prompts.json](character-prompts.json)에 있습니다. 공통 기준은 성인 인물과 해당 동물 한 마리, 매력적인 프로필 사진 스타일, 깨끗하고 건강한 피부와 절제된 실제 사진 질감입니다. 실제 사진 촬영의 기록이 아닌 AI로 만든 가상 스튜디오 장면입니다. 도감·상세·결과에는 유형별 외형 포인트도 표시합니다.
-
-## female/cat.png 최종 프롬프트
-
-> Use case: photorealistic-natural. Asset type: static character portrait for a Korean playful animal-face web app. Create a very natural photorealistic editorial portrait of a fictional Korean woman age 25 with subtly feline almond eyes, long dark brown hair, a cream knit top, and an actual small beautiful gray tabby cat nestled against her right shoulder at lower right. Medium closeup head and upper torso, front facing, relaxed confident expression, not glamour or sexy. Soft lavender studio background with warm diffused daylight, analog film feel, rich realistic skin and fur texture. Contemporary Korean lifestyle magazine aesthetic, elegant, understated, slight dreamy softness. Compose portrait 3:4 with complete head in upper 2/3, shoulders visible. All people are fictional adults. No human animal ears, no costume, no graphic text, no typography, no logos, no borders, no watermark.
-
-## male/fox.png 최종 프롬프트
-
-> Use case: photorealistic-natural. Asset type: static character portrait for a Korean playful animal-face web app. Create a very natural photorealistic editorial portrait of a fictional Korean man age 27 with refined slightly narrow eyes, short textured dark brown hair, a warm tan collared shirt, and a beautiful actual small red fox sitting alongside his shoulder at lower left. Medium closeup head and upper torso, looking at camera, gentle self-assured expression. Warm pale peach studio background, soft diffused daylight, analog film feel, realistic skin and fur texture. Contemporary Korean lifestyle magazine aesthetic, understated and approachable. Compose portrait 3:4 with complete head in upper 2/3, shoulders visible. All people are fictional adults. No human animal ears, no costume, no graphic text, no typography, no logos, no borders, no watermark.

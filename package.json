@@ -10,6 +10,8 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:browser": "playwright test",
+    "calibrate": "node scripts/calibrate.mjs",
+    "calibrate:measure": "node scripts/measure-calibration.mjs",
     "setup:assets": "node scripts/setup-assets.mjs",
     "setup:share-cards": "node scripts/generate-share-cards.mjs"
   },

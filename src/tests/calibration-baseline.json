@@ -1,0 +1,410 @@
+{
+  "centers": {
+    "eyeTilt": 5.8,
+    "eyeAspect": 0.305,
+    "faceAspect": 1.208,
+    "jawRatio": 0.798,
+    "mouthRatio": 0.423,
+    "eyeSpacing": 0.441,
+    "noseLength": 0.2713,
+    "browShape": 0.03416,
+    "browSlope": -5.67
+  },
+  "scales": {
+    "eyeTilt": 2.3,
+    "eyeAspect": 0.066,
+    "faceAspect": 0.049,
+    "jawRatio": 0.022,
+    "mouthRatio": 0.045,
+    "eyeSpacing": 0.014,
+    "noseLength": 0.0093,
+    "browShape": 0.00184,
+    "browSlope": 1.75
+  },
+  "profiles": {
+    "cat": {
+      "target": {
+        "eyeTilt": 8.22,
+        "eyeAspect": 0.262,
+        "faceAspect": 1.198,
+        "jawRatio": 0.782,
+        "mouthRatio": 0.392,
+        "eyeSpacing": 0.43,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "fox": {
+      "target": {
+        "eyeTilt": 8.71,
+        "eyeAspect": 0.248,
+        "faceAspect": 1.223,
+        "jawRatio": 0.775,
+        "mouthRatio": 0.417,
+        "eyeSpacing": 0.439,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "dog": {
+      "target": {
+        "eyeTilt": 3.2,
+        "eyeAspect": 0.343,
+        "faceAspect": 1.169,
+        "jawRatio": 0.804,
+        "mouthRatio": 0.433,
+        "eyeSpacing": 0.43,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "rabbit": {
+      "target": {
+        "eyeTilt": 5.07,
+        "eyeAspect": 0.388,
+        "faceAspect": 1.213,
+        "jawRatio": 0.765,
+        "mouthRatio": 0.371,
+        "eyeSpacing": 0.438,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "snake": {
+      "target": {
+        "eyeTilt": 6.83,
+        "eyeAspect": 0.227,
+        "faceAspect": 1.24,
+        "jawRatio": 0.779,
+        "mouthRatio": 0.405,
+        "eyeSpacing": 0.426,
+        "noseLength": 0.2806,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "owl": {
+      "target": {
+        "eyeTilt": 5.01,
+        "eyeAspect": 0.387,
+        "faceAspect": 1.192,
+        "jawRatio": 0.804,
+        "mouthRatio": 0.393,
+        "eyeSpacing": 0.462,
+        "noseLength": 0.262,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "alpaca": {
+      "target": {
+        "eyeTilt": 4.47,
+        "eyeAspect": 0.32,
+        "faceAspect": 1.288,
+        "jawRatio": 0.798,
+        "mouthRatio": 0.423,
+        "eyeSpacing": 0.446,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "hamster": {
+      "target": {
+        "eyeTilt": 4.53,
+        "eyeAspect": 0.336,
+        "faceAspect": 1.152,
+        "jawRatio": 0.816,
+        "mouthRatio": 0.364,
+        "eyeSpacing": 0.444,
+        "noseLength": 0.262,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "leopard": {
+      "target": {
+        "eyeTilt": 8.4,
+        "eyeAspect": 0.251,
+        "faceAspect": 1.211,
+        "jawRatio": 0.795,
+        "mouthRatio": 0.449,
+        "eyeSpacing": 0.451,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "bear": {
+      "target": {
+        "eyeTilt": 3.68,
+        "eyeAspect": 0.281,
+        "faceAspect": 1.157,
+        "jawRatio": 0.837,
+        "mouthRatio": 0.457,
+        "eyeSpacing": 0.432,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "tiger": {
+      "target": {
+        "eyeTilt": 8.22,
+        "eyeAspect": 0.282,
+        "faceAspect": 1.194,
+        "jawRatio": 0.824,
+        "mouthRatio": 0.463,
+        "eyeSpacing": 0.433,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "deer": {
+      "target": {
+        "eyeTilt": 4.59,
+        "eyeAspect": 0.37,
+        "faceAspect": 1.219,
+        "jawRatio": 0.782,
+        "mouthRatio": 0.385,
+        "eyeSpacing": 0.449,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "wolf": {
+      "target": {
+        "eyeTilt": 7.37,
+        "eyeAspect": 0.256,
+        "faceAspect": 1.234,
+        "jawRatio": 0.792,
+        "mouthRatio": 0.423,
+        "eyeSpacing": 0.429,
+        "noseLength": 0.2806,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "quokka": {
+      "target": {
+        "eyeTilt": 2.17,
+        "eyeAspect": 0.236,
+        "faceAspect": 1.149,
+        "jawRatio": 0.816,
+        "mouthRatio": 0.492,
+        "eyeSpacing": 0.438,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.55,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "horse": {
+      "target": {
+        "eyeTilt": 4.89,
+        "eyeAspect": 0.292,
+        "faceAspect": 1.295,
+        "jawRatio": 0.804,
+        "mouthRatio": 0.48,
+        "eyeSpacing": 0.439,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.2,
+        "faceAspect": 1.5,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.8,
+        "eyeSpacing": 0.4,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    },
+    "otter": {
+      "target": {
+        "eyeTilt": 5.26,
+        "eyeAspect": 0.349,
+        "faceAspect": 1.175,
+        "jawRatio": 0.801,
+        "mouthRatio": 0.461,
+        "eyeSpacing": 0.461,
+        "noseLength": 0.2713,
+        "browShape": 0.03416,
+        "browSlope": -5.67
+      },
+      "weights": {
+        "eyeTilt": 1.1,
+        "eyeAspect": 1.4,
+        "faceAspect": 0.95,
+        "jawRatio": 0.7,
+        "mouthRatio": 0.8,
+        "eyeSpacing": 0.9,
+        "noseLength": 0,
+        "browShape": 0,
+        "browSlope": 0
+      }
+    }
+  }
+}

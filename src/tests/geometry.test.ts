@@ -12,6 +12,9 @@ describe('geometry and roll correction', () => {
     expect(result.jawRatio).toBeCloseTo(0.76);
     expect(result.mouthRatio).toBeCloseTo(0.36);
     expect(result.eyeSpacing).toBeCloseTo(0.36);
+    expect(result.noseLength).toBeCloseTo(35 / 140);
+    expect(result.browShape).toBeCloseTo(5 / 140);
+    expect(result.browSlope).toBeCloseTo(-degrees(Math.atan2(2, 20)));
   });
   it.each([-35, -15, 18, 40])('recovers invariant ratios after a %s degree head rotation', (angle) => {
     const origin = { x: 50, y: 65 };
@@ -25,6 +28,17 @@ describe('geometry and roll correction', () => {
     expect(result.eyeAspect).toBeCloseTo(0.3, 7);
     expect(result.faceAspect).toBeCloseTo(1.4, 7);
     expect(result.jawRatio).toBeCloseTo(0.76, 7);
+    expect(result.noseLength).toBeCloseTo(0.25, 7);
+    expect(result.browShape).toBeCloseTo(5 / 140, 7);
+    expect(result.browSlope).toBeCloseTo(-degrees(Math.atan2(2, 20)), 7);
+  });
+  it('reads a raised brow tail as a positive slope without changing the eye tilt or brow shape', () => {
+    const face = syntheticFace(), before = measureFace(face, 200, 300);
+    for (const index of [70, 46, 300, 276]) face[index].y -= 5 / 300;
+    const raised = measureFace(face, 200, 300);
+    expect(raised.browSlope).toBeCloseTo(degrees(Math.atan2(3, 20)), 7);
+    expect(raised.eyeTilt).toBeCloseTo(before.eyeTilt, 7);
+    expect(raised.browShape).toBeCloseTo(before.browShape, 7);
   });
   it('detects upward outer corners with a positive angle', () => {
     const face = syntheticFace();
@@ -68,7 +82,7 @@ describe('turned heads and close-ups', () => {
     const front = measureFace(turned(0, 0), 200, 300);
     for (const [yaw, pitch] of [[0.4, 0], [-0.4, 0], [0, 0.3], [0.3, -0.2]]) {
       const side = measureFace(turned(yaw, pitch), 200, 300);
-      for (const key of ['eyeTilt', 'eyeAspect', 'faceAspect', 'jawRatio', 'mouthRatio', 'eyeSpacing'] as const) expect(side[key], key).toBeCloseTo(front[key], 6);
+      for (const key of ['eyeTilt', 'eyeAspect', 'faceAspect', 'jawRatio', 'mouthRatio', 'eyeSpacing', 'noseLength', 'browShape', 'browSlope'] as const) expect(side[key], key).toBeCloseTo(front[key], 6);
     }
     const flat = turned(0.4, 0).map(({ x, y }) => ({ x, y }));
     expect(measureFace(flat, 200, 300).faceAspect).toBeGreaterThan(front.faceAspect * 1.05);

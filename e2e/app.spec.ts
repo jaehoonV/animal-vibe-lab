@@ -87,7 +87,12 @@ for (const gender of ['남자', '여자']) {
     await expect(result.locator('.score-list')).toContainText('수달상');
     const total = await result.locator('.score-percent').allTextContents();
     expect(total.reduce((sum, text) => sum + parseFloat(text), 0)).toBeCloseTo(100, 6);
-    await expect(result.locator('.measurements dl>div')).toHaveCount(7);
+    await expect(result.locator('.measurements dl>div')).toHaveCount(11);
+    await expect(result.locator('.measurements dl>div').filter({ has: page.getByText('눈썹 기울기', { exact: true }) }).locator('dd')).toHaveText(/^-?\d{1,2}\.\d°$/);
+    await expect(result.locator('.measurements dl>div').filter({ has: page.getByText('눈썹 모양 (폭 / 얼굴 길이)', { exact: true }) }).locator('dd')).toHaveText(/^0\.0[2-5]\d{2}$/);
+    await expect(result.locator('.measurements dl>div').filter({ has: page.getByText('코 길이 / 얼굴 길이', { exact: true }) }).locator('dd')).toHaveText(/^0\.[23]\d{2}$/);
+    const smile = result.locator('.measurements dl>div').filter({ has: page.getByText('보정한 미소 정도', { exact: true }) });
+    await expect(smile.locator('dd')).toHaveText(/^(100|[1-9]?\d)%$/);
     const other = gender === '남자' ? '여자' : '남자';
     await result.getByRole('radio', { name: other, exact: true }).click();
     await expect(result.locator('.eyebrow')).toContainText(`${other} 캐릭터`);

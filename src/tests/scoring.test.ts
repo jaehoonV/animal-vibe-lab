@@ -60,8 +60,9 @@ describe('pure scoring', () => {
   it('reads the selected gender profile and applies its weights', () => {
     const custom = structuredClone(ANIMALS);
     custom[0].profiles.male.weights.eyeTilt = 30;
-    const male = scoreAnimals(features, 'male', custom).find((s) => s.id === 'cat')!;
-    const female = scoreAnimals(features, 'female', custom).find((s) => s.id === 'cat')!;
+    // Use a representative face; the synthetic geometry fixture's very narrow eye spacing saturates tiny probabilities.
+    const male = scoreAnimals(FEATURE_CENTERS, 'male', custom).find((s) => s.id === 'cat')!;
+    const female = scoreAnimals(FEATURE_CENTERS, 'female', custom).find((s) => s.id === 'cat')!;
     expect(male.probability).not.toBeCloseTo(female.probability, 5);
   });
   it('does not mutate measurements or metadata', () => {
@@ -84,6 +85,18 @@ describe('pure scoring', () => {
     const result = scoreAnimals({ ...features, faceAspect: Number.MAX_VALUE }, 'male');
     expect(result.every((s) => Number.isFinite(s.probability))).toBe(true);
     expect(result.reduce((sum, s) => sum + s.percent, 0)).toBeCloseTo(100);
+  });
+  it('weighs the features both AI opinions called decisive more than other animals do', () => {
+    const common = ANIMALS.find((animal) => animal.id === 'wolf')!.profiles.male.weights;
+    const raised = { cat: ['eyeTilt'], dog: ['eyeTilt'], rabbit: ['jawRatio'], snake: ['eyeAspect', 'faceAspect'], owl: ['eyeAspect'], alpaca: ['faceAspect'], hamster: ['faceAspect', 'mouthRatio'], leopard: ['eyeTilt'], bear: ['faceAspect', 'jawRatio'], tiger: ['jawRatio'], deer: ['eyeAspect'], quokka: ['faceAspect'] };
+    for (const [id, keys] of Object.entries(raised)) {
+      const weights = ANIMALS.find((animal) => animal.id === id)!.profiles.female.weights;
+      for (const key of FEATURE_KEYS) {
+        const ratio = weights[key] / common[key];
+        if (keys.includes(key)) { expect(ratio, id + ' ' + key).toBeGreaterThanOrEqual(1.49); expect(ratio, id + ' ' + key).toBeLessThanOrEqual(2.01); }
+        else expect(ratio, id + ' ' + key).toBe(1);
+      }
+    }
   });
   it.each(['horse', 'otter'] as const)('applies the new %s profile and its weights for both genders', (id) => {
     const animal = ANIMALS.find((item) => item.id === id)!;

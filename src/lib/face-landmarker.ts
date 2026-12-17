@@ -16,7 +16,7 @@ async function loadLandmarker(): Promise<FaceLandmarker> {
         baseOptions: { modelAssetPath: new URL('models/face_landmarker.task', base).href, delegate: 'CPU' },
         runningMode: 'IMAGE',
         numFaces: MAX_PEOPLE,
-        outputFaceBlendshapes: false,
+        outputFaceBlendshapes: true,
         minFaceDetectionConfidence: 0.5,
         minFacePresenceConfidence: 0.5,
         outputFacialTransformationMatrixes: false,
@@ -34,8 +34,13 @@ async function loadLandmarker(): Promise<FaceLandmarker> {
 const CLOSE_UPS = [2, 2.5, 3];
 const CLOSE_UP_PIXELS = 512;
 
+function smileStrength(categories?: readonly { categoryName: string; score: number }[]): number {
+  const strength = (name: string) => categories?.find((item) => item.categoryName === name)?.score ?? 0;
+  return Math.min(1, Math.max(0, (strength('mouthSmileLeft') + strength('mouthSmileRight')) / 2));
+}
+
 /** The same face gives nearly the same numbers however small, tilted or off-centre it is in the photo. */
-function measureCloseUp(model: FaceLandmarker, photo: HTMLCanvasElement, landmarks: Landmarks): Measurements {
+function measureCloseUp(model: FaceLandmarker, photo: HTMLCanvasElement, landmarks: Landmarks, fallbackSmile: number): Measurements {
   const { width, height } = photo;
   const face = uprightFace(landmarks, width, height);
   const readings: Measurements[] = [];
@@ -50,10 +55,11 @@ function measureCloseUp(model: FaceLandmarker, photo: HTMLCanvasElement, landmar
     context.drawImage(photo, 0, 0);
     const offset = (found: Landmarks) => Math.hypot(found[1].x - 0.5, found[1].y - 0.5);
     // A neighbour can be in the close-up too; only the face in the middle counts.
-    const centred = model.detect(canvas).faceLandmarks.filter((found) => offset(found) < 0.5 / share).sort((a, b) => offset(a) - offset(b))[0];
-    if (centred) readings.push(measureFace(centred, CLOSE_UP_PIXELS, CLOSE_UP_PIXELS));
+    const { faceLandmarks, faceBlendshapes } = model.detect(canvas);
+    const centred = faceLandmarks.map((found, index) => ({ found, index })).filter(({ found }) => offset(found) < 0.5 / share).sort((a, b) => offset(a.found) - offset(b.found))[0];
+    if (centred) readings.push({ ...measureFace(centred.found, CLOSE_UP_PIXELS, CLOSE_UP_PIXELS), smile: smileStrength(faceBlendshapes[centred.index]?.categories) });
   }
-  const whole = measureFace(landmarks, width, height);
+  const whole = { ...measureFace(landmarks, width, height), smile: fallbackSmile };
   return { ...(readings.length ? averageMeasurements(readings) : whole), roll: whole.roll };
 }
 
@@ -67,7 +73,9 @@ export async function analyzeFaces(canvas: HTMLCanvasElement, onReady: () => voi
   await waitForAnalysisPaint(signal);
   signal.throwIfAborted();
   const { width, height } = canvas;
-  const detected: Landmarks[] = model.detect(canvas).faceLandmarks;
+  const initial = model.detect(canvas);
+  const detected: Landmarks[] = initial.faceLandmarks;
+  const smiles = new Map<Landmarks, number>(detected.map((face, index) => [face, smileStrength(initial.faceBlendshapes[index]?.categories)]));
   if (needsTiles(detected, width, height)) {
     for (const tile of searchTiles(width, height)) {
       // Detection blocks the page, so let the scan animate and a cancel through between tiles.
@@ -75,7 +83,11 @@ export async function analyzeFaces(canvas: HTMLCanvasElement, onReady: () => voi
       const part = document.createElement('canvas');
       part.width = tile.width; part.height = tile.height;
       part.getContext('2d')?.drawImage(canvas, tile.x, tile.y, tile.width, tile.height, 0, 0, tile.width, tile.height);
-      for (const face of model.detect(part).faceLandmarks) { const whole = fromTile(face, tile, width, height); if (whole) detected.push(whole); }
+      const found = model.detect(part);
+      for (const [index, face] of found.faceLandmarks.entries()) {
+        const whole = fromTile(face, tile, width, height);
+        if (whole) { detected.push(whole); smiles.set(whole, smileStrength(found.faceBlendshapes[index]?.categories)); }
+      }
     }
   }
   const people = distinctPeople(detected, width, height);
@@ -92,7 +104,7 @@ export async function analyzeFaces(canvas: HTMLCanvasElement, onReady: () => voi
   for (const { landmarks, box } of people) {
     // One unreadable face must not hide everyone else's result.
     await abortableDelay(0, signal);
-    try { faces.push({ measurements: measureCloseUp(model, canvas, landmarks), box }); scans.push({ landmarks: landmarks.map(({ x, y }) => ({ x, y })), connections }); } catch (cause) { failure = cause; }
+    try { faces.push({ measurements: measureCloseUp(model, canvas, landmarks, smiles.get(landmarks) ?? 0), box }); scans.push({ landmarks: landmarks.map(({ x, y }) => ({ x, y })), connections }); } catch (cause) { failure = cause; }
   }
   if (!faces.length) throw failure;
   return { faces, scans };

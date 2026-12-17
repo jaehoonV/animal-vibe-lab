@@ -1,6 +1,12 @@
-import { ANIMALS, ANIMAL_IDS, FEATURE_KEYS, FEATURE_SCALES, type Animal, type AnimalId, type Features, type Gender } from '../data/animals';
+import { ANIMALS, ANIMAL_IDS, FEATURE_KEYS, FEATURE_SCALES, SMILE_EFFECT, type Animal, type AnimalId, type Features, type Gender } from '../data/animals';
 
 export interface AnimalScore { id: AnimalId; probability: number; percent: number }
+
+/** Subtract the measured expression effect; calibration callers supply only their training fold's effect. */
+export function withoutSmile(features: Features, smile: number, effect: Features = SMILE_EFFECT): Features {
+  const amount = Number.isFinite(smile) ? Math.min(1, Math.max(0, smile)) : 0;
+  return Object.fromEntries(FEATURE_KEYS.map((key) => [key, features[key] - effect[key] * amount])) as Features;
+}
 
 /** Numerically stable softmax. Inputs must be finite; no arbitrary fallback classification. */
 export function softmax(values: readonly number[], temperature = 1): number[] {
@@ -27,9 +33,10 @@ export function percentages(probabilities: readonly number[]): number[] {
 }
 
 /** Pure, deterministic style-similarity heuristic. This does not infer personality or gender. */
-export function scoreAnimals(features: Features, gender: Gender, animals: readonly Animal[] = ANIMALS): AnimalScore[] {
+export function scoreAnimals(features: Features, gender: Gender, animals: readonly Animal[] = ANIMALS, scales: Features = FEATURE_SCALES): AnimalScore[] {
   if (gender !== 'male' && gender !== 'female') throw new Error('캐릭터 성별을 먼저 선택해 주세요.');
   if (FEATURE_KEYS.some((key) => !Number.isFinite(features[key]))) throw new Error('얼굴 측정값이 올바르지 않아요.');
+  if (FEATURE_KEYS.some((key) => !Number.isFinite(scales[key]) || scales[key] <= 0)) throw new Error('얼굴 지표의 기준 눈금이 올바르지 않아요.');
   if (animals.length !== ANIMAL_IDS.length || new Set(animals.map((a) => a.id)).size !== ANIMAL_IDS.length || animals.some((a) => !ANIMAL_IDS.includes(a.id))) throw new Error(`${ANIMAL_IDS.length}종 프로필이 필요해요.`);
   const logits = animals.map((animal) => {
     const profile = animal.profiles[gender];
@@ -38,7 +45,7 @@ export function scoreAnimals(features: Features, gender: Gender, animals: readon
     for (const key of FEATURE_KEYS) {
       const weight = profile.weights[key];
       if (!Number.isFinite(weight) || weight < 0 || !Number.isFinite(profile.target[key])) throw new Error('프로필 설정이 올바르지 않아요.');
-      const difference = (features[key] - profile.target[key]) / FEATURE_SCALES[key];
+      const difference = (features[key] - profile.target[key]) / scales[key];
       // Bound extreme but finite inputs to avoid overflow. Typical facial ratios are unaffected.
       squaredDistance += Math.min(difference ** 2, 1e6) * weight;
       weightSum += weight;

@@ -2,7 +2,8 @@ import type { Features } from '../data/animals';
 
 /** Model depth uses the same scale as x; smaller is closer to the camera. */
 export interface Point { x: number; y: number; z?: number }
-export interface Measurements extends Features { roll: number }
+/** smile is the model's expression strength, from 0 to 1; geometry alone leaves it at zero. */
+export interface Measurements extends Features { roll: number; smile: number }
 const EPSILON = 1e-6;
 export const distance = (a: Point, b: Point): number => Math.hypot(a.x - b.x, a.y - b.y);
 export function safeRatio(numerator: number, denominator: number): number {
@@ -16,7 +17,7 @@ export function rotatePoint(point: Point, origin: Point, angle: number): Point {
   return { x: origin.x + x * Math.cos(angle) - y * Math.sin(angle), y: origin.y + x * Math.sin(angle) + y * Math.cos(angle) };
 }
 const midpoint = (a: Point, b: Point): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-const REQUIRED_INDICES = [10, 152, 234, 454, 33, 133, 159, 145, 362, 263, 386, 374, 172, 397, 61, 291];
+const REQUIRED_INDICES = [10, 152, 234, 454, 33, 133, 159, 145, 362, 263, 386, 374, 172, 397, 61, 291, 2, 105, 52, 334, 282, 107, 55, 70, 46, 336, 285, 300, 276];
 
 const leftEye = (points: readonly Point[]) => midpoint(points[33], points[133]);
 const rightEye = (points: readonly Point[]) => midpoint(points[362], points[263]);
@@ -81,6 +82,7 @@ export function measureFace(landmarks: readonly Point[], width: number, height: 
   if (Math.min(faceWidth, faceHeight, eyeWidthL, eyeWidthR) < EPSILON) throw new Error('얼굴 비율을 측정하지 못했어요. 다른 사진을 골라 주세요.');
   const tilt = (inner: Point, outer: Point) => degrees(Math.atan2(inner.y - outer.y, Math.abs(inner.x - outer.x)));
   return {
+    smile: 0,
     roll: degrees(eyeLineAngle(landmarks.map((point) => ({ x: point.x * width, y: point.y * height })))),
     eyeTilt: (tilt(p(133), p(33)) + tilt(p(362), p(263))) / 2,
     eyeAspect: (safeRatio(distance(p(159), p(145)), eyeWidthL) + safeRatio(distance(p(386), p(374)), eyeWidthR)) / 2,
@@ -88,6 +90,12 @@ export function measureFace(landmarks: readonly Point[], width: number, height: 
     jawRatio: safeRatio(distance(p(172), p(397)), faceWidth),
     mouthRatio: safeRatio(distance(p(61), p(291)), faceWidth),
     eyeSpacing: safeRatio(eyeDistance, faceWidth),
+    // From eye level straight down to the base of the nose; the eyes are level here.
+    noseLength: safeRatio(Math.max(0, p(2).y - origin.y), faceHeight),
+    // Upper to lower brow edge at the arch. The model places these points by shape, so this is not how dense or dark the hair is.
+    browShape: safeRatio((distance(p(105), p(52)) + distance(p(334), p(282))) / 2, faceHeight),
+    // From the middle of the inner brow end to the middle of the outer one; positive when the tail is higher. The eyes are level here.
+    browSlope: (tilt(midpoint(p(107), p(55)), midpoint(p(70), p(46))) + tilt(midpoint(p(336), p(285)), midpoint(p(300), p(276)))) / 2,
   };
 }
 
@@ -95,5 +103,5 @@ export function measureFace(landmarks: readonly Point[], width: number, height: 
 export function averageMeasurements(readings: readonly Measurements[]): Measurements {
   if (!readings.length) throw new Error('얼굴 비율을 측정하지 못했어요. 다른 사진을 골라 주세요.');
   const mean = (key: keyof Measurements) => readings.reduce((sum, reading) => sum + reading[key], 0) / readings.length;
-  return { roll: mean('roll'), eyeTilt: mean('eyeTilt'), eyeAspect: mean('eyeAspect'), faceAspect: mean('faceAspect'), jawRatio: mean('jawRatio'), mouthRatio: mean('mouthRatio'), eyeSpacing: mean('eyeSpacing') };
+  return { smile: mean('smile'), roll: mean('roll'), eyeTilt: mean('eyeTilt'), eyeAspect: mean('eyeAspect'), faceAspect: mean('faceAspect'), jawRatio: mean('jawRatio'), mouthRatio: mean('mouthRatio'), eyeSpacing: mean('eyeSpacing'), noseLength: mean('noseLength'), browShape: mean('browShape'), browSlope: mean('browSlope') };
 }

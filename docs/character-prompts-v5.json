@@ -1,0 +1,477 @@
+{
+  "tool": "image_gen (built-in)",
+  "date": "2026-12-17",
+  "revision": "v5 — 24 approved face-proportion edits; 8 original v4 images retained",
+  "preserved": [
+    "public/characters/female/dog.png",
+    "public/characters/female/hamster.png",
+    "public/characters/female/leopard.png",
+    "public/characters/male/bear.png",
+    "public/characters/female/bear.png",
+    "public/characters/female/tiger.png",
+    "public/characters/female/quokka.png",
+    "public/characters/male/horse.png"
+  ],
+  "jobs": [
+    {
+      "path": "public/characters/male/cat.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/cat.png",
+      "originalReference": "output/character-archive/v4/male/cat.png",
+      "age": 27,
+      "appearance": [
+        "올라간 아몬드형 눈매",
+        "짧고 갸름한 턱선",
+        "차분하게 다문 입"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real cat. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately lift the outer corners of the eyes; (2) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) moderately make the mouth smaller and narrower. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the cat with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one cat. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 7,
+      "rankAfter": 1,
+      "selectedAttempt": 2,
+      "attemptCount": 2,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/female/cat.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/cat.png",
+      "originalReference": "output/character-archive/v4/female/cat.png",
+      "appearance": [
+        "올라간 아몬드형 눈매",
+        "짧고 갸름한 턱선",
+        "차분하게 다문 입"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real cat. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) slightly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (2) slightly make the mouth smaller and narrower; (3) slightly make the eyebrows slimmer at the arch. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the cat with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one cat. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/fox.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/fox.png",
+      "originalReference": "output/character-archive/v4/male/fox.png",
+      "appearance": [
+        "길고 날렵한 눈매",
+        "도드라진 광대와 뾰족한 턱",
+        "한쪽만 살짝 올린 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real fox. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately lift the outer corners of the eyes; (2) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) slightly open the eyes rounder and taller; (4) slightly set the eyes farther apart; (5) slightly raise the outer ends of the eyebrows. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the fox with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one fox. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 11,
+      "rankAfter": 5,
+      "selectedAttempt": 1,
+      "attemptCount": 3,
+      "approval": "User explicitly approved this image below the top-three criterion."
+    },
+    {
+      "path": "public/characters/female/fox.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/fox.png",
+      "originalReference": "output/character-archive/v4/female/fox.png",
+      "age": 28,
+      "appearance": [
+        "길고 날렵한 눈매",
+        "도드라진 광대와 뾰족한 턱",
+        "한쪽만 살짝 올린 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real fox. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) slightly make the eyes slimmer and longer with less vertical opening; (2) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) slightly shorten the nose so its base sits higher. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the fox with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one fox. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 5,
+      "rankAfter": 3,
+      "selectedAttempt": 2,
+      "attemptCount": 2,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/dog.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/dog.png",
+      "originalReference": "output/character-archive/v4/male/dog.png",
+      "age": 26,
+      "appearance": [
+        "살짝 내려간 둥근 눈매",
+        "부드럽고 둥근 얼굴선",
+        "편안하게 열린 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real dog. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) slightly open the eyes rounder and taller; (2) slightly make the mouth smaller and narrower; (3) slightly make the eyebrows slimmer at the arch; (4) slightly set the eyes farther apart. Keep the face length as it is. Keep the jaw width as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his bright, open smile, but leave the eyes naturally open instead of squeezed shut by it. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the dog with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one dog. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/rabbit.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/rabbit.png",
+      "originalReference": "output/character-archive/v4/male/rabbit.png",
+      "age": 24,
+      "appearance": [
+        "세로로 또렷한 동그란 눈",
+        "작고 짧은 하관",
+        "수줍게 보이는 앞니 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real rabbit. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (2) slightly open the eyes rounder and taller; (3) moderately make the mouth smaller and narrower; (4) slightly shorten the nose so its base sits higher. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the rabbit with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one rabbit. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 13,
+      "rankAfter": 5,
+      "selectedAttempt": 2,
+      "attemptCount": 3,
+      "approval": "User explicitly approved this image below the top-three criterion."
+    },
+    {
+      "path": "public/characters/female/rabbit.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/rabbit.png",
+      "originalReference": "output/character-archive/v4/female/rabbit.png",
+      "age": 24,
+      "appearance": [
+        "세로로 또렷한 동그란 눈",
+        "작고 짧은 하관",
+        "수줍게 보이는 앞니 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real rabbit. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (2) clearly make the mouth smaller and narrower; (3) moderately open the eyes rounder and taller; (4) slightly lower the outer corners of the eyes for a gentler eye line; (5) slightly shorten the nose so its base sits higher. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the rabbit with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one rabbit. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 12,
+      "rankAfter": 4,
+      "selectedAttempt": 2,
+      "attemptCount": 3,
+      "approval": "User explicitly approved this image below the top-three criterion."
+    },
+    {
+      "path": "public/characters/male/snake.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/snake.png",
+      "originalReference": "output/character-archive/v4/male/snake.png",
+      "age": 29,
+      "appearance": [
+        "길고 가느다란 수평 눈매",
+        "길게 뻗은 중안부",
+        "표정 변화가 적은 얇은 입술"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real snake. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately lift the outer corners of the eyes; (2) slightly lengthen the face from forehead to chin while keeping its width; (3) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (4) slightly make the mouth smaller and narrower. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the snake with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one snake. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/female/snake.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/snake.png",
+      "originalReference": "output/character-archive/v4/female/snake.png",
+      "age": 29,
+      "appearance": [
+        "길고 가느다란 수평 눈매",
+        "길게 뻗은 중안부",
+        "표정 변화가 적은 얇은 입술"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real snake. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately make the eyebrows slimmer at the arch; (2) slightly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) slightly set the eyes closer together; (4) slightly lengthen the nose so its base sits lower. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the snake with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one snake. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 2,
+      "rankAfter": 2,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/owl.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/owl.png",
+      "originalReference": "output/character-archive/v4/male/owl.png",
+      "age": 29,
+      "appearance": [
+        "간격이 여유로운 둥근 눈",
+        "짧고 넓은 중안부",
+        "차분하게 집중한 시선"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real owl. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly open the eyes rounder and taller; (2) clearly set the eyes farther apart; (3) moderately make the mouth smaller and narrower; (4) clearly raise the outer ends of the eyebrows. Keep the face length as it is. Keep the jaw width as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the owl with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one owl. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 7,
+      "rankAfter": 3,
+      "selectedAttempt": 2,
+      "attemptCount": 2,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/female/owl.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/owl.png",
+      "originalReference": "output/character-archive/v4/female/owl.png",
+      "age": 29,
+      "appearance": [
+        "간격이 여유로운 둥근 눈",
+        "짧고 넓은 중안부",
+        "차분하게 집중한 시선"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real owl. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) slightly lower the outer corners of the eyes for a gentler eye line; (2) clearly set the eyes farther apart; (3) moderately shorten the nose so its base sits higher; (4) slightly make the eyebrows slimmer at the arch. Keep the face length as it is. Keep the jaw width as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the owl with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one owl. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 4,
+      "rankAfter": 3,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/alpaca.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/alpaca.png",
+      "originalReference": "output/character-archive/v4/male/alpaca.png",
+      "age": 27,
+      "appearance": [
+        "길고 둥근 세로형 얼굴",
+        "표정이 잘 드러나는 입매",
+        "살짝 엉뚱한 비대칭 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real alpaca. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly lengthen the face from forehead to chin while keeping its width; (2) moderately open the eyes rounder and taller; (3) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (4) moderately shorten the nose so its base sits higher; (5) slightly make the eyebrows slimmer at the arch. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the alpaca with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one alpaca. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 13,
+      "rankAfter": 6,
+      "selectedAttempt": 1,
+      "attemptCount": 2,
+      "approval": "User explicitly approved this image below the top-three criterion."
+    },
+    {
+      "path": "public/characters/female/alpaca.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/alpaca.png",
+      "originalReference": "output/character-archive/v4/female/alpaca.png",
+      "age": 27,
+      "appearance": [
+        "길고 둥근 세로형 얼굴",
+        "표정이 잘 드러나는 입매",
+        "살짝 엉뚱한 비대칭 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real alpaca. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly lengthen the face from forehead to chin while keeping its width; (2) clearly lower the outer corners of the eyes for a gentler eye line; (3) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (4) clearly shorten the nose so its base sits higher; (5) clearly let the outer ends of the eyebrows fall softly. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the alpaca with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one alpaca. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 12,
+      "rankAfter": 6,
+      "selectedAttempt": 3,
+      "attemptCount": 3,
+      "approval": "User explicitly approved this image below the top-three criterion."
+    },
+    {
+      "path": "public/characters/male/hamster.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/hamster.png",
+      "originalReference": "output/character-archive/v4/male/hamster.png",
+      "age": 25,
+      "appearance": [
+        "짧고 동그란 얼굴",
+        "도톰한 볼과 작은 코",
+        "작게 다문 편안한 입"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real hamster. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately open the eyes rounder and taller; (2) moderately make the mouth smaller and narrower; (3) moderately shorten the nose so its base sits higher; (4) slightly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (5) slightly set the eyes farther apart. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the hamster with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one hamster. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 5,
+      "rankAfter": 2,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/leopard.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/leopard.png",
+      "originalReference": "output/character-archive/v4/male/leopard.png",
+      "age": 31,
+      "appearance": [
+        "높게 드러나는 광대선",
+        "또렷한 아몬드형 눈매",
+        "성숙하고 선명한 입술선"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real leopard. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately lift the outer corners of the eyes; (2) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) slightly lengthen the face from forehead to chin while keeping its width; (4) slightly open the eyes rounder and taller; (5) moderately set the eyes farther apart. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the leopard with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one leopard. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 8,
+      "rankAfter": 2,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/tiger.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/tiger.png",
+      "originalReference": "output/character-archive/v4/male/tiger.png",
+      "age": 30,
+      "appearance": [
+        "굵고 힘 있는 눈썹과 눈매",
+        "각이 선명한 사각 턱",
+        "정면을 향한 단단한 시선"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real tiger. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately lift the outer corners of the eyes; (2) slightly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) slightly open the eyes rounder and taller; (4) slightly make the eyebrows thicker at the arch; (5) slightly widen the mouth. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the tiger with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one tiger. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 3,
+      "rankAfter": 1,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/deer.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/deer.png",
+      "originalReference": "output/character-archive/v4/male/deer.png",
+      "age": 26,
+      "appearance": [
+        "맑고 길게 내려가는 눈매",
+        "길고 가느다란 얼굴선",
+        "섬세한 턱과 긴 목선"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real deer. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly open the eyes rounder and taller; (2) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) moderately make the mouth smaller and narrower. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the deer with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one deer. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 13,
+      "rankAfter": 2,
+      "selectedAttempt": 2,
+      "attemptCount": 2,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/female/deer.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/deer.png",
+      "originalReference": "output/character-archive/v4/female/deer.png",
+      "age": 26,
+      "appearance": [
+        "맑고 길게 내려가는 눈매",
+        "길고 가느다란 얼굴선",
+        "섬세한 턱과 긴 목선"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real deer. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) slightly lower the outer corners of the eyes for a gentler eye line; (2) slightly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) slightly set the eyes farther apart; (4) slightly shorten the nose so its base sits higher; (5) slightly let the outer ends of the eyebrows fall softly. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the deer with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one deer. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 2,
+      "rankAfter": 2,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/wolf.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/wolf.png",
+      "originalReference": "output/character-archive/v4/male/wolf.png",
+      "age": 29,
+      "appearance": [
+        "깊고 날카로운 눈매",
+        "긴 콧대와 마른 광대선",
+        "단단하게 닫힌 입매"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real wolf. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately lift the outer corners of the eyes; (2) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) moderately lengthen the nose so its base sits lower; (4) slightly make the eyebrows thicker at the arch; (5) moderately raise the outer ends of the eyebrows. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the wolf with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one wolf. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 6,
+      "rankAfter": 2,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/female/wolf.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/wolf.png",
+      "originalReference": "output/character-archive/v4/female/wolf.png",
+      "age": 29,
+      "appearance": [
+        "깊고 날카로운 눈매",
+        "긴 콧대와 마른 광대선",
+        "단단하게 닫힌 입매"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real wolf. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (2) slightly make the eyes slimmer and longer with less vertical opening; (3) slightly shorten the face from forehead to chin so it looks more compact; (4) moderately set the eyes closer together. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the wolf with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one wolf. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 3,
+      "rankAfter": 3,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/quokka.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/quokka.png",
+      "originalReference": "output/character-archive/v4/male/quokka.png",
+      "age": 27,
+      "appearance": [
+        "웃을 때 접히는 초승달 눈",
+        "넓고 활짝 열린 미소",
+        "위로 올라가는 볼과 입꼬리"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real quokka. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) slightly open the eyes rounder and taller; (2) moderately make the mouth smaller and narrower; (3) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (4) moderately shorten the nose so its base sits higher; (5) moderately let the outer ends of the eyebrows fall softly. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his bright, open smile, but leave the eyes naturally open instead of squeezed shut by it. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the quokka with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one quokka. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 2,
+      "rankAfter": 2,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/female/horse.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/horse.png",
+      "originalReference": "output/character-archive/v4/female/horse.png",
+      "age": 27,
+      "appearance": [
+        "길고 시원한 얼굴선",
+        "또렷한 콧대와 넓은 입매",
+        "탁 트인 밝은 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real horse. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) slightly lengthen the face from forehead to chin while keeping its width; (2) slightly lower the outer corners of the eyes for a gentler eye line; (3) slightly let the outer ends of the eyebrows fall softly. Keep the jaw width as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her bright, open smile, but leave the eyes naturally open instead of squeezed shut by it. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the horse with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one horse. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 2,
+      "rankAfter": 1,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/male/otter.png",
+      "referenceAtGeneration": "output/character-archive/v4/male/otter.png",
+      "originalReference": "output/character-archive/v4/male/otter.png",
+      "age": 26,
+      "appearance": [
+        "반짝이는 또렷한 눈",
+        "부드럽고 짧은 얼굴선",
+        "장난기 섞인 생기 있는 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real otter. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately set the eyes farther apart; (2) moderately open the eyes rounder and taller; (3) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (4) slightly make the eyebrows thicker at the arch. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his bright, open smile, but leave the eyes naturally open instead of squeezed shut by it. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the otter with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one otter. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 10,
+      "rankAfter": 1,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    },
+    {
+      "path": "public/characters/female/otter.png",
+      "referenceAtGeneration": "output/character-archive/v4/female/otter.png",
+      "originalReference": "output/character-archive/v4/female/otter.png",
+      "age": 25,
+      "appearance": [
+        "반짝이는 또렷한 눈",
+        "부드럽고 짧은 얼굴선",
+        "장난기 섞인 생기 있는 미소"
+      ],
+      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real otter. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately shorten the face from forehead to chin so it looks more compact; (2) slightly lower the outer corners of the eyes for a gentler eye line; (3) slightly set the eyes farther apart; (4) slightly open the eyes rounder and taller; (5) slightly make the eyebrows thicker at the arch. Keep the jaw width as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her bright, open smile, but leave the eyes naturally open instead of squeezed shut by it. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the otter with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one otter. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+      "rankBefore": 9,
+      "rankAfter": 1,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the proposed passing images."
+    }
+  ],
+  "preservedDetails": [
+    {
+      "path": "public/characters/female/dog.png",
+      "reason": "original keep job",
+      "rank": 1
+    },
+    {
+      "path": "public/characters/female/hamster.png",
+      "reason": "original keep job",
+      "rank": 1
+    },
+    {
+      "path": "public/characters/female/leopard.png",
+      "reason": "original keep job",
+      "rank": 1
+    },
+    {
+      "path": "public/characters/male/bear.png",
+      "reason": "original keep job",
+      "rank": 1
+    },
+    {
+      "path": "public/characters/female/bear.png",
+      "reason": "original keep job",
+      "rank": 1
+    },
+    {
+      "path": "public/characters/female/tiger.png",
+      "reason": "original keep job",
+      "rank": 1
+    },
+    {
+      "path": "public/characters/female/quokka.png",
+      "reason": "candidate held; original retained",
+      "rank": 5,
+      "heldCandidateRank": 9,
+      "note": "2회 중 첫 후보 선택, 9위로 기존 5위보다 악화. 눈꼬리가 목표 쪽으로 움직이지 않음. 기존 유지 권장. 사용자 요청으로 추가 생성 종료."
+    },
+    {
+      "path": "public/characters/male/horse.png",
+      "reason": "original keep job",
+      "rank": 1
+    }
+  ],
+  "measurement": {
+    "method": "Browser: prepareImage -> analyzeFaces -> withoutSmile -> scoreAnimals using the unchanged site code.",
+    "images": 32,
+    "firstBefore": 7,
+    "firstAfter": 15,
+    "topThreeBefore": 16,
+    "topThreeAfter": 26,
+    "interpretation": "Character-image rankings only. v5 is not calibration data or evidence of accuracy on real people.",
+    "portraitReference": "src/tests/portrait-reference.json remains the v4 measurements and is not regenerated from v5."
+  }
+}
