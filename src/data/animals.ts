@@ -122,7 +122,7 @@ const APPEARANCE: Record<AnimalId, Animal['appearance']> = {
   ]
 };
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
-const CHARACTER_IMAGE_REVISION = '20261217-16types-v5';
+const CHARACTER_IMAGE_REVISION = '20261218-16types-v5-r2';
 
 function animal(
   id: AnimalId, name: string, english: string, emoji: string, color: string, background: string,

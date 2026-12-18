@@ -1,7 +1,7 @@
 {
   "tool": "image_gen (built-in)",
-  "date": "2026-12-17",
-  "revision": "v5 — 24 approved face-proportion edits; 8 original v4 images retained",
+  "date": "2026-12-18",
+  "revision": "v5 — 25 approved edited portraits including female quokka and five reworked portraits; 7 original v4 images retained",
   "preserved": [
     "public/characters/female/dog.png",
     "public/characters/female/hamster.png",
@@ -9,7 +9,6 @@
     "public/characters/male/bear.png",
     "public/characters/female/bear.png",
     "public/characters/female/tiger.png",
-    "public/characters/female/quokka.png",
     "public/characters/male/horse.png"
   ],
   "jobs": [
@@ -48,19 +47,57 @@
     },
     {
       "path": "public/characters/male/fox.png",
-      "referenceAtGeneration": "output/character-archive/v4/male/fox.png",
+      "referenceAtGeneration": "output/character-five-20261218/original/male/fox.png",
       "originalReference": "output/character-archive/v4/male/fox.png",
       "appearance": [
         "길고 날렵한 눈매",
         "도드라진 광대와 뾰족한 턱",
         "한쪽만 살짝 올린 미소"
       ],
-      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real fox. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately lift the outer corners of the eyes; (2) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) slightly open the eyes rounder and taller; (4) slightly set the eyes farther apart; (5) slightly raise the outer ends of the eyebrows. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the fox with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one fox. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
-      "rankBefore": 11,
-      "rankAfter": 5,
+      "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult man in their twenties with a real fox. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Moderately narrow the lower jaw at the jaw corners by around five percent, with a soft natural taper rather than a sharp V. Lift the anatomical outer eye corners very slightly for a refined gently upward eye shape, without rotating the whole eye line. Let the outer eyebrow tails rise just a little. Keep the eyes at their current natural size; do not make them rounder or larger. Make the face very slightly longer, around two percent, without stretching the neck. Keep the nose shape and eye spacing unchanged and let the mouth be a little narrower, about three percent.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire fox, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one fox. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+      "rankBefore": 5,
+      "rankAfter": 3,
       "selectedAttempt": 1,
-      "attemptCount": 3,
-      "approval": "User explicitly approved this image below the top-three criterion."
+      "attemptCount": 1,
+      "approval": "User approved the reviewed candidate and explicitly requested site application.",
+      "date": "2026-12-18",
+      "topAfter": [
+        "cat 15.9",
+        "wolf 14.5",
+        "fox 14.3"
+      ],
+      "sha256": "86dbe1d5b1319ed64c220b8c63ea02d858e7119af3ccb75e6146d171df97b85d",
+      "note": "Reworked from the previously applied v5 portrait; original series styling retained. Naturalness reviewed by user.",
+      "previousAppliedVersion": {
+        "path": "public/characters/male/fox.png",
+        "referenceAtGeneration": "output/character-archive/v4/male/fox.png",
+        "originalReference": "output/character-archive/v4/male/fox.png",
+        "appearance": [
+          "길고 날렵한 눈매",
+          "도드라진 광대와 뾰족한 턱",
+          "한쪽만 살짝 올린 미소"
+        ],
+        "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real fox. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) moderately lift the outer corners of the eyes; (2) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (3) slightly open the eyes rounder and taller; (4) slightly set the eyes farther apart; (5) slightly raise the outer ends of the eyebrows. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the fox with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one fox. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+        "rankBefore": 11,
+        "rankAfter": 5,
+        "selectedAttempt": 1,
+        "attemptCount": 3,
+        "approval": "User explicitly approved this image below the top-three criterion."
+      },
+      "editHistory": [
+        {
+          "attempt": 1,
+          "rank": 3,
+          "top": [
+            "cat 15.9",
+            "wolf 14.5",
+            "fox 14.3"
+          ],
+          "reference": "output/character-five-20261218/original/male/fox.png",
+          "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult man in their twenties with a real fox. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Moderately narrow the lower jaw at the jaw corners by around five percent, with a soft natural taper rather than a sharp V. Lift the anatomical outer eye corners very slightly for a refined gently upward eye shape, without rotating the whole eye line. Let the outer eyebrow tails rise just a little. Keep the eyes at their current natural size; do not make them rounder or larger. Make the face very slightly longer, around two percent, without stretching the neck. Keep the nose shape and eye spacing unchanged and let the mouth be a little narrower, about three percent.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire fox, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one fox. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+          "selected": true
+        }
+      ]
     },
     {
       "path": "public/characters/female/fox.png",
@@ -98,7 +135,7 @@
     },
     {
       "path": "public/characters/male/rabbit.png",
-      "referenceAtGeneration": "output/character-archive/v4/male/rabbit.png",
+      "referenceAtGeneration": "output/character-five-20261218/original/male/rabbit.png",
       "originalReference": "output/character-archive/v4/male/rabbit.png",
       "age": 24,
       "appearance": [
@@ -106,16 +143,79 @@
         "작고 짧은 하관",
         "수줍게 보이는 앞니 미소"
       ],
-      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real rabbit. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (2) slightly open the eyes rounder and taller; (3) moderately make the mouth smaller and narrower; (4) slightly shorten the nose so its base sits higher. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the rabbit with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one rabbit. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
-      "rankBefore": 13,
-      "rankAfter": 5,
-      "selectedAttempt": 2,
+      "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult man in their twenties with a real rabbit. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Give the lower third of his face a clearly narrower but natural youthful shape: bring the jaw angles below the ears and the lower cheek outline inward by about seven to eight percent in total, while preserving the full cheekbone width above. The mandibular corners must move inward, not just the chin tip. Keep a soft rounded chin, not an exaggerated pointed V. Make the mouth's corner-to-corner span approximately twelve to fifteen percent narrower, with normal lip fullness and a small warm closed-lip smile with gently lifted corners. Make the eyes a little taller/rounder, around six percent, without widening them. Subtly raise the outer eyebrow tails rather than letting them droop, retaining relaxed friendly eyes and the existing eye-corner angle. Preserve nose shape, face length and natural head/neck alignment.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire rabbit, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one rabbit. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+      "rankBefore": 5,
+      "rankAfter": 1,
+      "selectedAttempt": 3,
       "attemptCount": 3,
-      "approval": "User explicitly approved this image below the top-three criterion."
+      "approval": "User approved the reviewed candidate and explicitly requested site application.",
+      "date": "2026-12-18",
+      "topAfter": [
+        "rabbit 20.1",
+        "deer 16",
+        "owl 12.9"
+      ],
+      "sha256": "fe9dc88793e7f760f74030c873cd91f01d36035afd299b28892627c56a5cd0b1",
+      "note": "Reworked from the previously applied v5 portrait; original series styling retained. Naturalness reviewed by user.",
+      "previousAppliedVersion": {
+        "path": "public/characters/male/rabbit.png",
+        "referenceAtGeneration": "output/character-archive/v4/male/rabbit.png",
+        "originalReference": "output/character-archive/v4/male/rabbit.png",
+        "age": 24,
+        "appearance": [
+          "세로로 또렷한 동그란 눈",
+          "작고 짧은 하관",
+          "수줍게 보이는 앞니 미소"
+        ],
+        "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real rabbit. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (2) slightly open the eyes rounder and taller; (3) moderately make the mouth smaller and narrower; (4) slightly shorten the nose so its base sits higher. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the rabbit with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one rabbit. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+        "rankBefore": 13,
+        "rankAfter": 5,
+        "selectedAttempt": 2,
+        "attemptCount": 3,
+        "approval": "User explicitly approved this image below the top-three criterion."
+      },
+      "editHistory": [
+        {
+          "attempt": 1,
+          "rank": 5,
+          "top": [
+            "dog 19.1",
+            "hamster 14",
+            "deer 13.5"
+          ],
+          "reference": "output/character-five-20261218/original/male/rabbit.png",
+          "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult man in their twenties with a real rabbit. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Moderately narrow the lower jaw at its corners by around four to five percent, preserving a softly rounded youthful chin instead of a sharp V. Make the mouth slightly smaller and narrower, around seven percent. Let the eyes open a tiny bit rounder/taller while keeping their width and eye-corner angle, and set them very slightly farther apart, around two percent. Keep the face length, nose shape and natural gentle expression.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire rabbit, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one rabbit. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+          "selected": false
+        },
+        {
+          "attempt": 2,
+          "rank": 5,
+          "top": [
+            "deer 14.2",
+            "dog 13.9",
+            "hamster 13.1"
+          ],
+          "reference": "output/character-five-20261218/original/male/rabbit.png",
+          "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult man in their twenties with a real rabbit. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Gently but clearly bring the mandibular angles inward below the ears, reducing the total lower-jaw width around six percent while keeping the upper cheekbone width. Narrow the lower cheek/jaw outline beside and below the mouth, not merely the very tip of the chin; keep a softly rounded graceful chin. Make the corner-to-corner mouth span visibly more compact, around ten percent narrower, while retaining normal full lips and the soft small smile. Open the eyes a little taller/rounder, around five percent, without increasing their width or making them doll-like. Very subtly raise the outer eyebrow ends and widen the inter-eye spacing a touch. Keep the current face length, nose shape and coherent natural pose.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire rabbit, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one rabbit. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+          "selected": false
+        },
+        {
+          "attempt": 3,
+          "rank": 1,
+          "top": [
+            "rabbit 20.1",
+            "deer 16",
+            "owl 12.9"
+          ],
+          "reference": "output/character-five-20261218/original/male/rabbit.png",
+          "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult man in their twenties with a real rabbit. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Give the lower third of his face a clearly narrower but natural youthful shape: bring the jaw angles below the ears and the lower cheek outline inward by about seven to eight percent in total, while preserving the full cheekbone width above. The mandibular corners must move inward, not just the chin tip. Keep a soft rounded chin, not an exaggerated pointed V. Make the mouth's corner-to-corner span approximately twelve to fifteen percent narrower, with normal lip fullness and a small warm closed-lip smile with gently lifted corners. Make the eyes a little taller/rounder, around six percent, without widening them. Subtly raise the outer eyebrow tails rather than letting them droop, retaining relaxed friendly eyes and the existing eye-corner angle. Preserve nose shape, face length and natural head/neck alignment.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire rabbit, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one rabbit. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+          "selected": true
+        }
+      ]
     },
     {
       "path": "public/characters/female/rabbit.png",
-      "referenceAtGeneration": "output/character-archive/v4/female/rabbit.png",
+      "referenceAtGeneration": "output/character-five-20261218/original/female/rabbit.png",
       "originalReference": "output/character-archive/v4/female/rabbit.png",
       "age": 24,
       "appearance": [
@@ -123,12 +223,51 @@
         "작고 짧은 하관",
         "수줍게 보이는 앞니 미소"
       ],
-      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real rabbit. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (2) clearly make the mouth smaller and narrower; (3) moderately open the eyes rounder and taller; (4) slightly lower the outer corners of the eyes for a gentler eye line; (5) slightly shorten the nose so its base sits higher. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the rabbit with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one rabbit. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
-      "rankBefore": 12,
-      "rankAfter": 4,
-      "selectedAttempt": 2,
-      "attemptCount": 3,
-      "approval": "User explicitly approved this image below the top-three criterion."
+      "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult woman in their twenties with a real rabbit. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Make the mouth moderately narrower, approximately eight to ten percent, keeping normal full lips and her soft smile. Gently narrow the lower jaw at the jaw corners by around three percent, keeping a rounded graceful chin. Let the eyes open a tiny bit rounder/taller without making them wider. Set the two eyes very slightly closer together, about two percent, preserving normal anatomy. Keep the face length, eye-corner angles, nose shape and overall identity.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire rabbit, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one rabbit. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+      "rankBefore": 4,
+      "rankAfter": 3,
+      "selectedAttempt": 1,
+      "attemptCount": 1,
+      "approval": "User approved the reviewed candidate and explicitly requested site application.",
+      "date": "2026-12-18",
+      "topAfter": [
+        "otter 17.7",
+        "deer 15.7",
+        "rabbit 12.9"
+      ],
+      "sha256": "778e2f1f9d79661397d8ca9f961d9eab99423710c15fd52d1756bed2d44d1632",
+      "note": "Reworked from the previously applied v5 portrait; original series styling retained. Naturalness reviewed by user.",
+      "previousAppliedVersion": {
+        "path": "public/characters/female/rabbit.png",
+        "referenceAtGeneration": "output/character-archive/v4/female/rabbit.png",
+        "originalReference": "output/character-archive/v4/female/rabbit.png",
+        "age": 24,
+        "appearance": [
+          "세로로 또렷한 동그란 눈",
+          "작고 짧은 하관",
+          "수줍게 보이는 앞니 미소"
+        ],
+        "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real rabbit. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly narrow the lower jaw at the jaw corners so it tapers softly to the chin; (2) clearly make the mouth smaller and narrower; (3) moderately open the eyes rounder and taller; (4) slightly lower the outer corners of the eyes for a gentler eye line; (5) slightly shorten the nose so its base sits higher. Keep the face length as it is. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the rabbit with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one rabbit. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+        "rankBefore": 12,
+        "rankAfter": 4,
+        "selectedAttempt": 2,
+        "attemptCount": 3,
+        "approval": "User explicitly approved this image below the top-three criterion."
+      },
+      "editHistory": [
+        {
+          "attempt": 1,
+          "rank": 3,
+          "top": [
+            "otter 17.7",
+            "deer 15.7",
+            "rabbit 12.9"
+          ],
+          "reference": "output/character-five-20261218/original/female/rabbit.png",
+          "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult woman in their twenties with a real rabbit. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Make the mouth moderately narrower, approximately eight to ten percent, keeping normal full lips and her soft smile. Gently narrow the lower jaw at the jaw corners by around three percent, keeping a rounded graceful chin. Let the eyes open a tiny bit rounder/taller without making them wider. Set the two eyes very slightly closer together, about two percent, preserving normal anatomy. Keep the face length, eye-corner angles, nose shape and overall identity.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire rabbit, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one rabbit. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+          "selected": true
+        }
+      ]
     },
     {
       "path": "public/characters/male/snake.png",
@@ -200,7 +339,7 @@
     },
     {
       "path": "public/characters/male/alpaca.png",
-      "referenceAtGeneration": "output/character-archive/v4/male/alpaca.png",
+      "referenceAtGeneration": "output/character-five-20261218/original/male/alpaca.png",
       "originalReference": "output/character-archive/v4/male/alpaca.png",
       "age": 27,
       "appearance": [
@@ -208,16 +347,55 @@
         "표정이 잘 드러나는 입매",
         "살짝 엉뚱한 비대칭 미소"
       ],
-      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real alpaca. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly lengthen the face from forehead to chin while keeping its width; (2) moderately open the eyes rounder and taller; (3) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (4) moderately shorten the nose so its base sits higher; (5) slightly make the eyebrows slimmer at the arch. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the alpaca with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one alpaca. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
-      "rankBefore": 13,
-      "rankAfter": 6,
+      "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult man in their twenties with a real alpaca. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Make the face a moderately longer, graceful natural oval, approximately five to six percent longer from hairline to chin, while maintaining its width and a coherent head shape. This must be the person's facial anatomy, not a longer neck or backward head tilt. Narrow the lower jaw at its corners a little, around three to four percent. Let the eyes open a tiny bit rounder and be very slightly farther apart. Keep the same nose shape with a balanced nose-to-face proportion; do not shorten or pinch the nose. Keep the existing mouth shape and soft expression.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire alpaca, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one alpaca. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+      "rankBefore": 6,
+      "rankAfter": 2,
       "selectedAttempt": 1,
-      "attemptCount": 2,
-      "approval": "User explicitly approved this image below the top-three criterion."
+      "attemptCount": 1,
+      "approval": "User approved the reviewed candidate and explicitly requested site application.",
+      "date": "2026-12-18",
+      "topAfter": [
+        "dog 15.8",
+        "alpaca 14",
+        "bear 8.5"
+      ],
+      "sha256": "38d5feb25daf6c8f68970e917ac71897cee51fc029ffd5554565eb766a108295",
+      "note": "Reworked from the previously applied v5 portrait; original series styling retained. Naturalness reviewed by user.",
+      "previousAppliedVersion": {
+        "path": "public/characters/male/alpaca.png",
+        "referenceAtGeneration": "output/character-archive/v4/male/alpaca.png",
+        "originalReference": "output/character-archive/v4/male/alpaca.png",
+        "age": 27,
+        "appearance": [
+          "길고 둥근 세로형 얼굴",
+          "표정이 잘 드러나는 입매",
+          "살짝 엉뚱한 비대칭 미소"
+        ],
+        "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean man with a real alpaca. Edit only the man's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly lengthen the face from forehead to chin while keeping its width; (2) moderately open the eyes rounder and taller; (3) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (4) moderately shorten the nose so its base sits higher; (5) slightly make the eyebrows slimmer at the arch. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep his calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the alpaca with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one alpaca. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+        "rankBefore": 13,
+        "rankAfter": 6,
+        "selectedAttempt": 1,
+        "attemptCount": 2,
+        "approval": "User explicitly approved this image below the top-three criterion."
+      },
+      "editHistory": [
+        {
+          "attempt": 1,
+          "rank": 2,
+          "top": [
+            "dog 15.8",
+            "alpaca 14",
+            "bear 8.5"
+          ],
+          "reference": "output/character-five-20261218/original/male/alpaca.png",
+          "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult man in their twenties with a real alpaca. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Make the face a moderately longer, graceful natural oval, approximately five to six percent longer from hairline to chin, while maintaining its width and a coherent head shape. This must be the person's facial anatomy, not a longer neck or backward head tilt. Narrow the lower jaw at its corners a little, around three to four percent. Let the eyes open a tiny bit rounder and be very slightly farther apart. Keep the same nose shape with a balanced nose-to-face proportion; do not shorten or pinch the nose. Keep the existing mouth shape and soft expression.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire alpaca, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one alpaca. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+          "selected": true
+        }
+      ]
     },
     {
       "path": "public/characters/female/alpaca.png",
-      "referenceAtGeneration": "output/character-archive/v4/female/alpaca.png",
+      "referenceAtGeneration": "output/character-five-20261218/attempt-11/female/alpaca.png",
       "originalReference": "output/character-archive/v4/female/alpaca.png",
       "age": 27,
       "appearance": [
@@ -225,12 +403,219 @@
         "표정이 잘 드러나는 입매",
         "살짝 엉뚱한 비대칭 미소"
       ],
-      "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real alpaca. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly lengthen the face from forehead to chin while keeping its width; (2) clearly lower the outer corners of the eyes for a gentler eye line; (3) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (4) clearly shorten the nose so its base sits higher; (5) clearly let the outer ends of the eyebrows fall softly. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the alpaca with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one alpaca. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
-      "rankBefore": 12,
-      "rankAfter": 6,
-      "selectedAttempt": 3,
-      "attemptCount": 3,
-      "approval": "User explicitly approved this image below the top-three criterion."
+      "prompt": "Use case: identity-preserve, minimal coherent portrait posture correction.\nEdit image 1, the fictional adult Korean woman with an alpaca. Keep her current attractive natural face and all facial proportions. Correct the slightly awkward connection between the tilted head and the upper body with a VERY SMALL whole-person posture adjustment.\nHer head is tilted sideways about seven degrees in the reference. Reduce that sideways tilt only a little, to about FOUR degrees, leaving a relaxed natural tilt. Keep the existing head pitch, depth, yaw and eye-level camera view unchanged: do not make the head look backward-leaning, more frontal, foreshortened, widened or flatter. Move the whole skull, ears, hair roots, jaw and facial features as ONE coherent three-dimensional head. Preserve the exact relative anatomy within the head: forehead height, face length and width, full cheek volume, softly rounded jaw/chin, nose length and projection, eye size and spacing, gently relaxed outer eye corners, soft brow thickness and downward tail shape, lips and same small closed-lip smile.\nAt the same time, let the neck and upper shoulders settle naturally under this slightly adjusted head. The neck should visibly connect from under the jaw down into the clavicles with a comfortable natural curve and normal compact length. Make a very small shoulder/collar adjustment so the body supports the head instead of the face appearing separately rotated or pasted on. Keep shoulder width, torso placement and the overall relaxed portrait composition. Subtle neck and collar folds should make the anatomy believable. No floating head, stretched neck, twisted connection, compressed face or tiny pointed jaw.\nKeep the long wavy brown hairstyle, cream cardigan and white shirt, peach background, warm softly diffused daylight, evenly toned softly smooth skin with quiet realistic photographic texture, original chest-up crop and person scale. Only local hair/cloth settling needed for the new pose may change. Keep the entire alpaca unchanged in anatomy, size, location, fur, ears, pose and expression. One fictional Korean woman in her twenties and one alpaca. Same polished natural lifestyle-magazine photograph. Natural anatomy and identity are the priority. No added elements, text, logo, watermark, collage or celebrity resemblance. Same vertical 3:4 image and resolution.",
+      "rankBefore": 6,
+      "rankAfter": 2,
+      "selectedAttempt": 14,
+      "attemptCount": 14,
+      "approval": "User approved the right-hand posture correction (attempt 14) and explicitly requested site application.",
+      "date": "2026-12-18",
+      "topAfter": [
+        "wolf 13.6",
+        "alpaca 12.4",
+        "deer 11.7"
+      ],
+      "sha256": "7cda8b143a70452dfe2188032cbde37b67e711729ae8f6f4e0020084f2592f49",
+      "note": "Natural anatomy and coherent head/neck/shoulder pose took priority. Attempt 4 was rejected for distortion. Latest posture round 12/13/14 ranked 12/4/2; approved attempt 14 retains second place. Multiple rounds followed explicit user feedback.",
+      "previousAppliedVersion": {
+        "path": "public/characters/female/alpaca.png",
+        "referenceAtGeneration": "output/character-archive/v4/female/alpaca.png",
+        "originalReference": "output/character-archive/v4/female/alpaca.png",
+        "age": 27,
+        "appearance": [
+          "길고 둥근 세로형 얼굴",
+          "표정이 잘 드러나는 입매",
+          "살짝 엉뚱한 비대칭 미소"
+        ],
+        "prompt": "Use case: identity-preserving portrait edit. Input image 1 is the current site portrait of a fictional Korean woman with a real alpaca. Edit only the woman's facial proportions and keep everything else the same.\nChange, in order of importance: (1) clearly lengthen the face from forehead to chin while keeping its width; (2) clearly lower the outer corners of the eyes for a gentler eye line; (3) moderately narrow the lower jaw at the jaw corners so it tapers softly to the chin; (4) clearly shorten the nose so its base sits higher; (5) clearly let the outer ends of the eyebrows fall softly. The changes must be visible when compared side by side, yet look like the natural bone structure of a very attractive person, never a caricature or a warped photo.\nKeep her calm expression with the lips closed or only a soft small smile, and the eyes naturally open. Face the camera straight on with the head nearly upright. Both eyes, both complete eyebrows and the whole jaw outline stay visible; let the hair fall so that it does not cover them.\nPreserve exactly: the person's age in the twenties, overall identity and appeal, hairstyle and hair color, clothing and its color, the alpaca with its species, size, position and expression, the plain pastel background color, the chest-up framing and the crop, the soft warm diffused daylight, and the polished Korean lifestyle-magazine photo mood with a subtle film feel.\nSkin stays clear, healthy and luminous with fine real camera texture. No beard or stubble, acne, deep wrinkles, waxy or plastic skin, or CGI look. Realistic human and animal anatomy. Exactly one fictional adult and one alpaca. No animal ears or hybrid features on the person, no text, logo, border or watermark. Do not resemble any real celebrity. Vertical 3:4 portrait.",
+        "rankBefore": 12,
+        "rankAfter": 6,
+        "selectedAttempt": 3,
+        "attemptCount": 3,
+        "approval": "User explicitly approved this image below the top-three criterion."
+      },
+      "editHistory": [
+        {
+          "attempt": 1,
+          "rank": 8,
+          "top": [
+            "wolf 15.1",
+            "cat 12.3",
+            "fox 10.3"
+          ],
+          "reference": "output/character-five-20261218/original/female/alpaca.png",
+          "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult woman in their twenties with a real alpaca. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Make the face a subtly longer graceful oval, approximately four to five percent longer from hairline to chin while keeping its width and balanced nose proportions. Soften the upward outer eye corners a little toward a gentler nearly horizontal eye shape without drooping or changing the gaze. Let the outer eyebrow tails relax a little lower and set the eyes very slightly farther apart, around two percent. Keep the same eye size, mouth width, softly rounded jaw width and recognizable nose shape. Do not narrow the face into a sharp V or lengthen the neck.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire alpaca, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one alpaca. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+          "selected": false
+        },
+        {
+          "attempt": 2,
+          "rank": 4,
+          "top": [
+            "wolf 17.5",
+            "cat 12.3",
+            "fox 12"
+          ],
+          "reference": "output/character-five-20261218/original/female/alpaca.png",
+          "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult woman in their twenties with a real alpaca. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Give her a clearly but naturally longer, elegant oval face, approximately seven to eight percent longer from hairline to chin while maintaining face width and recognizable identity. Add a little vertical room through the midface and lower face; let the chin sit a little lower rather than shrinking the skull, broadening the cheeks or stretching the neck. Keep balanced normal anatomy, not an exaggerated long-face caricature. Gently lower the anatomical outer eye corners a little more into a soft nearly horizontal inner-to-outer eye shape, and relax the eyebrow tails slightly downward. Set the eyes a little farther apart, around three to four percent, while keeping their size. Keep the original softly rounded jaw width, mouth width, friendly expression and recognizable nose shape, with a harmonious nose-to-face proportion.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire alpaca, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one alpaca. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+          "selected": false
+        },
+        {
+          "attempt": 3,
+          "rank": 5,
+          "top": [
+            "wolf 17.7",
+            "cat 14",
+            "fox 13"
+          ],
+          "reference": "output/character-five-20261218/original/female/alpaca.png",
+          "prompt": "Use case: identity-preserve, restrained portrait proportion edit.\nInput image 1 is the edit target: the current site portrait of a fictional Korean adult woman in their twenties with a real alpaca. Keep this same attractive person, the animal, and the same photograph's character.\nOnly change these modest natural facial proportions: Make her facial anatomy read as a distinctly longer graceful oval rather than a compact heart shape: extend the forehead-to-chin length around nine to ten percent relative to this reference while retaining its cheekbone width. Add natural vertical room through the midface and lower face with a softly rounded chin, without widening the cheeks, stretching the neck, changing the head tilt or simply scaling the whole head. Keep an attractive, believable adult face, no caricature. Gently but visibly lower the anatomical outer corners of the eyes toward a soft nearly horizontal individual eye axis, maintaining the same happy gaze and natural eyelid shape. Let the outer eyebrow tails rest slightly lower. Set the eyes modestly farther apart, about four percent, keeping their current size. Retain the original soft jaw width, mouth width, harmonious nose-to-face proportions and recognizable identity.\nKeep the present small head tilt and natural coherent head/neck/shoulder pose; do not straighten only the face or make it look reclined. Preserve slight natural asymmetry and the existing expression. The changes should be visible side by side but remain subtle and believable. Natural beauty is more important than geometric changes; no caricature, distorted features, huge eyes, tiny lips, pointy doll chin or makeover.\nPreserve exactly the background color, warm soft diffused light, clothing and its color and texture, hairstyle and hair color, chest-up framing, crop and subject scale. Preserve the entire alpaca, its position, size, anatomy, expression, fur and pose. Exactly one fictional adult person and one alpaca. Keep the polished Korean lifestyle-magazine photo atmosphere.\nSkin stays clear, softly smooth and evenly toned with very subdued photographic texture. Keep a natural warm complexion; avoid blotchy red cheeks, raised/etched skin patterns, exaggerated pores, harsh sharpening, waxy blur, stubble, added wrinkles or heavy makeup. No text, logo, watermark, border, collage, extra objects or real-celebrity resemblance. One vertical 3:4 photo, same resolution and framing as the reference.",
+          "selected": false
+        },
+        {
+          "attempt": 4,
+          "rank": 2,
+          "top": [
+            "deer 14",
+            "alpaca 13.4",
+            "wolf 12.3"
+          ],
+          "rejectedByUser": true,
+          "reason": "얼굴이 너무 찌그러져 보인다는 피드백. 순위와 무관하게 적용 후보에서 제외.",
+          "reference": "output/character-five-20261218/attempt-2/female/alpaca.png",
+          "prompt": "Use case: identity-preserve, small portrait proportion refinement.\nInput image 1 is the EDIT TARGET: the best current portrait of a fictional Korean woman in her twenties with an alpaca.\nKeep this same attractive person and the photograph's natural magazine mood. Make only a restrained finishing adjustment:\n1. Gently lower the anatomical outer eye corners relative to the inner corners by a small but visible amount, approximately two to three degrees, so each eye has a softer nearly horizontal inner-to-outer axis. Keep her happy gentle gaze and natural eyelids; no sad drooping eyes.\n2. Give the face a very slightly longer elegant oval, only about two to three percent longer from hairline to chin while keeping cheekbone width, a softly rounded jaw, and normal harmonious nose-to-face proportions. Do not stretch the neck, shrink the skull or simply scale/rotate the whole head.\n3. Set the eyes a little farther apart, around two percent, without enlarging either eye. Let the eyebrow tails relax very slightly lower, keeping the natural arch and brow hair thickness.\nPreserve the current recognizable identity, same small closed-lip smile, mouth width, lip fullness, nose shape, jaw width and cheek volume. Keep the current natural small head tilt, neck and shoulders as a coherent three-dimensional pose. Do not rotate an entire eye line separately, make the face look reclined or flatten its perspective. The changes must be anatomically believable and subtle; natural attractiveness takes priority over geometric exactness.\nSkin stays clear, calmly even-toned and softly smooth with very subdued photographic texture, matching the clean original character style. Preserve natural light and shade without patchy red coloration, excessive pores, etched skin patterns, plastic smoothing or harsh sharpening.\nKeep the wavy long brown hair and color, cream cardigan and shirt, warm peach background, soft warm diffused daylight, chest-up crop, subject scale and composition. Preserve the entire alpaca exactly in placement, size, anatomy, pose, expression, fur and ears. One fictional adult woman and one alpaca. No added people or objects, no text, logo, border, watermark, collage or real-celebrity resemblance. One vertical 3:4 photo, same dimensions and framing as the input.",
+          "selected": false
+        },
+        {
+          "attempt": 5,
+          "rank": 7,
+          "top": [
+            "wolf 15.9",
+            "cat 10.7",
+            "fox 9.5"
+          ],
+          "reference": "output/character-five-20261218/original/female/alpaca.png",
+          "prompt": "Use case: identity-preserve, minimal expression refinement.\nImage 1 is the EDIT TARGET and the sole reference for this fictional adult Korean woman with an alpaca.\nPreserve her original natural face and recognizable identity. Keep the original face length and width, full three-dimensional cheek and midface volume, jaw width and rounded chin, forehead height, nose, mouth, eye size and the spacing between the eyes. The face should look like the same unretouched person photographed naturally, with coherent anatomy and ordinary slight asymmetry.\nMake only a very small refinement to the impression of the eyes: soften the upward outer eye corners into a gentler, relaxed eye shape, with the eyebrow tails resting a little more softly. Keep the eye centers and gaze in their original positions and keep normal, believable eyelids. Preserve the same small friendly closed-lip smile.\nKeep the existing naturally tilted whole head, neck and shoulder pose, photographed at eye level. Facial features, skull, hair, ears and jaw must share a consistent three-dimensional orientation. Do not stretch the face vertically, compress the midface, squeeze the jaw, enlarge the forehead, move the eyes apart, flatten the face or rotate the eye line independently. This is a restrained photographic expression edit, not a facial-proportion makeover. Natural attractiveness is the priority.\nKeep the original softly smooth evenly toned skin with gentle photographic light and shadow and very subdued skin texture. Keep the wavy long brown hair and color, cream knit cardigan and shirt, warm peach background, soft warm daylight, original chest-up crop and subject scale, and Korean lifestyle-magazine atmosphere.\nPreserve the entire alpaca exactly: same location, size, anatomy, expression, fur, ears and pose. One fictional adult woman and one alpaca. No new objects, text, logo, watermark, border, collage or real-celebrity resemblance. One vertical 3:4 photo, same dimensions and framing as the input.",
+          "selected": false
+        },
+        {
+          "attempt": 6,
+          "rank": 9,
+          "top": [
+            "wolf 17.7",
+            "cat 12.7",
+            "fox 12.2"
+          ],
+          "reference": "output/character-five-20261218/original/female/alpaca.png",
+          "references": [
+            {
+              "path": "output/character-five-20261218/original/female/alpaca.png",
+              "role": "strict identity, natural anatomy, dimensions, pose, style"
+            },
+            {
+              "path": "output/character-five-20261218/attempt-4/female/alpaca.png",
+              "role": "soft eye expression only; explicitly forbidden to transfer altered facial proportions"
+            }
+          ],
+          "prompt": "Use case: identity-preserve, natural photographic expression edit.\nImage 1 is the PRIMARY EDIT TARGET and the strict reference for the woman's identity, natural facial anatomy, head shape, facial proportions and photographic finish.\nImage 2 is a limited REFERENCE FOR THE SOFTER EYE EXPRESSION ONLY. Its altered face proportions must NOT be transferred. Do not copy its forehead, midface, jaw, eye spacing or face shape.\nMake a fresh, natural-looking edit of Image 1 in which the woman's eyes have a softer and more relaxed impression similar to the gaze in Image 2. Gently relax the upward outer eye corners and the eyebrow tails, keeping believable normal eyelids and the same friendly small closed-lip smile. Do not move the centers of the eyes or change their size or spacing.\nKeep all the natural facial dimensions of Image 1: face length and width, forehead height, three-dimensional cheek and midface fullness, original jaw width and rounded chin, nose shape, mouth width and lip fullness. Restore the feeling of a real attractive adult woman photographed in-camera, with ordinary slight asymmetry and coherent light and shade. The original bone structure takes priority over matching a geometric template.\nKeep the whole head, hair, ears, facial features, jaw and neck in one anatomically coherent three-dimensional pose. Preserve Image 1's natural head tilt and neck/shoulder alignment and eye-level camera view. No vertical facial stretching, squashed midface, flattened perspective, pulled-apart eyes, squeezed jaw or independent rotation of facial features.\nPreserve Image 1's warm softly smooth evenly toned skin and quiet photographic texture, wavy long brown hair and color, cream knit cardigan and shirt, peach background, soft warm daylight, chest-up crop and subject scale. Preserve its entire alpaca exactly in position, size, anatomy, fur, ears, pose and expression.\nOne fictional Korean adult woman in her twenties and one alpaca. Same Korean lifestyle-magazine photo mood. No new elements, text, logo, watermark, border, collage or resemblance to a real celebrity. One vertical 3:4 photo, same resolution and composition as Image 1.",
+          "selected": false
+        },
+        {
+          "attempt": 7,
+          "rank": 12,
+          "top": [
+            "otter 13.9",
+            "deer 13.9",
+            "dog 11.2"
+          ],
+          "reference": "output/character-five-20261218/original/female/alpaca.png",
+          "prompt": "Edit the attached original photograph. Keep the same fictional Korean woman in her twenties and the same natural head tilt, original bone structure, face dimensions, eye centers and spacing, full cheeks, softly rounded chin, nose, mouth, small smile, and three-dimensional lighting. Her facial anatomy must remain as natural and attractive as in the original, with no squeezed, flattened or stretched face.\nMake only this localized expression change: give her eyes a gentle, open and calm expression. Very subtly lower the OUTER corners of both eyes relative to their inner corners, so the eye shapes appear approximately level or a little downward sloping when accounting for her head tilt. Retain natural eyelids, normal eye size, clear natural irises, and the soft original smile; avoid squinting. Relax the eyebrow tails into a softly downward resting shape, keeping natural hair texture and original thickness. Keep the eye centers fixed and preserve the original nose bridge, cheek fullness and normal eye spacing. No other facial proportion edits.\nKeep every other aspect of the original photograph: warm peach background, soft daylight, wavy long brown hair, cream cardigan and white shirt, crop, subject size and camera position, and the entire alpaca with the same anatomy, fur and pose. Keep the skin evenly toned, quietly textured and healthy, like a real magazine portrait. One woman and one alpaca. No text, collage, logo or watermark. Same vertical 3:4 composition and resolution.",
+          "selected": false
+        },
+        {
+          "attempt": 8,
+          "rank": 11,
+          "top": [
+            "wolf 15.6",
+            "cat 15",
+            "fox 11.7"
+          ],
+          "reference": "output/character-five-20261218/original/female/alpaca.png",
+          "prompt": "Use case: identity-preserve.\nInput image 1 is the ORIGINAL EDIT TARGET: a fictional Korean adult woman with an alpaca. Make a restrained photographic face refinement, keeping this same attractive woman's identity and the whole existing photograph.\nHer natural, coherent three-dimensional anatomy is the highest priority. Keep her original face WIDTH, full softly rounded cheek volume, natural jaw width, rounded chin, forehead height, nose projection and nose bridge. Keep the whole head in its original gentle side tilt with the original neck/shoulder alignment and camera perspective. Do not straighten or front-flatten the facial features inside a tilted head.\nGive her face a subtly more graceful long-oval balance, only around 3 percent longer and without making it narrower: softly preserve normal vertical space between eyes, nose, mouth and chin. This is an anatomical redrawing with natural proportions, never a vertical stretch. Keep the cheeks full and the chin rounded. Then soften the upward outer eye corners a small visible amount (about two degrees toward horizontal), and gently relax the eyebrow tails. Keep ordinary almond eyes, their original size, normal eyelids, normal eye spacing, nose shape, mouth width, lip fullness and same small closed-lip smile. Preserve slight natural asymmetry. If an edit threatens naturalness, keep the original anatomy instead.\nPreserve the long wavy brown hair, cream cardigan and white shirt, peach background, soft warm daylight and shadows, evenly toned softly smooth skin, chest-up crop, subject scale, and polished natural Korean magazine portrait mood. Preserve the entire alpaca's anatomy, position, ears, fur, pose and expression. One fictional adult woman and one alpaca.\nAvoid a squashed or flattened midface, pinched jaw, narrow V chin, displaced eyes, compressed nose/mouth, stretched forehead, doll face, enlarged eyes, etched skin texture or waxy smoothing. No real-celebrity resemblance, added objects, text, border, watermark or collage. One vertical 3:4 photograph, same resolution and framing as input.",
+          "selected": false
+        },
+        {
+          "attempt": 9,
+          "rank": 5,
+          "top": [
+            "wolf 16.3",
+            "dog 11.6",
+            "snake 10.4"
+          ],
+          "reference": "output/character-five-20261218/original/female/alpaca.png",
+          "prompt": "Use case: identity-preserve.\nEdit the attached ORIGINAL photograph, keeping the same fictional adult Korean woman and the same alpaca magazine portrait.\nPrimary change: a naturally elongated oval human face with full three-dimensional cheeks and a normal rounded jaw, rather than a short round face. Give the area from the eyes through the cheeks to the chin a little more natural vertical room, retaining her original cheekbone width and forehead height. Keep a softly rounded, normal-size chin and a believable full jaw. Do NOT pinch, squash or flatten any part of the face; do not compress the nose and mouth together. Her face should look like an attractive real woman with a gently longer oval bone structure, never stretched or retouched into a V shape.\nSecondary change: relaxed, gently downturned almond eyes with outer corners slightly lower than the inner corners in her head's own coordinate frame. Keep a clear, friendly gaze, original eye size and natural eyelids. Let the two eyes sit subtly farther apart at a normal balanced distance; soften the eyebrow tails so they rest slightly downward. Preserve the nose's identity and normal projection, lips and mouth width, and her small warm closed-lip smile.\nPreserve the exact natural side tilt and orientation of the WHOLE head, with a coherent skull, ears, facial features, jaw and neck; do not rotate or flatten the facial features independently. Keep ordinary slight asymmetry, real human anatomy and the same recognizable identity. Facial attractiveness and naturalness take priority over completing any requested geometric adjustment.\nPreserve the long wavy brown hair and its silhouette, cream cardigan and white shirt, peach background, soft warm natural daylight, even softly smooth healthy skin with subtle natural texture, original chest-up composition and subject scale. Keep the entire alpaca, fur, ears, placement, shape, pose and expression unchanged. One fictional woman in her twenties and one alpaca. No text, logos, border, watermark, added objects or celebrity resemblance. One vertical 3:4 photograph at the same resolution and framing as the reference.",
+          "selected": false
+        },
+        {
+          "attempt": 10,
+          "rank": 5,
+          "top": [
+            "wolf 15.9",
+            "cat 13.3",
+            "fox 11.7"
+          ],
+          "reference": "output/character-five-20261218/original/female/alpaca.png",
+          "prompt": "Use case: identity-preserve.\nInput image 1 is the ORIGINAL EDIT TARGET. Edit only the human face in this existing fictional Korean woman's alpaca portrait, retaining her recognizable identity and natural attractiveness.\nAim for a normal, gently LONG OVAL face, with full dimensional cheeks, a full rounded jaw and a normal rounded chin. Give the original face a moderately longer anatomical shape, approximately 5 to 6 percent longer from forehead to chin, while keeping the original face WIDTH and forehead height. Distribute that small added room harmoniously through the cheeks, nose-to-mouth area and rounded chin instead of stretching any feature. Keep the cheekbone contour, jaw width and three-dimensional light-and-shade full and lifelike. Do not narrow or pinch the jaw and do not flatten, squash or vertically scale the face.\nGive her friendly relaxed almond eyes with the outer corners gently lower than the inner corners in the head's own tilted frame. Keep the eyes subtly open vertically, not squinting and not enlarged into doll eyes. Set the eye centers about 4 to 5 percent farther apart as a subtle balanced anatomical change, with a normal nose bridge and normal inner-corner spacing. Keep normal eyelids and a gentle soft downward eyebrow-tail slope with natural brow fullness. Retain the nose's shape and projection, natural lips and mouth width, and the original small closed-lip smile.\nPreserve the whole head's original natural slight side tilt. The forehead, eyes, nose, mouth, cheeks, jaw, ears and neck must all follow that ONE coherent three-dimensional head pose and camera perspective, with ordinary slight natural asymmetry. No independent feature rotation or straightening the eyes within a tilted skull. A believable, attractive photograph takes priority over achieving any geometric change.\nKeep the original long wavy brown hair, cream cardigan and white shirt, peach background, soft warm daylight, healthy evenly toned softly smooth skin and gentle photographic texture, chest-up crop and original subject scale. Keep the alpaca completely unchanged in anatomy, size, position, fur, ears, pose and expression. One fictional adult Korean woman in her twenties and one alpaca. Same polished natural lifestyle-magazine atmosphere, vertical 3:4 resolution and framing. No text, watermark, collage, extra objects, waxy skin or real-celebrity resemblance.",
+          "selected": false
+        },
+        {
+          "attempt": 11,
+          "rank": 2,
+          "top": [
+            "wolf 12.7",
+            "alpaca 12.3",
+            "deer 11.6"
+          ],
+          "reference": "output/character-five-20261218/attempt-10/female/alpaca.png",
+          "prompt": "Use case: identity-preserve, minimal local facial refinement.\nImage 1 is the EDIT TARGET: the latest natural-looking portrait of this fictional Korean adult woman and her alpaca. The user has approved this face's natural proportions. Preserve this exact woman and her face shape, identity, full cheek volume, forehead, jaw width, rounded chin, nose projection, lips, small closed-lip smile and coherent three-dimensional anatomy.\nChange ONLY two tiny details around the eyes:\n1. Relax the upward outer corners of the almond-shaped eyes a little, so their inner-to-outer corner axes become approximately level or very gently downward in the head's own frame. Lower only the outer tips by a small natural amount, about two degrees compared with the reference. Preserve eye centers, eye spacing, iris size, natural vertical eye openness and normal eyelids. Do not rotate the whole line between the eyes or make the eyes squint or look sad.\n2. Let the eyebrows be subtly fuller through the natural arch, with a little more upper-to-lower thickness and soft visible brow hairs, and relaxed gently lower tails. Keep the same soft brown color and believable natural brow shape, never dark heavy or drawn-on brows.\nKeep every other facial proportion unchanged, especially face length and width, full midface, jaw and chin. Maintain the exact original natural slight head tilt, skull orientation, hair, ears, neck and shoulders as one coherent three-dimensional pose. No flattened face, squashed midface, pinched jaw, stretched forehead, independent feature rotation or altered perspective. Natural attractiveness takes priority over the eye refinement.\nPreserve the whole photograph: long wavy brown hair and silhouette, cream cardigan and white shirt, peach background, warm soft daylight and shadows, clean evenly toned softly smooth skin with quiet photographic texture, chest-up crop and subject scale. Preserve the entire alpaca exactly in anatomy, fur, position, ears, pose and expression. One fictional Korean woman in her twenties and one alpaca, same lifestyle-magazine atmosphere. No added elements, text, logos, watermark, collage or real-celebrity resemblance. Same vertical 3:4 photograph and resolution.",
+          "selected": false
+        },
+        {
+          "attempt": 12,
+          "rank": 12,
+          "top": [
+            "wolf 13.6",
+            "cat 10.3",
+            "dog 10.2"
+          ],
+          "reference": "output/character-five-20261218/attempt-11/female/alpaca.png",
+          "prompt": "Use case: identity-preserve, subtle whole-person posture correction.\nImage 1 is the EDIT TARGET: the latest portrait of this fictional adult Korean woman with an alpaca. The user likes her facial appearance but feels the tilted head does not connect naturally to the neck and body. Correct ONLY that pose relationship, as if the same woman relaxed into a more comfortable posture for the next photograph.\nMake the head sit naturally and comfortably on the neck above the shoulders, with a normal cervical curve and believable weight. Reduce the existing sideways head tilt to a very small relaxed tilt, approximately 2 to 3 degrees from upright. Keep the chin neutral, neither lifted nor tucked, and the face looking at the camera at eye level. Move/turn the WHOLE skull, hair roots, ears, jaw and facial features together in one coherent three-dimensional pose. Adjust only the immediate neck contour and its connection to the shoulders/collar as needed for that physical pose, keeping the neck a normal length and the shoulders relaxed. The face must not look pasted or separately rotated onto an unchanged neck.\nPreserve this exact woman's identity and facial anatomy: face length and width, cheek volume, rounded jaw and chin, nose shape and projection, eye size and spacing, gently relaxed eye-corner shapes, softly full brows and their slopes, natural lips and same small closed-lip smile. Preserve natural slight asymmetry. Do not reshape, squash, narrow, stretch or flatten the face. Her attractive natural face is more important than straightening it perfectly; leave a tiny natural tilt rather than a stiff symmetrical ID-photo pose.\nKeep the overall long wavy brown hairstyle and color, cream cardigan and white shirt, chest-up framing and subject scale, peach background, warm soft daylight and natural shadows, evenly toned softly smooth healthy skin with quiet photographic texture, and natural Korean lifestyle-magazine mood. Tiny local adjustments of hair around the neck are allowed to make the corrected pose physically consistent. Preserve the entire alpaca exactly in location, size, anatomy, fur, ears, pose and expression. One fictional Korean woman in her twenties and one alpaca.\nAvoid a floating or reclined head, long stretched neck, mismatched head/body angle, rotated facial features within a stationary head, pinched jaw, doll face, waxy skin, added objects, text, logos, watermark, collage or celebrity resemblance. Same vertical 3:4 photograph at the same resolution.",
+          "selected": false
+        },
+        {
+          "attempt": 13,
+          "rank": 4,
+          "top": [
+            "deer 12.3",
+            "wolf 11.8",
+            "dog 10.4"
+          ],
+          "reference": "output/character-five-20261218/attempt-11/female/alpaca.png",
+          "prompt": "Use case: identity-preserve, localized neck-and-shoulder posture edit.\nImage 1 is the EDIT TARGET, showing a fictional Korean adult woman with an alpaca. The user's accepted face is already present: KEEP THE ENTIRE HEAD AND FACE UNCHANGED, including its current small natural tilt, facial outline and length, cheek volume, eye geometry and spacing, eyebrows, nose, lips, smile, hairline, ears and lighting. Do not redraw, straighten, shorten, widen, squash or rotate the face.\nEdit only the NECK, its connection to the jaw, the shoulder posture and the adjacent collar/knit folds to make the existing head feel naturally supported by the body. The issue is the head looks a little pasted onto a neck at an inconsistent angle. Let the upper neck connect naturally under the jaw and the lower neck continue smoothly into the clavicles at the center of the torso. Give the neck a normal relaxed length, a little more compact rather than stretched, and a believable gentle cervical curve with natural skin folds and light-and-shade. Relax and very slightly balance the shoulders so they comfortably support the existing tilted head, as in a real professional portrait. Keep the torso placement and shoulder width essentially unchanged; only very small local posture shifts are needed.\nDo not make the head float, add a long neck, twist the neck, lean the head backward or deform the cheeks/chin. The existing beautiful face must remain exactly recognizable and retain its natural anatomical proportions and perspective. A head tilt is welcome when the neck and shoulders physically connect to it.\nKeep the long wavy brown hairstyle and color (only the small sections touching the adjusted neck may settle naturally), cream cardigan and white shirt, peach background, warm soft natural lighting, clear evenly toned softly smooth skin with quiet photographic texture, original chest-up framing and subject scale, and Korean lifestyle-magazine mood. Preserve the ENTIRE alpaca unchanged, including anatomy, ears, fur, size, location, pose and expression. One fictional adult Korean woman in her twenties and one alpaca. No extra objects, text, logos, watermark, collage or celebrity resemblance. Same vertical 3:4 photograph at the same resolution.",
+          "selected": false
+        },
+        {
+          "attempt": 14,
+          "rank": 2,
+          "top": [
+            "wolf 13.6",
+            "alpaca 12.4",
+            "deer 11.7"
+          ],
+          "reference": "output/character-five-20261218/attempt-11/female/alpaca.png",
+          "prompt": "Use case: identity-preserve, minimal coherent portrait posture correction.\nEdit image 1, the fictional adult Korean woman with an alpaca. Keep her current attractive natural face and all facial proportions. Correct the slightly awkward connection between the tilted head and the upper body with a VERY SMALL whole-person posture adjustment.\nHer head is tilted sideways about seven degrees in the reference. Reduce that sideways tilt only a little, to about FOUR degrees, leaving a relaxed natural tilt. Keep the existing head pitch, depth, yaw and eye-level camera view unchanged: do not make the head look backward-leaning, more frontal, foreshortened, widened or flatter. Move the whole skull, ears, hair roots, jaw and facial features as ONE coherent three-dimensional head. Preserve the exact relative anatomy within the head: forehead height, face length and width, full cheek volume, softly rounded jaw/chin, nose length and projection, eye size and spacing, gently relaxed outer eye corners, soft brow thickness and downward tail shape, lips and same small closed-lip smile.\nAt the same time, let the neck and upper shoulders settle naturally under this slightly adjusted head. The neck should visibly connect from under the jaw down into the clavicles with a comfortable natural curve and normal compact length. Make a very small shoulder/collar adjustment so the body supports the head instead of the face appearing separately rotated or pasted on. Keep shoulder width, torso placement and the overall relaxed portrait composition. Subtle neck and collar folds should make the anatomy believable. No floating head, stretched neck, twisted connection, compressed face or tiny pointed jaw.\nKeep the long wavy brown hairstyle, cream cardigan and white shirt, peach background, warm softly diffused daylight, evenly toned softly smooth skin with quiet realistic photographic texture, original chest-up crop and person scale. Only local hair/cloth settling needed for the new pose may change. Keep the entire alpaca unchanged in anatomy, size, location, fur, ears, pose and expression. One fictional Korean woman in her twenties and one alpaca. Same polished natural lifestyle-magazine photograph. Natural anatomy and identity are the priority. No added elements, text, logo, watermark, collage or celebrity resemblance. Same vertical 3:4 image and resolution.",
+          "selected": true
+        }
+      ]
     },
     {
       "path": "public/characters/male/hamster.png",
@@ -369,6 +754,83 @@
       "approval": "User approved the proposed passing images."
     },
     {
+      "path": "public/characters/female/quokka.png",
+      "date": "2026-12-18",
+      "referenceAtGeneration": "output/character-quokka-20261218/attempt-11/female/quokka.png",
+      "supportingReference": "output/character-quokka-20261218/attempt-12/female/quokka.png (expression reference only)",
+      "originalReference": "output/character-archive/v4/female/quokka.png",
+      "appearance": [
+        "웃을 때 접히는 초승달 눈",
+        "넓고 활짝 열린 미소",
+        "위로 올라가는 볼과 입꼬리"
+      ],
+      "prompt": "Use case: identity-preserve, moderate expression-only refinement.\nImage 1 is the EDIT TARGET and the reference for identity, facial structure, head pose and clean skin finish.\nImage 2 is an EXPRESSION REFERENCE ONLY. Its smile is brighter, but its mouth stretches and jaw opens too much. Do NOT copy its full smile or altered facial dimensions.\nMake the woman's smile about halfway between the two expressions: clearly warmer and more delighted than Image 1, but gentler and less wide/open than Image 2. Achieve the added joy mainly by a small coordinated lift of the cheeks and mouth corners and a little more upper-teeth visibility. Keep the smile genuine, relaxed and pretty. The eyes should express happiness without an exaggerated squint.\nPreserve Image 1's horizontal mouth width as closely as possible, same chin and jaw position, face length and width, rounded cheek volume, nose, eye size and spacing, eyebrows and inner-to-outer eye-corner angle. The upper lip may lift a little, but do not open the jaw downward or stretch the smile sideways. Do not tilt the individual eyes upward as the cheeks lift. These are small expression movements, not a facial-proportion makeover. Normal teeth, no forced grin or gummy smile.\nKeep Image 1's exact natural head tilt and neck/shoulder alignment, gaze toward the eye-level camera, warm beige background, soft warm daylight, short wavy brown hair, cream cable-knit sweater, chest-up framing and subject scale. Keep its cleaned, soft, even-toned warm skin with very subdued texture; do not add blotchy redness or etched skin patterns.\nPreserve Image 1's entire quokka exactly in size, placement, anatomy, paws, fur, pose and expression. One fictional adult woman and one quokka. Same polished Korean lifestyle-magazine photography. No new objects, text, logo, watermark, border, collage or real-celebrity resemblance. One vertical 3:4 photograph with Image 1's dimensions and crop.",
+      "rankBefore": 5,
+      "rankAfter": 1,
+      "selectedAttempt": 14,
+      "attemptCount": 14,
+      "topAfter": [
+        "quokka 18.7",
+        "leopard 10.8",
+        "tiger 10.2"
+      ],
+      "approval": "User approved the centre first-place image (attempt 14) from review-smile.png for site application on 2026-12-18.",
+      "previousHold": {
+        "date": "2026-12-17",
+        "path": "public/characters/female/quokka.png",
+        "reason": "candidate held; original retained",
+        "rank": 5,
+        "heldCandidateRank": 9,
+        "note": "2회 중 첫 후보 선택, 9위로 기존 5위보다 악화. 눈꼬리가 목표 쪽으로 움직이지 않음. 기존 유지 권장. 사용자 요청으로 추가 생성 종료."
+      },
+      "note": "Iterative rework following explicit user feedback: coherent head/neck pose, a small head tilt, even clean skin, and a slightly brighter smile. The broader smile candidate ranked second and was not applied.",
+      "editHistory": [
+        {
+          "attempt": 3,
+          "reference": "public/characters/female/quokka.png",
+          "prompt": "Use case: identity-preserve.\nInput image 1 is the original edit target: an existing fictional Korean adult woman in her twenties with a real quokka.\nPrimary request: make this look like one natural, believable, upright portrait photographed in-camera. Correct the woman's HEAD AND NECK POSE as a coherent three-dimensional whole. Her head should balance naturally above her neck and shoulders, facing the camera at eye level, with essentially no sideways lean, no backward recline, no upward chin tilt, and no perspective that makes the face look laid back. The eye line and mouth line should follow one consistent head orientation, and the nose, chin, ears, jaw, hair and neck must all belong to the same natural pose. Let the neck and small nearby hair contours adjust only as needed to support that posture.\nPreserve the woman's recognizable identity and natural facial anatomy, her original cheerful tooth-showing smile with soft smiling crescent eyes, ordinary slight facial asymmetry, original cheek fullness and flattering warm skin texture. Do not reshape individual facial features to pursue a beauty template. Do not enlarge the eyes, spread them apart, pinch the nose, shrink the lips or flatten the face. Naturalness takes absolute priority over a measurement score.\nKeep exactly the original warm beige background and soft warm diffused daylight, cream cable-knit sweater, wavy short brown hairstyle and hair color, chest-up framing and subject scale. Preserve the entire quokka exactly in its original location, size, pose, anatomy and joyful expression. Same polished Korean lifestyle magazine photograph mood. One fictional adult woman and one quokka, no other subjects or objects.\nDo not rotate or shear the whole canvas. Do not paste an upright face onto a tilted head, skew the eye or mouth line independently, or leave the chin and neck at conflicting angles. Avoid a mannequin posture, waxy skin, rigid symmetry, distorted anatomy, strange teeth, text, logos, borders or watermarks. No resemblance to a real celebrity. Output one vertical 3:4 photograph with the same composition as the reference, no comparison panels."
+        },
+        {
+          "attempt": 5,
+          "reference": "output/character-quokka-20261218/attempt-3/female/quokka.png",
+          "prompt": "Use case: identity-preserve.\nInput image 1 is the edit target: the latest upright portrait of the fictional adult Korean woman and quokka.\nMake one restrained facial refinement while retaining this image's coherent upright head, neck and shoulders EXACTLY. Keep her head centered over her neck, facing forward at eye-level, eye line level, no sideways lean, no reclined chin, and consistent natural three-dimensional face perspective. Do not change the head pose to achieve facial changes.\nMake only these small, believable refinements to her natural anatomy: soften the upward eye slant a little more visibly by gently lowering only the anatomical outer corners toward an almost horizontal inner-to-outer eye line, maintaining healthy natural eyelid shapes; let the eyes remain happily smiling but very slightly less squeezed shut; soften the eyebrow arch slightly flatter and let the outer eyebrow tails rest lower, for relaxed almost level natural eyebrows without thinning the hairs; make her tooth-showing smile a little narrower while keeping its genuine warmth and normal-sized teeth. Keep her original rounded cheeks and jaw and the same face length. The face must still look recognizably like the same attractive person, with ordinary slight asymmetry.\nThe effect must be subtle, not a makeover. Do not make the eyes huge, make the corners droop sadly, lower or skew the entire eye line, enlarge the forehead, pinch the nose, create a tiny mouth, flatten the face or stretch the neck. Preserve the exact original warm skin texture, makeup and friendly expression.\nLock everything else: wavy short brown hairstyle and hair color, cream cable-knit sweater, beige background, soft warm diffused daylight, chest-up crop, subject scale, quokka's exact position, size, anatomy, expression, paws and fur. One adult woman and one quokka. Preserve photographic detail and the Korean lifestyle-magazine mood. Naturalness is the highest priority. No text, logos, watermark, comparison panels or extra objects. Do not resemble a real celebrity. One vertical 3:4 photo, same dimensions and framing as the reference.\nAdditional subtle proportional balance: set the two eyes a little farther apart without enlarging their width or height; shorten the nose very slightly, retaining the recognizable nose shape, nostrils and realistic bridge. These are modest natural anatomical differences, not a caricature or face filter. Do not lengthen the face. Crucially retain the existing upright head, chin and neck alignment exactly. Preserve the lovely happy smile, cheek volume and realistic skin, not a rigidly symmetrical or doll-like face."
+        },
+        {
+          "attempt": 7,
+          "reference": "output/character-quokka-20261218/attempt-5/female/quokka.png",
+          "prompt": "Use case: identity-preserve.\nImage 1 is the edit target, an existing upright photo of a fictional Korean adult woman holding a quokka. Produce one subtle anatomical refinement of this same woman, preserving her natural attractiveness and genuine smile.\nAdjust only these small details: move the two eyes very slightly farther apart, increasing inter-eye separation by roughly three percent while keeping each eye its current size, natural shape and height; gently relax the outer eye corners a little downward so the individual inner-to-outer eye axes become almost horizontal, without tilting the eye line or making the expression sad; narrow the horizontal width of the smiling mouth by roughly eight percent while retaining normal full lips, normal-sized teeth and the same happy tooth-showing smile. Let the eyebrow arches look a little softer and flatter without thinning the hairs. Keep her recognizable identity, nose, face length and width, rounded cheek volume and jaw outline.\nLock the existing natural upright head/chin/neck/shoulder alignment. The whole head faces forward to an eye-level camera with no sideways lean or reclined posture. Keep consistent three-dimensional perspective through eyes, nose, ears, jaw and neck. No face shearing, independent eye-line rotation, mannequin symmetry, stretched neck, tiny doll mouth or huge eyes. All changes must be restrained and photographically believable.\nPreserve exactly the warm beige background, soft warm daylight, short wavy brown hair and hair color, cream cable-knit sweater, original chest-up crop and subject scale, realistic healthy skin texture and Korean lifestyle-magazine mood. The quokka, its placement, size, anatomy, paws, fur, pose and smile must remain unchanged. Exactly one fictional adult woman and one quokka. No text, logo, watermark, border, collage or extra objects. No resemblance to real celebrities. One vertical 3:4 photograph, same dimensions and framing as the input."
+        },
+        {
+          "attempt": 8,
+          "reference": "output/character-quokka-20261218/attempt-7/female/quokka.png",
+          "prompt": "Use case: identity-preserve.\nInput image 1 is the edit target: the current portrait of the fictional adult Korean woman and quokka.\nChange ONLY the woman's whole-head pose to a very slight, comfortable natural tilt toward the quokka, approximately four degrees, as if she relaxed warmly for a candid portrait. This is a gentle sideways ear-toward-shoulder tilt, NOT a backward recline, chin lift, large lean or turned-away face. Keep eye-level camera perspective and her gaze toward the camera. Her expression should remain exactly the same warm, genuine smiling expression.\nThe entire skull, hair, ears, eyes, nose, lips, jaw and chin must follow one coherent three-dimensional head orientation. The neck should support this small tilt anatomically and connect naturally to the unchanged shoulders. Do not rotate individual eye or mouth lines independently, paste a tilted face into upright hair, shear the face, or rotate the entire canvas. Allow only the minimal neck and nearby hair-contour changes required for the new posture.\nPreserve her recognizable identity and EXACT current facial proportions: same eye shape and size, relative eye-corner angles, eye spacing, eyebrow shape, nose, mouth width and teeth, cheek fullness, jaw width, and face length. Preserve the same flattering real skin texture and natural slight asymmetry. Do not perform any further beauty filtering or reshape the face.\nKeep the cream cable-knit sweater, short wavy brown hairstyle and color, beige background, soft warm daylight, chest-up framing, subject scale and polished Korean lifestyle-magazine atmosphere. Preserve the entire quokka exactly in its current location, size, anatomy, expression, paws and fur. One adult woman and one quokka, no new objects or people.\nThe intended result is simply a less rigid, naturally relaxed portrait with a SMALL head tilt and coherent anatomy. No text, logo, watermark, border or collage. No real celebrity resemblance. One vertical 3:4 photo with the same dimensions and crop as the reference."
+        },
+        {
+          "attempt": 9,
+          "reference": "output/character-quokka-20261218/attempt-7/female/quokka.png",
+          "supportingReference": "output/character-quokka-20261218/attempt-8/female/quokka.png (pose comparison only; reduce its tilt)",
+          "prompt": "Use case: identity-preserve.\nImage 1 is the edit target: the upright portrait of a fictional adult Korean woman with a quokka. Preserve this woman's exact current face, proportions, expression and photographic detail.\nImage 2 is a POSE COMPARISON ONLY: the same woman leaning toward the quokka, but that tilt is TOO STRONG. Do not copy the full tilt in Image 2. Create a head pose between the two reference poses, closer to Image 1: only about half the sideways tilt seen in Image 2, approximately five degrees. This is a tiny, relaxed ear-toward-shoulder tilt toward the quokka, not a large lean and not a backward recline or upward chin. Keep the eye-level view and gaze toward the camera.\nRotate the entire head as a coherent anatomical whole, including skull, hair, ears, eyes, nose, lips, jaw and chin. The neck naturally supports the small tilt while the shoulders remain in their original position. No independent rotation of the eye line or mouth line, no pasted face, no shearing or rotation of the canvas. The only anatomical changes allowed are the minimum required for this new small head pose.\nStrictly preserve Image 1's identity, relative eye-corner angles, eye shape and size, eye spacing, brow shape, nose, mouth width, lips, teeth, cheeks, jaw width and face length. Preserve the same happy natural smile and ordinary asymmetry. Do not edit her facial ratios any further or add beauty-filter effects.\nKeep the original wavy short brown hairstyle, cream cable-knit sweater, warm beige background, soft warm daylight, chest-up framing, subject scale and realistic Korean lifestyle-magazine photograph finish. Keep the entire quokka exactly unchanged in placement, size, anatomy, pose, expression, paws and fur. Exactly one fictional adult woman and one quokka. No text, logo, border, watermark, collage or added objects. No real celebrity resemblance. One vertical 3:4 image with the same crop and resolution as Image 1.\nThe result should be a natural relaxed portrait with a noticeably SMALLER tilt than Image 2."
+        },
+        {
+          "attempt": 11,
+          "reference": "output/character-quokka-20261218/attempt-9/female/quokka.png",
+          "supportingReference": "public/characters/female/quokka.png (skin tone and texture only)",
+          "prompt": "Photo edit: localized clean beauty skin retouch.\nImage 1 is the target. Image 2 supplies ONLY the desired soft clear skin finish.\nKeep Image 1's person, exact facial shapes and positions, smiling expression, head angle, framing, clothing, background, light and quokka. Only change the rendered skin surface.\nGive the woman's face and neck CLEAR, SOFT, EVEN, CALM skin, like the clean skin in Image 2. Use smooth continuous photographic tonal gradients across the forehead, cheeks, nose and chin. Remove patchy pink/red coloration and strong pink/orange saturation. Use a natural soft warm beige complexion with only the faintest healthy cheek color. Make the skin surface much smoother and quieter than Image 1 while preserving the natural volume and gentle shadows.\nThe current face has artificial raised line patterns across its skin; completely eliminate those surface patterns rather than copying them. Apply tasteful professional portrait retouching with very subdued skin texture. The forehead and cheeks should look clean and softly smooth at full resolution, with no etched lines or exaggerated grain. Preserve eye and lip detail, normal smile folds, natural light and shade. Skin should feel fresh and believable without a shiny plastic finish or a painted filter.\nDo not move, resize, rotate or reshape any facial feature. Keep exact eye angles, eye spacing, nose shape, smile width, teeth, cheek contours, jawline and face length from Image 1. Keep its natural head tilt and neck alignment. Do not copy Image 2's face proportions or pose.\nKeep Image 1's wavy brown bob, cream cable-knit sweater, beige background, warm diffused daylight, entire quokka, original chest-up crop and photographic style. One fictional adult woman and one quokka. No text, watermark, comparison panels or added objects. Same vertical 3:4 image and resolution."
+        },
+        {
+          "attempt": 12,
+          "reference": "output/character-quokka-20261218/attempt-11/female/quokka.png",
+          "prompt": "Use case: identity-preserve, expression-only portrait edit.\nImage 1 is the edit target: the current portrait of a fictional Korean adult woman with a quokka.\nChange ONLY her expression to a visibly brighter, more joyful natural smile. Give her a warm genuine Duchenne smile: lift the cheeks and mouth corners a little more, let the upper teeth show a little more through a slightly more open smile, and add a soft happy crescent to the eyes. It should feel like a candid delighted moment, more cheerful than the input but still relaxed and attractive. Keep the horizontal mouth width close to the input, rather than stretching it dramatically sideways. Do not produce a huge open-mouthed laugh or forced grimace; keep the teeth normal and believable.\nRetain the same recognizable person, facial bone structure, forehead-to-chin length, rounded jaw, cheek volume, nose shape, eye size and spacing, natural eye-corner angles and eyebrows. Allow only the ordinary soft-tissue changes needed to smile. Keep the current gentle head tilt, neck and shoulder alignment, gaze toward the eye-level camera, framing and scale exactly.\nPreserve the newly cleaned skin: calm, evenly toned soft warm beige complexion, very subdued natural skin texture and smooth photographic tonal gradients. Do not bring back patchy red cheeks, exaggerated pink/orange color, harsh pores, raised line patterns or embossed skin texture. No waxy blur or beauty-filter symmetry.\nKeep every other element from the input: short wavy brown hair and color, cream cable-knit sweater, warm beige background, soft warm diffused daylight and polished Korean lifestyle-magazine photo mood. Keep the entire quokka, its position, size, anatomy, pose, expression, paws and fur unchanged. One fictional adult woman and one quokka, no new elements. No text, logo, watermark, border, collage or real-celebrity resemblance. One vertical 3:4 photo, same dimensions and crop as the input."
+        },
+        {
+          "attempt": 14,
+          "reference": "output/character-quokka-20261218/attempt-11/female/quokka.png",
+          "supportingReference": "output/character-quokka-20261218/attempt-12/female/quokka.png (expression reference only)",
+          "prompt": "Use case: identity-preserve, moderate expression-only refinement.\nImage 1 is the EDIT TARGET and the reference for identity, facial structure, head pose and clean skin finish.\nImage 2 is an EXPRESSION REFERENCE ONLY. Its smile is brighter, but its mouth stretches and jaw opens too much. Do NOT copy its full smile or altered facial dimensions.\nMake the woman's smile about halfway between the two expressions: clearly warmer and more delighted than Image 1, but gentler and less wide/open than Image 2. Achieve the added joy mainly by a small coordinated lift of the cheeks and mouth corners and a little more upper-teeth visibility. Keep the smile genuine, relaxed and pretty. The eyes should express happiness without an exaggerated squint.\nPreserve Image 1's horizontal mouth width as closely as possible, same chin and jaw position, face length and width, rounded cheek volume, nose, eye size and spacing, eyebrows and inner-to-outer eye-corner angle. The upper lip may lift a little, but do not open the jaw downward or stretch the smile sideways. Do not tilt the individual eyes upward as the cheeks lift. These are small expression movements, not a facial-proportion makeover. Normal teeth, no forced grin or gummy smile.\nKeep Image 1's exact natural head tilt and neck/shoulder alignment, gaze toward the eye-level camera, warm beige background, soft warm daylight, short wavy brown hair, cream cable-knit sweater, chest-up framing and subject scale. Keep its cleaned, soft, even-toned warm skin with very subdued texture; do not add blotchy redness or etched skin patterns.\nPreserve Image 1's entire quokka exactly in size, placement, anatomy, paws, fur, pose and expression. One fictional adult woman and one quokka. Same polished Korean lifestyle-magazine photography. No new objects, text, logo, watermark, border, collage or real-celebrity resemblance. One vertical 3:4 photograph with Image 1's dimensions and crop."
+        }
+      ]
+    },
+    {
       "path": "public/characters/female/horse.png",
       "referenceAtGeneration": "output/character-archive/v4/female/horse.png",
       "originalReference": "output/character-archive/v4/female/horse.png",
@@ -452,13 +914,6 @@
       "rank": 1
     },
     {
-      "path": "public/characters/female/quokka.png",
-      "reason": "candidate held; original retained",
-      "rank": 5,
-      "heldCandidateRank": 9,
-      "note": "2회 중 첫 후보 선택, 9위로 기존 5위보다 악화. 눈꼬리가 목표 쪽으로 움직이지 않음. 기존 유지 권장. 사용자 요청으로 추가 생성 종료."
-    },
-    {
       "path": "public/characters/male/horse.png",
       "reason": "original keep job",
       "rank": 1
@@ -468,10 +923,25 @@
     "method": "Browser: prepareImage -> analyzeFaces -> withoutSmile -> scoreAnimals using the unchanged site code.",
     "images": 32,
     "firstBefore": 7,
-    "firstAfter": 15,
+    "firstAfter": 17,
     "topThreeBefore": 16,
-    "topThreeAfter": 26,
+    "topThreeAfter": 32,
     "interpretation": "Character-image rankings only. v5 is not calibration data or evidence of accuracy on real people.",
-    "portraitReference": "src/tests/portrait-reference.json remains the v4 measurements and is not regenerated from v5."
-  }
+    "portraitReference": "src/tests/portrait-reference.json remains the v4 measurements and is not regenerated from v5.",
+    "checkedAt": "2026-12-18T05:30:31.801Z",
+    "imageRevision": "20261218-16types-v5-r2",
+    "cardRevision": "4",
+    "previousApplied": {
+      "date": "2026-12-18",
+      "imageRevision": "20261218-16types-v5",
+      "images": 32,
+      "first": 16,
+      "topThree": 27,
+      "notFirst": 16,
+      "noFace": [],
+      "wrongSize": []
+    },
+    "measurementFile": "docs/character-rankings-20261218.json"
+  },
+  "initialDate": "2026-12-17"
 }

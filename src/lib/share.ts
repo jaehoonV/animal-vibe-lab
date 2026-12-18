@@ -7,7 +7,7 @@ export const SHARE_GENDERS: readonly Gender[] = ['female', 'male'];
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 630;
 /** Bump after regenerating the cards: social apps cache preview images by URL. */
-const CARD_REVISION = '2';
+const CARD_REVISION = '4';
 
 export const shareSlug = (animal: Pick<Animal, 'id'>, gender: Gender): string => `${animal.id}-${gender}`;
 export const sharePagePath = (animal: Pick<Animal, 'id'>, gender: Gender): string => `share/${shareSlug(animal, gender)}/`;
