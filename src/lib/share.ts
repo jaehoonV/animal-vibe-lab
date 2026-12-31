@@ -157,7 +157,7 @@ export async function shareFile(file: File, nav: Navigator = navigator): Promise
   try { await nav.share({ files: [file] }); return 'shared'; } catch (cause) { return cause instanceof Error && cause.name === 'AbortError' ? 'cancelled' : 'failed'; }
 }
 
-const isAndroid = (userAgent: string): boolean => /Android/i.test(userAgent);
+export const isAndroid = (userAgent: string): boolean => /Android/i.test(userAgent);
 export const isPhone = (userAgent: string): boolean => /Android|iPhone|iPad|iPod/i.test(userAgent);
 const ANDROID_APPS = { facebook: 'com.facebook.katana', threads: 'com.instagram.barcelona', x: 'com.twitter.android' };
 /** On Android, names the installed app to open and falls back to the web page without it. iPhones open apps from the https link itself. */

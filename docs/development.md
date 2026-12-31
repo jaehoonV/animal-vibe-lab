@@ -60,7 +60,7 @@ npm run calibrate:measure # 보정 전용 작업: 아래 재측정 주의사항 
 - `src/lib/people.ts`: 여러 얼굴 처리. 모델은 얼굴이 작으면 잘 찾지 못해서, 가장 큰 얼굴이 사진 긴 변의 30%보다 작으면 겹치는 조각으로 나눠 다시 찾고 중복을 합칩니다. 가장 큰 얼굴의 30%보다 작은 얼굴은 배경으로 보고 제외합니다. 강아지·곰 같은 동물 얼굴이 사람으로 잡힐 수 있습니다.
 - `src/lib/analysis-session.ts`: 얼굴을 찾은 뒤 약 3.5초의 스캔 연출을 이어 가는 세션. 그물망 → 윤곽 → 눈매 → 코 → 입 → 마무리 상태 전환, 취소 시 타이머·프레임 정리.
 - `src/components/FaceScan.tsx`, `src/lib/scan-geometry.ts`: 실제 업로드 사진 위에 검출 좌표의 그물망·선·스캔라인과 실제 측정값 표시. 한 명이면 얼굴로 확대하고, 여러 명이면 확대와 측정값 없이 모든 얼굴에 표시. 모션 감소 설정에서는 정적인 점·선과 상태 문구를 사용합니다.
-- `src/components/UploadPanel.tsx`의 `사진 찍기`: 휴대폰에서만 보이며 `<input capture="user">`로 휴대폰의 카메라 앱을 엽니다. 페이지가 카메라 권한을 요청하지 않습니다.
+- `src/components/UploadPanel.tsx`의 `사진 찍기`: 휴대폰에서만 보이며 `<input capture="user">`로 휴대폰의 카메라 앱을 엽니다. 페이지가 카메라 권한을 요청하지 않습니다. 파일 선택은 안드로이드에서만 `accept="image/*"`를 씁니다. 형식을 여러 개 적으면 일부 안드로이드 브라우저가 갤러리 없이 카메라·캠코더·파일만 보여 줍니다. HEIC 등 지원하지 않는 형식은 고른 뒤 `validateImage`가 안내합니다.
 - `src/components/`: 업로드, 공유 성별 선택, 결과 카드, 측정값, 분포, 도감과 키보드를 지원하는 상세 dialog.
 - `src/lib/share.ts`, `src/lib/kakao.ts`, `src/lib/result-image.ts`, `src/lib/handoff.ts`와 관련 컴포넌트: 공유와 결과 이미지 저장. [sharing.md](sharing.md)에서 설명합니다.
 - `src/lib/security.ts`: 홈페이지·정적 공유 페이지의 프로덕션 CSP. `src/main.tsx`는 iframe 안에서 사진 UI를 렌더링하지 않습니다. [security.md](security.md)에 보완 내용과 한계를 기록합니다.

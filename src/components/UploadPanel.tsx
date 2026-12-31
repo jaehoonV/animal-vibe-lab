@@ -4,10 +4,15 @@ import type { PreparedImage } from '../lib/image';
 import { FaceScan } from './FaceScan';
 import type { FaceScanData } from '../lib/scan-geometry';
 import type { ScanPhase } from '../lib/analysis-session';
-import { isPhone } from '../lib/share';
+import { isAndroid, isPhone } from '../lib/share';
 
 export type AnalysisStage = 'idle' | 'preparing' | 'loading' | 'analyzing';
 const STAGE_LABEL = { idle: '내 동물상 분석하기', preparing: '사진을 준비하고 있어요', loading: '로컬 분석 모델을 불러오는 중', analyzing: '얼굴의 비율과 분위기를 살펴보는 중' };
+/**
+ * Some Android browsers treat a list of types as "any file" and offer a camcorder but no gallery, so they get one general type.
+ * Others keep the list: it greys out unsupported files, and iPhones convert HEIC photos to JPEG because of it.
+ */
+const PHOTO_TYPES = isAndroid(navigator.userAgent) ? 'image/*' : 'image/jpeg,image/png,image/webp';
 interface Props {
   image: PreparedImage | null; onFile: (file: File) => void; onClear: () => void;
   stage: AnalysisStage; error: string | null; onAnalyze: () => void;
@@ -29,7 +34,7 @@ export function UploadPanel({ image, onFile, onClear, stage, error, onAnalyze, s
     <div className="upload-grid">
       <div className="photo-step">
         <div className="step-label">얼굴 사진을 올려 주세요</div>
-        <input ref={inputRef} id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" aria-label="얼굴 사진 파일 선택" disabled={stage === 'preparing'}
+        <input ref={inputRef} id="photo-upload" type="file" accept={PHOTO_TYPES} className="sr-only" aria-label="얼굴 사진 파일 선택" disabled={stage === 'preparing'}
           onChange={handlePick} />
         <div className={`dropzone ${isDragging ? 'dragging' : ''} ${image ? 'has-image' : ''} ${scanning ? 'is-scanning' : ''}`}
           onDragEnter={(e) => { e.preventDefault(); dragDepth.current++; setIsDragging(true); }}

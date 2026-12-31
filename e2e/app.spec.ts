@@ -670,10 +670,13 @@ test('animal marquee loops without a gap, pauses on hover and stays still for re
 
 test('phones can take a photo directly while computers only see the file picker', async ({ page, browser, baseURL }) => {
   await expect(page.getByRole('button', { name: '사진 찍기' })).toHaveCount(0);
+  await expect(page.locator('#photo-upload')).toHaveAttribute('accept', 'image/jpeg,image/png,image/webp');
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.1 (INAPP)' });
   const phone = await context.newPage();
   await phone.goto(baseURL!);
   await expect(phone.locator('#photo-camera')).toHaveAttribute('capture', 'user');
+  // One general type: with a list, some Android browsers leave out the gallery.
+  await expect(phone.locator('#photo-upload')).toHaveAttribute('accept', 'image/*');
   await phone.locator('.upload-panel').screenshot({ path: 'test-results/upload-camera.png' });
   const [chooser] = await Promise.all([phone.waitForEvent('filechooser'), phone.getByRole('button', { name: '사진 찍기' }).click()]);
   await chooser.setFiles('assets/characters/female/cat.png');
