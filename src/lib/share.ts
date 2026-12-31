@@ -3,6 +3,8 @@ import { securityMeta } from './security';
 
 /** Social crawlers need absolute URLs and do not run JavaScript, so the deployed address is fixed here. */
 export const SITE_URL = 'https://jaehoonv.github.io/animal-vibe-lab/';
+/** Marks visits that start from a shared result. It says nothing about who shared it or which result it was. */
+export const FROM_SHARE = 'share';
 export const SHARE_GENDERS: readonly Gender[] = ['female', 'male'];
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 630;
@@ -80,7 +82,7 @@ export function renderSharePage(animal: Animal, gender: Gender): string {
       <img src="../../${e(card)}" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" alt="${e(`${animal.name} 결과 카드`)}" />
       <h1>${e(title)}</h1>
       <p>${e(animal.headline)}</p>
-      <a href="../../#test">나도 동물상 찾기</a>
+      <a href="../../?from=${FROM_SHARE}#test">나도 동물상 찾기</a>
     </main>
   </body>
 </html>

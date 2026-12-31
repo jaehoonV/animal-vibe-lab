@@ -46,7 +46,7 @@ npm run test:browser
 
 ## 페이지 보안 정책
 
-프로덕션 빌드의 홈페이지와 32개 공유 HTML에는 CSP meta와 `referrer=no-referrer`가 포함됩니다. 홈페이지 정책은 로컬 MediaPipe 모델·WASM 실행과 카카오 SDK·공유를 허용하며 임의의 외부 연결·인라인 JavaScript를 차단합니다. 공유 페이지는 JavaScript를 실행하지 않습니다. 개발 서버에는 프로덕션 CSP를 삽입하지 않아 Vite HMR을 유지합니다.
+프로덕션 빌드의 홈페이지와 32개 공유 HTML에는 CSP meta와 `referrer=no-referrer`가 포함됩니다. 홈페이지 정책은 로컬 MediaPipe 모델·WASM 실행과 카카오 SDK·공유, 설정한 경우 [익명 측정](metrics.md) 주소를 허용하며 임의의 외부 연결·인라인 JavaScript를 차단합니다. 공유 페이지는 JavaScript를 실행하지 않습니다. 개발 서버에는 프로덕션 CSP를 삽입하지 않아 Vite HMR을 유지합니다.
 
 `netlify.toml`의 응답 헤더는 GitHub Pages에 적용되지 않습니다. CSP meta의 `frame-ancestors`도 동작하지 않으므로 이를 추가하지 않았습니다. 대신 앱은 iframe 안에서 사진 업로드·분석 UI를 렌더링하지 않고 사이트를 직접 여는 링크를 표시합니다. 이는 HTTP 프레임 차단 헤더와 동일한 기능이 아니며, 응답 헤더를 제어할 수 있는 호스팅에서는 `frame-ancestors`·`X-Frame-Options` 등을 추가할 수 있습니다.
 

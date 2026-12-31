@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { AtSign, ImageDown, Link2, Share2 } from 'lucide-react';
 import type { Animal, Gender } from '../data/animals';
 import type { AnimalScore } from '../lib/scoring';
 import type { Box } from '../lib/result-image';
 import { KAKAO_KEY, shareToKakao } from '../lib/kakao';
 import { appLink, CARD_HEIGHT, CARD_WIDTH, copyLink, isInAppBrowser, shareCardPath, sharePagePath, shareResult, shareSlug, shareText, shareTitle, SITE_URL, socialLinks } from '../lib/share';
+import { countEvent } from '../lib/metrics';
 import { ResultImageDialog } from './ResultImageDialog';
 
 const KakaoIcon = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C6.9 4 2.8 7.2 2.8 11.2c0 2.6 1.7 4.8 4.3 6.1l-.9 3.4c-.1.3.3.6.6.4l4-2.7 1.2.1c5.1 0 9.2-3.3 9.2-7.3S17.1 4 12 4z" /></svg>;
@@ -38,6 +39,7 @@ export function ShareResult({ animal, gender, scores, photo, face }: Props) {
     }
     await sheet('링크를 복사했어요. 카카오톡 대화방에 붙여 넣으면 카드가 보여요.');
   };
+  const countShare = (event: MouseEvent) => { if ((event.target as Element).closest('a, button')) countEvent('share-click'); };
   // In-app browsers hand app links over only from the current page, not from a new tab.
   const external = isInAppBrowser(navigator.userAgent) ? {} : { target: '_blank', rel: 'noopener noreferrer' };
   return <section className="share-result" aria-labelledby="share-heading">
@@ -45,7 +47,7 @@ export function ShareResult({ animal, gender, scores, photo, face }: Props) {
     <div className="share-copy">
       <h4 id="share-heading">내 얼굴상은 {animal.name}! 친구에게 알려 주세요</h4>
       <p>링크를 공유하면 이 카드가 보여요. 내 사진은 들어가지 않아요.</p>
-      <div className="share-targets">
+      <div className="share-targets" onClickCapture={countShare}>
         <button type="button" onClick={kakao}><span className="share-icon kakao"><KakaoIcon /></span>카카오톡</button>
         <a href={appLink('facebook', links.facebook, navigator.userAgent)} {...external}><span className="share-icon facebook"><FacebookIcon /></span>페이스북</a>
         <a href={appLink('threads', links.threads, navigator.userAgent)} {...external}><span className="share-icon threads"><AtSign /></span>스레드</a>

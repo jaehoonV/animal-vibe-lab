@@ -1,11 +1,12 @@
 import { runnerImport, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-import { securityMeta } from './src/lib/security.ts';
+import { metricsEndpoint, securityMeta } from './src/lib/security.ts';
 
 /** Adds social meta tags to the home page and emits one static share page per animal and gender. */
 function sharePages(): Plugin {
   let root = '';
+  let metrics: string | null = null;
   const load = async () => {
     const { module: data } = await runnerImport<typeof import('./src/data/animals')>(`${root}/src/data/animals.ts`);
     const { module: share } = await runnerImport<typeof import('./src/lib/share')>(`${root}/src/lib/share.ts`);
@@ -14,10 +15,10 @@ function sharePages(): Plugin {
   return {
     name: 'share-pages',
     apply: 'build',
-    configResolved(config) { root = config.root; },
+    configResolved(config) { root = config.root; metrics = metricsEndpoint(config.env.VITE_GOATCOUNTER_CODE); },
     async transformIndexHtml(html) {
       const { share } = await load();
-      return html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${securityMeta()}`).replace('</title>', `</title>\n    ${share.homeMeta()}`);
+      return html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${securityMeta(false, metrics)}`).replace('</title>', `</title>\n    ${share.homeMeta()}`);
     },
     async generateBundle() {
       const { ANIMALS, share } = await load();

@@ -13,6 +13,8 @@ export const MAX_PHOTO_CHARS = 48_000;
 export const MAX_PHOTO_WIDTH = 450;
 export const MAX_PHOTO_HEIGHT = 600;
 const MAX_HASH_CHARS = 60_000;
+/** Read before takeHandoff clears the address bar. */
+export const arrivedByHandoff = typeof window !== 'undefined' && window.location.hash.startsWith(PREFIX);
 export interface Handoff { animal: AnimalId; gender: Gender; scores: AnimalScore[]; photo: string | null }
 
 const toUrlSafe = (base64: string) => base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

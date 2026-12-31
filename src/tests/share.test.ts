@@ -19,7 +19,7 @@ describe('share pages', () => {
     expect(html).toContain(`<meta property="og:image" content="${SITE_URL}share-cards/cat-female.jpg?v=`);
     expect(html).toContain(`<meta property="og:url" content="${SITE_URL}share/cat-female/" />`);
     expect(html).toContain('content="summary_large_image"');
-    expect(html).toContain('href="../../#test"');
+    expect(html).toContain('href="../../?from=share#test"');
     expect(shareText(cat)).toContain('내 얼굴상은 고양이상!');
     expect(homeMeta()).toContain(SITE_URL + shareCardPath('home'));
   });
