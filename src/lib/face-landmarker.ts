@@ -97,14 +97,16 @@ export async function analyzeFaces(canvas: HTMLCanvasElement, onReady: () => voi
   const connections: FaceScanData['connections'] = {
     outline: FaceLandmarker.FACE_LANDMARKS_FACE_OVAL,
     eyes: [...FaceLandmarker.FACE_LANDMARKS_LEFT_EYE, ...FaceLandmarker.FACE_LANDMARKS_RIGHT_EYE, ...FaceLandmarker.FACE_LANDMARKS_LEFT_EYEBROW, ...FaceLandmarker.FACE_LANDMARKS_RIGHT_EYEBROW],
-    details: [...FaceLandmarker.FACE_LANDMARKS_LIPS, { start: 168, end: 6 }, { start: 6, end: 4 }, { start: 4, end: 2 }, { start: 98, end: 2 }, { start: 2, end: 327 }],
+    nose: [{ start: 168, end: 6 }, { start: 6, end: 4 }, { start: 4, end: 2 }, { start: 98, end: 2 }, { start: 2, end: 327 }],
+    mouth: FaceLandmarker.FACE_LANDMARKS_LIPS,
+    mesh: FaceLandmarker.FACE_LANDMARKS_TESSELATION,
   };
   const faces: FaceResult[] = [], scans: FaceScanData[] = [];
   let failure: unknown;
   for (const { landmarks, box } of people) {
     // One unreadable face must not hide everyone else's result.
     await abortableDelay(0, signal);
-    try { faces.push({ measurements: measureCloseUp(model, canvas, landmarks, smiles.get(landmarks) ?? 0), box }); scans.push({ landmarks: landmarks.map(({ x, y }) => ({ x, y })), connections }); } catch (cause) { failure = cause; }
+    try { const measurements = measureCloseUp(model, canvas, landmarks, smiles.get(landmarks) ?? 0); faces.push({ measurements, box }); scans.push({ landmarks: landmarks.map(({ x, y }) => ({ x, y })), connections, measurements }); } catch (cause) { failure = cause; }
   }
   if (!faces.length) throw failure;
   return { faces, scans };

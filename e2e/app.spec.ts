@@ -67,18 +67,27 @@ for (const gender of ['남자', '여자']) {
     page.on('pageerror', (error) => pageErrors.push(error.message));
     await genderGroup(page).getByRole('radio', { name: gender, exact: true }).click();
     await upload(page, gender === '남자' ? maleFile : faceFile);
+    // Recorded inside the page: the last phase is shorter than the interval at which assertions look.
+    await page.evaluate(() => {
+      const phases: string[] = []; (window as unknown as { phases: string[] }).phases = phases;
+      new MutationObserver(() => { const scan = document.querySelector<HTMLElement>('.face-scan'); if (scan?.dataset.detected === 'true' && phases.at(-1) !== scan.dataset.phase) phases.push(scan.dataset.phase!); }).observe(document.body, { subtree: true, childList: true, attributes: true });
+    });
     const started = Date.now();
     await analyze(page);
     const scan = page.getByTestId('face-scan');
     await expect(scan).toBeVisible();
-    await expect(scan.locator('img')).toHaveAttribute('src', /^data:image\/jpeg/);
+    await expect(scan.locator('image')).toHaveAttribute('href', /^data:image\/jpeg/);
     await expect(scan).toHaveAttribute('data-detected', 'true');
     expect(await scan.locator('circle').count()).toBeGreaterThan(30);
-    for (const region of ['outline', 'eyes', 'details']) expect(await scan.locator(`[data-region="${region}"] line`).count()).toBeGreaterThan(4);
+    for (const [region, strokes] of [['outline', 1], ['eyes', 4], ['nose', 1], ['mouth', 2]] as const) expect(await scan.locator(`[data-region="${region}"] path`).count()).toBeGreaterThanOrEqual(strokes);
+    await expect(scan.locator('.scan-value')).toHaveCount(4);
+    const tilt = (await scan.locator('.scan-value', { hasText: '눈꼬리 각도' }).innerText()).split('\n').at(-1)!;
     await page.screenshot({ fullPage: true, path: `test-results/scan-${gender === '남자' ? 'male' : 'female'}.png` });
     const result = page.getByTestId('result-panel');
     await expect(result).toBeVisible();
-    expect(Date.now() - started).toBeGreaterThanOrEqual(2000);
+    expect(await page.evaluate(() => (window as unknown as { phases: string[] }).phases)).toEqual(['mesh', 'outline', 'eyes', 'nose', 'mouth', 'done']);
+    expect(Date.now() - started).toBeGreaterThanOrEqual(3500);
+    await expect(result.locator('.measurements dl>div').filter({ has: page.getByText('눈꼬리 각도', { exact: true }) }).locator('dd')).toHaveText(tilt);
     await expect(scan).toHaveCount(0);
     await expect(result.locator('.eyebrow')).toContainText(`${gender} 캐릭터`);
     await expect(result.locator('.result-art').getByRole('img', { name: new RegExp(`${gender} 캐릭터`) })).toBeVisible();
@@ -134,6 +143,7 @@ test('every person in a group photo gets their own result, gender and image', as
   await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await groupImage(page, ['female/tiger', 'male/deer', 'female/wolf', 'male/horse', 'female/quokka']); await analyze(page);
   await expect(page.getByTestId('face-scan')).toContainText('5명');
+  await expect(page.locator('.scan-mesh')).toHaveCount(5); await expect(page.locator('.scan-value')).toHaveCount(0);
   const result = page.getByTestId('result-panel'), people = result.locator('.people-picker button');
   await expect(people).toHaveCount(5);
   await expect(people.first()).toHaveAttribute('aria-pressed', 'true');
@@ -243,7 +253,7 @@ test('cancelling a group analysis leaves no result behind', async ({ page }) => 
   await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
   await groupImage(page, ['female/tiger', 'male/deer', 'female/wolf', 'male/horse', 'female/quokka']); await analyze(page);
   await page.getByRole('button', { name: '분석 취소' }).click();
-  await page.waitForTimeout(3000);
+  await page.waitForTimeout(5000);
   await expect(page.getByTestId('result-panel')).toHaveCount(0); await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
@@ -499,7 +509,52 @@ test('result image is made on request, with or without the photo, and can be sav
   await page.locator('.share-result').screenshot({ path: 'test-results/share-desktop.png' });
 });
 
+test('match image is made with or without the two photos and can be saved', async ({ page }) => {
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await groupImage(page, ['female/tiger', 'male/deer']); await analyze(page);
+  await page.getByRole('button', { name: '두 사람의 궁합 보기' }).click();
+  await page.getByRole('radiogroup', { name: '2번 캐릭터 성별' }).getByRole('radio', { name: '남자', exact: true }).click();
+  await page.getByRole('button', { name: '궁합 이미지 만들기', exact: true }).click();
+  const dialog = page.getByRole('dialog'), preview = dialog.getByRole('img', { name: /.+상 × .+상 궁합 결과 이미지/ });
+  await expect.poll(() => preview.evaluate((img) => `${(img as HTMLImageElement).naturalWidth}x${(img as HTMLImageElement).naturalHeight}`)).toBe('1080x1920');
+  const save = async (path: string) => {
+    const [download] = await Promise.all([page.waitForEvent('download'), dialog.getByRole('link', { name: '이미지 저장' }).click()]);
+    expect(download.suggestedFilename()).toMatch(/^animal-vibe-match-[a-z]+-[a-z]+\.jpg$/); await download.saveAs(path);
+  };
+  await save('test-results/match-image-photo.jpg');
+  await expect(dialog.getByText('두 사람의 얼굴이 보여요')).toBeVisible();
+  await page.screenshot({ path: 'test-results/match-dialog-desktop.png' });
+  const withPhotos = await preview.getAttribute('src');
+  await dialog.getByRole('checkbox', { name: '두 사람의 사진 넣기' }).uncheck();
+  await expect(preview).not.toHaveAttribute('src', withPhotos!);
+  await save('test-results/match-image-character.jpg');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+});
+
 test.describe('KakaoTalk in-app browser on a phone', () => {
+  test('hands a match with both photos to the phone browser', async ({ page, browser }) => {
+    await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+    await groupImage(page, ['female/tiger', 'male/deer']); await analyze(page);
+    await page.getByRole('button', { name: '두 사람의 궁합 보기' }).click();
+    await page.getByRole('button', { name: '궁합 이미지 만들기', exact: true }).click();
+    const href = (await page.getByRole('dialog').getByRole('link', { name: '이미지 저장', exact: true }).getAttribute('href'))!;
+    await page.screenshot({ path: 'test-results/match-dialog-kakao.png' });
+    expect(href).toMatch(/^kakaotalk:\/\/web\/openExternal\?url=/); expect(href.length).toBeLessThan(61_000);
+    const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' });
+    const received = await phone.newPage();
+    const requested: string[] = [];
+    received.on('request', (request) => requested.push(request.url().split('#')[0] + (request.postData() ?? '') + JSON.stringify(request.headers())));
+    const [automatic] = await Promise.all([received.waitForEvent('download'), received.goto(new URL(href).searchParams.get('url')!)]);
+    await automatic.saveAs('test-results/match-image-handoff.jpg');
+    const dialog = received.getByRole('dialog');
+    await expect(dialog.getByRole('img', { name: /궁합 결과 이미지/ })).toBeVisible();
+    await expect(dialog.getByRole('checkbox', { name: '두 사람의 사진 넣기' })).toBeChecked();
+    expect(new URL(received.url()).hash).toBe('');
+    expect(requested.filter((entry) => entry.startsWith('http') && (entry.includes('_9j_') || entry.includes('match=')))).toEqual([]);
+    await phone.close();
+  });
+
   test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.1 (INAPP)' });
   test('centres the gender check, saves through the phone browser and falls back to copying for KakaoTalk', async ({ page, context, browser }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);

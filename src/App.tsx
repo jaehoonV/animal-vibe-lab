@@ -28,7 +28,7 @@ export default function App() {
   const [people, setPeople] = useState<Person[] | null>(null);
   const [selected, setSelected] = useState(0);
   const [scan, setScan] = useState<FaceScanData[] | null>(null);
-  const [scanPhase, setScanPhase] = useState<ScanPhase>('outline');
+  const [scanPhase, setScanPhase] = useState<ScanPhase>('mesh');
   const operation = useRef(0);
   const busy = useRef(false);
   const analysisController = useRef<AbortController | null>(null);
@@ -63,7 +63,7 @@ export default function App() {
     const current = ++operation.current;
     const controller = new AbortController();
     analysisController.current = controller;
-    setStage('loading'); setError(null); setScan(null); setScanPhase('outline');
+    setStage('loading'); setError(null); setScan(null); setScanPhase('mesh');
     try {
       const result = await runScanAnalysis(async (signal) => {
         const detected = await analyzeFaces(image.canvas, () => { if (current === operation.current) setStage('analyzing'); }, signal);

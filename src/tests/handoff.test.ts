@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { decodeHandoff, encodeHandoff, MAX_PHOTO_CHARS, unpackPhoto, type Handoff } from '../lib/handoff';
+import { decodeHandoff, decodeMatchHandoff, encodeHandoff, encodeMatchHandoff, MAX_PHOTO_CHARS, unpackPhoto, type Handoff, type MatchHandoff } from '../lib/handoff';
 import { appLink, saveMethod } from '../lib/share';
 
 const scores = [{ id: 'otter', percent: 14.9, probability: 14.9 / 100 }, { id: 'cat', percent: 13.7, probability: 13.7 / 100 }, { id: 'owl', percent: 100, probability: 1 }] as Handoff['scores'];
@@ -45,6 +45,16 @@ describe('handing a result to the phone browser', () => {
     const hash = encodeHandoff({ ...result, photo: `/9j/${'A'.repeat(MAX_PHOTO_CHARS)}` });
     expect(hash.length).toBeLessThan(60_000);
     expect(decodeHandoff(hash)).toBeNull();
+  });
+  it('hands over a match with both photos or none, and rejects anything else', () => {
+    const photo = result.photo!;
+    const both: MatchHandoff = [{ animal: 'tiger', gender: 'female', photo }, { animal: 'dog', gender: 'male', photo }];
+    const none: MatchHandoff = [{ ...both[0], photo: null }, { ...both[1], photo: null }];
+    for (const people of [both, none]) { const hash = encodeMatchHandoff(people); expect(hash).toMatch(/^#match=[\w.-]+$/); expect(decodeMatchHandoff(hash)).toEqual(people); expect(decodeHandoff(hash)).toBeNull(); }
+    expect(decodeMatchHandoff(encodeHandoff(result))).toBeNull();
+    const huge = base64(jpegHeader(2048, 2048));
+    for (const bad of ['', '#match=', '#match=tiger.female..dog.male', '#match=tiger.female..dog.male..extra', '#match=dragon.female..dog.male.', '#match=tiger.other..dog.male.', '#match=tiger.female.PHN2Zz4.dog.male.PHN2Zz4',
+      encodeMatchHandoff([both[0], none[1]]), encodeMatchHandoff([both[0], { ...both[1], photo: huge }]), encodeMatchHandoff([{ ...both[0], photo: `/9j/${'A'.repeat(MAX_PHOTO_CHARS)}` }, both[1]])]) expect(decodeMatchHandoff(bad), bad.slice(0, 60)).toBeNull();
   });
   it('rejects dangerous input before constructing a browser image', async () => {
     const image = vi.fn();
