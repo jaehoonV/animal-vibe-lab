@@ -35,7 +35,6 @@ async function serve(page: Page, { blocked = false, privacyControl = false } = {
 }
 const names = (counted: { url: URL }[]) => counted.map(({ url }) => url.searchParams.get('p'));
 async function analyze(page: Page) {
-  await page.locator('.upload-panel').getByRole('radio', { name: '여자', exact: true }).click();
   await page.locator('#photo-upload').setInputFiles(resolve('assets/characters/female/cat.png'));
   await page.getByRole('button', { name: '내 동물상 분석하기' }).click();
   await expect(page.getByTestId('result-panel')).toBeVisible();
@@ -72,7 +71,6 @@ test('counts looking at a match, sharing it and coming from it', async ({ page }
     for (const [i, person] of ['female/tiger', 'male/deer'].entries()) { const image = new Image(); image.src = `./characters/${person}.webp`; await image.decode(); canvas.getContext('2d')!.drawImage(image, i * 450, 0, 450, 600); }
     return canvas.toDataURL('image/png').split(',')[1];
   });
-  await page.locator('.upload-panel').getByRole('radio', { name: '여자', exact: true }).click();
   await page.locator('#photo-upload').setInputFiles({ name: 'two.png', mimeType: 'image/png', buffer: Buffer.from(base64, 'base64') });
   await page.getByRole('button', { name: '내 동물상 분석하기' }).click();
   await page.getByRole('button', { name: '두 사람의 궁합 보기' }).click();

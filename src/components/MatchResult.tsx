@@ -6,11 +6,11 @@ import { CARD_HEIGHT, CARD_WIDTH, FROM_MATCH, matchCardPath, matchPagePath, matc
 import { CharacterImage } from './CharacterImage';
 import { GenderSelector } from './GenderSelector';
 import { MatchImageDialog } from './ResultImageDialog';
-import type { PersonResult } from './ResultPanel';
+import type { ChosenPerson } from './ResultPanel';
 import { ShareTargets } from './ShareTargets';
 
 /** Two people from the same photo. Everything here follows from their two animals, not from their faces or their relationship. */
-export function MatchResult({ people, photo, indexes, onGender }: { people: [PersonResult, PersonResult]; photo: HTMLCanvasElement; indexes: [number, number]; onGender: (gender: Gender, index: number) => void }) {
+export function MatchResult({ people, photo, indexes, onGender }: { people: [ChosenPerson, ChosenPerson]; photo: HTMLCanvasElement; indexes: [number, number]; onGender: (gender: Gender, index: number) => void }) {
   const [imageOpen, setImageOpen] = useState(false);
   const pair = people.map(({ gender, scores }) => ({ animal: getAnimal(scores[0].id), gender })) as [Character, Character];
   const [first, second] = pair.map(({ animal }) => animal);
@@ -22,7 +22,7 @@ export function MatchResult({ people, photo, indexes, onGender }: { people: [Per
       <p className="match-score"><small>궁합</small><strong>{match.score}<span>점</span></strong></p>
     </div>
     <div className="match-genders">
-      <p>각자의 캐릭터 성별을 골라 주세요.</p>
+      <p>어울리는 캐릭터를 골랐어요. 바꿀 수 있어요.</p>
       {indexes.map((person, index) => <GenderSelector key={person} value={pair[index].gender} onChange={(gender) => onGender(gender, person)} compact label={`${person + 1}번 캐릭터 성별`} />)}
     </div>
     <div className="match-copy">

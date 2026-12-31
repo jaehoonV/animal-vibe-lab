@@ -3,7 +3,6 @@ import { resolve } from 'node:path';
 
 const faceFile = resolve('assets/characters/female/cat.png');
 const maleFile = resolve('assets/characters/male/fox.png');
-const genderGroup = (page: Page) => page.locator('.upload-panel').getByRole('radiogroup');
 async function upload(page: Page, file = faceFile) {
   await page.locator('#photo-upload').setInputFiles(file);
   await expect(page.getByText('사진 준비 완료')).toBeVisible();
@@ -25,10 +24,8 @@ async function generatedImage(page: Page, mode: 'blank' | 'tilted') {
 
 test.beforeEach(async ({ page }) => { await page.goto('./'); });
 
-test('requires gender and a photo, with no default selection', async ({ page }) => {
-  await expect(genderGroup(page).getByRole('radio', { checked: true })).toHaveCount(0);
-  await analyze(page); await expect(page.getByRole('alert')).toContainText('먼저 남자 또는 여자');
-  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
+test('requires only a photo', async ({ page }) => {
+  await expect(page.locator('.upload-panel').getByRole('radio')).toHaveCount(0);
   await analyze(page); await expect(page.getByRole('alert')).toContainText('사진을 먼저');
 });
 
@@ -65,7 +62,6 @@ for (const gender of ['남자', '여자']) {
       if (['http:', 'https:'].includes(url.protocol) && !['127.0.0.1', 'localhost'].includes(url.hostname)) externalRequests.push(request.url());
     });
     page.on('pageerror', (error) => pageErrors.push(error.message));
-    await genderGroup(page).getByRole('radio', { name: gender, exact: true }).click();
     await upload(page, gender === '남자' ? maleFile : faceFile);
     // Recorded inside the page: the last phase is shorter than the interval at which assertions look.
     await page.evaluate(() => {
@@ -120,7 +116,6 @@ for (const gender of ['남자', '여자']) {
 }
 
 test('no-face photo gives guidance without inventing a result', async ({ page }) => {
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await generatedImage(page, 'blank'); await analyze(page);
   await expect(page.getByRole('alert')).toContainText('얼굴을 찾지 못했어요');
   await expect(page.getByTestId('result-panel')).toHaveCount(0);
@@ -140,7 +135,6 @@ async function groupImage(page: Page, people: string[]) {
 
 test('every person in a group photo gets their own result, gender and image', async ({ page }) => {
   const pageErrors: string[] = []; page.on('pageerror', (error) => pageErrors.push(error.message));
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await groupImage(page, ['female/tiger', 'male/deer', 'female/wolf', 'male/horse', 'female/quokka']); await analyze(page);
   await expect(page.getByTestId('face-scan')).toContainText('5명');
   await expect(page.locator('.scan-mesh')).toHaveCount(5); await expect(page.locator('.scan-value')).toHaveCount(0);
@@ -159,9 +153,9 @@ test('every person in a group photo gets their own result, gender and image', as
     measured.add(await result.locator('.measurements dl').innerText());
   }
   expect(measured.size).toBe(5);
-  await people.nth(1).click();
-  await result.getByRole('radio', { name: '남자', exact: true }).click();
-  await expect(result.locator('.eyebrow')).toContainText('남자 캐릭터');
+  for (const [i, gender] of ['여자', '남자', '여자', '남자', '여자'].entries()) { await people.nth(i).click(); await expect(result.locator('.eyebrow')).toContainText(`${gender} 캐릭터`); }
+  await people.nth(3).click(); await result.getByRole('radio', { name: '여자', exact: true }).click();
+  await expect(result.locator('.eyebrow')).toContainText('여자 캐릭터');
   await people.nth(0).click(); await expect(result.locator('.eyebrow')).toContainText('여자 캐릭터');
   await people.nth(1).click(); await expect(result.locator('.eyebrow')).toContainText('남자 캐릭터');
   await page.screenshot({ path: 'test-results/group-desktop.png', fullPage: true });
@@ -180,18 +174,18 @@ test('every person in a group photo gets their own result, gender and image', as
 test('two people can see and share their match, and go back to single results', async ({ page, context, baseURL }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const pageErrors: string[] = []; page.on('pageerror', (error) => pageErrors.push(error.message));
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await groupImage(page, ['female/tiger', 'male/deer']); await analyze(page);
   const result = page.getByTestId('result-panel'), match = page.getByTestId('match-result'), people = result.locator('.people-picker button');
   await expect(people).toHaveCount(2);
   await people.nth(1).click();
   await result.getByRole('button', { name: '두 사람의 궁합 보기' }).click();
   await expect(match).toBeVisible();
-  // Everyone starts with the gender chosen before the analysis; each person can be changed right here.
+  // Everyone starts with the character picked from the photo; each person can be changed right here.
   const portraits = (gender: string) => match.locator('figure').getByRole('img', { name: new RegExp(`${gender} 캐릭터`) });
-  await expect(portraits('여자')).toHaveCount(2);
+  await expect(portraits('여자')).toHaveCount(1);
   const choice = (person: number, gender: string) => match.getByRole('radiogroup', { name: `${person}번 캐릭터 성별` }).getByRole('radio', { name: gender, exact: true });
-  await choice(1, '남자').click(); await expect(portraits('남자')).toHaveCount(1);
+  await expect(match.locator('figure').nth(1).getByRole('img', { name: /남자 캐릭터/ })).toBeVisible();
+  await choice(1, '남자').click(); await expect(portraits('남자')).toHaveCount(2);
   await expect(match.locator('figure').first().getByRole('img', { name: /남자 캐릭터/ })).toBeVisible();
   await choice(1, '여자').click(); await choice(2, '남자').click();
   await expect(match.locator('figure').first().getByRole('img', { name: /여자 캐릭터/ })).toBeVisible();
@@ -227,7 +221,6 @@ test('two people can see and share their match, and go back to single results', 
 });
 
 test('any two people in a bigger group can be matched, and one person sees only a hint', async ({ page }) => {
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await groupImage(page, ['female/tiger', 'male/deer', 'female/wolf']); await analyze(page);
   const result = page.getByTestId('result-panel'), people = result.locator('.people-picker button');
   await expect(people).toHaveCount(3);
@@ -243,14 +236,30 @@ test('any two people in a bigger group can be matched, and one person sees only 
   await expect(result.getByRole('button', { name: /궁합 보기/ })).toHaveCount(0);
 });
 
+test('asks for the character when the photo gave no clear answer', async ({ page }) => {
+  await page.route('**/models/gender.bin', (route) => route.abort());
+  await groupImage(page, ['female/tiger', 'male/deer']); await analyze(page);
+  const result = page.getByTestId('result-panel'), ask = result.getByTestId('gender-ask');
+  await expect(ask).toContainText('1번은 어떤 캐릭터로'); await expect(result.locator('.result-grid')).toHaveCount(0);
+  await expect(ask.getByRole('radio', { checked: true })).toHaveCount(0);
+  await result.screenshot({ path: 'test-results/gender-ask.png' });
+  await ask.getByRole('radio', { name: '여자', exact: true }).click();
+  await expect(ask).toHaveCount(0); await expect(result.locator('.eyebrow')).toContainText('여자 캐릭터');
+  // The match asks for whoever is still open, and shows nothing until both are known.
+  await result.getByRole('button', { name: '두 사람의 궁합 보기' }).click();
+  await expect(ask).toContainText('2번은 어떤 캐릭터로'); await expect(page.getByTestId('match-result')).toHaveCount(0);
+  await ask.getByRole('radio', { name: '남자', exact: true }).click();
+  await expect(page.getByTestId('match-result').locator('figure').getByRole('img', { name: /남자 캐릭터/ })).toHaveCount(1);
+  await page.setViewportSize({ width: 320, height: 700 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
 test('ten small faces are all found', async ({ page }) => {
-  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
   await groupImage(page, ['tiger', 'deer', 'wolf', 'quokka', 'horse'].flatMap((id) => [`female/${id}`, `male/${id}`])); await analyze(page);
   await expect(page.locator('.people-picker button')).toHaveCount(10);
 });
 
 test('cancelling a group analysis leaves no result behind', async ({ page }) => {
-  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
   await groupImage(page, ['female/tiger', 'male/deer', 'female/wolf', 'male/horse', 'female/quokka']); await analyze(page);
   await page.getByRole('button', { name: '분석 취소' }).click();
   await page.waitForTimeout(5000);
@@ -258,7 +267,6 @@ test('cancelling a group analysis leaves no result behind', async ({ page }) => 
 });
 
 test('tilted portrait is detected and roll correction is reported', async ({ page }) => {
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await generatedImage(page, 'tilted'); await analyze(page);
   await expect(page.getByTestId('result-panel')).toBeVisible();
   const roll = parseFloat(await page.locator('.measurements dl>div').last().locator('dd').innerText());
@@ -267,7 +275,6 @@ test('tilted portrait is detected and roll correction is reported', async ({ pag
 
 test('model failure displays a recoverable error and a retry succeeds', async ({ page }) => {
   await page.route('**/models/face_landmarker.task', (route) => route.abort());
-  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
   await upload(page); await analyze(page);
   await expect(page.getByRole('alert')).toContainText('분석 모델을 불러오지 못했어요');
   await page.unroute('**/models/face_landmarker.task');
@@ -338,11 +345,11 @@ test('GitHub Pages subpath loads static assets and the real model without root-p
   const icon = await page.request.get('./favicon.svg');
   expect(icon.ok()).toBe(true);
   expect(icon.headers()['content-type']).toContain('image/svg+xml');
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await upload(page); await analyze(page);
   await expect(page.getByTestId('result-panel')).toBeVisible();
   expect(assetPaths.some((path) => path.includes('/wasm/'))).toBe(true);
   expect(assetPaths.some((path) => path.endsWith('/face_landmarker.task'))).toBe(true);
+  expect(assetPaths.some((path) => path.endsWith('/gender.bin'))).toBe(true);
   expect(assetPaths.every((path) => path.startsWith('/animal-vibe-lab/'))).toBe(true);
   expect(failedAssets).toEqual([]);
 });
@@ -400,7 +407,6 @@ test('replacing a photo and cancelling a scan discard pending work and allow a f
   let releaseModel!: () => void;
   const modelGate = new Promise<void>((resolve) => { releaseModel = resolve; });
   await page.route('**/models/face_landmarker.task', async (route) => { await modelGate; await route.continue(); });
-  await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
   await upload(page); await analyze(page);
   await expect(page.getByTestId('face-scan')).toBeVisible();
   // A pending model load has no invented facial points.
@@ -423,7 +429,6 @@ test('replacing a photo and cancelling a scan discard pending work and allow a f
 test('reduced motion keeps static landmark feedback and the scan fits a narrow mobile screen', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 900 });
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await upload(page); await analyze(page);
   const scan = page.getByTestId('face-scan');
   await expect(scan).toBeVisible();
@@ -440,7 +445,6 @@ test('result can be shared as a link whose page carries its own card', async ({ 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: (data: ShareData) => { (window as unknown as { shared: ShareData }).shared = data; return Promise.resolve(); } }); });
   await page.reload();
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await upload(page); await analyze(page);
   const result = page.getByTestId('result-panel');
   await expect(result.locator('.result-copy h3')).toContainText('내 얼굴상은');
@@ -484,7 +488,6 @@ test('result image is made on request, with or without the photo, and can be sav
     Object.defineProperty(navigator, 'share', { configurable: true, value: (data: ShareData) => { (window as unknown as { shared: string }).shared = data.files![0].type; return Promise.resolve(); } });
   });
   await page.reload();
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await upload(page); await analyze(page);
   await page.getByRole('button', { name: '결과 이미지 만들기', exact: true }).click();
   const dialog = page.getByRole('dialog');
@@ -510,7 +513,6 @@ test('result image is made on request, with or without the photo, and can be sav
 });
 
 test('match image is made with or without the two photos and can be saved', async ({ page }) => {
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await groupImage(page, ['female/tiger', 'male/deer']); await analyze(page);
   await page.getByRole('button', { name: '두 사람의 궁합 보기' }).click();
   await page.getByRole('radiogroup', { name: '2번 캐릭터 성별' }).getByRole('radio', { name: '남자', exact: true }).click();
@@ -534,7 +536,6 @@ test('match image is made with or without the two photos and can be saved', asyn
 
 test.describe('KakaoTalk in-app browser on a phone', () => {
   test('hands a match with both photos to the phone browser', async ({ page, browser }) => {
-    await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
     await groupImage(page, ['female/tiger', 'male/deer']); await analyze(page);
     await page.getByRole('button', { name: '두 사람의 궁합 보기' }).click();
     await page.getByRole('button', { name: '궁합 이미지 만들기', exact: true }).click();
@@ -556,22 +557,11 @@ test.describe('KakaoTalk in-app browser on a phone', () => {
   });
 
   test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; SM-S931N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.1 (INAPP)' });
-  test('centres the gender check, saves through the phone browser and falls back to copying for KakaoTalk', async ({ page, context, browser }) => {
+  test('saves through the phone browser and falls back to copying for KakaoTalk', async ({ page, context, browser }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }); });
     await page.reload();
     await expect(page.getByText('다른 브라우저로 열기')).toHaveCount(0);
-    for (const width of [390, 320, 820]) {
-      await page.setViewportSize({ width, height: 844 });
-      for (const gender of ['남자', '여자']) {
-        await genderGroup(page).getByRole('radio', { name: gender, exact: true }).click();
-        const offset = await page.locator('.gender-options .selected .radio-check').evaluate((circle) => {
-          const a = circle.getBoundingClientRect(), b = circle.querySelector('svg')!.getBoundingClientRect();
-          return { x: Math.abs(a.x + a.width / 2 - b.x - b.width / 2), y: Math.abs(a.y + a.height / 2 - b.y - b.height / 2), fits: b.width <= a.width };
-        });
-        expect(offset.x).toBeLessThan(0.6); expect(offset.y).toBeLessThan(0.6); expect(offset.fits).toBe(true);
-      }
-    }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('.upload-panel').screenshot({ path: 'test-results/upload-kakao.png' });
     await upload(page); await analyze(page);
@@ -628,7 +618,6 @@ test('KakaoTalk on an iPhone saves through a data URL', async ({ browser, baseUR
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 KAKAOTALK 25.9.1' });
   const page = await context.newPage();
   await page.goto(baseURL!);
-  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
   await upload(page); await analyze(page);
   await page.getByRole('button', { name: '결과 이미지 만들기', exact: true }).click();
   const save = page.getByRole('dialog').getByRole('link', { name: '이미지 저장' });
@@ -677,7 +666,6 @@ test('phones can take a photo directly while computers only see the file picker'
   await phone.goto(baseURL!);
   await expect(phone.locator('#photo-camera')).toHaveAttribute('capture', 'user');
   await phone.locator('.upload-panel').screenshot({ path: 'test-results/upload-camera.png' });
-  await genderGroup(phone).getByRole('radio', { name: '여자', exact: true }).click();
   const [chooser] = await Promise.all([phone.waitForEvent('filechooser'), phone.getByRole('button', { name: '사진 찍기' }).click()]);
   await chooser.setFiles('assets/characters/female/cat.png');
   await expect(phone.getByText('사진 준비 완료')).toBeVisible();

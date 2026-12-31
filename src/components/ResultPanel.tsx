@@ -4,6 +4,7 @@ import { ANIMALS, getAnimal, GENDER_LABEL, type Gender } from '../data/animals';
 import type { FaceResult } from '../lib/face-landmarker';
 import type { AnimalScore } from '../lib/scoring';
 import { CharacterImage } from './CharacterImage';
+import { GenderAsk } from './GenderAsk';
 import { GenderSelector } from './GenderSelector';
 import { AppearanceSummary } from './AppearanceSummary';
 import { ShareResult } from './ShareResult';
@@ -11,7 +12,10 @@ import { MatchResult } from './MatchResult';
 import { countEvent } from '../lib/metrics';
 import type { PreparedImage } from '../lib/image';
 
-export interface PersonResult extends FaceResult { gender: Gender; thumbnail: string; scores: AnimalScore[] }
+export interface PersonResult extends FaceResult { thumbnail: string; scores: AnimalScore[] }
+/** A person whose character is known, picked from the photo or by hand. */
+export type ChosenPerson = PersonResult & { gender: Gender };
+const isChosen = (person: PersonResult): person is ChosenPerson => person.gender !== null;
 export function ResultPanel({ people, selected, onSelect, onGender, image, onReset }: {
   people: readonly PersonResult[]; selected: number; onSelect: (index: number) => void;
   onGender: (gender: Gender, index?: number) => void; image: PreparedImage; onReset: () => void;
@@ -24,13 +28,19 @@ export function ResultPanel({ people, selected, onSelect, onGender, image, onRes
   const { gender, scores, measurements, box, thumbnail } = people[selected];
   const group = people.length > 1;
   const winner = getAnimal(scores[0].id);
+  const matched = pair?.map((index) => people[index]).filter(isChosen) ?? [];
+  /** Nothing is shown for someone until their character is known. */
+  const unanswered = (pair ?? [selected]).find((index) => !isChosen(people[index]));
   return <div className="result-panel" data-testid="result-panel">
-    <div className="result-topline"><span><Sparkles size={15} />{group ? `${people.length}명의 분위기를 찾았어요` : '당신만의 분위기를 찾았어요'}</span>{!pair && <GenderSelector value={gender} onChange={onGender} compact label="결과 캐릭터 성별" />}</div>
+    <div className="result-topline"><span><Sparkles size={15} />{group ? `${people.length}명의 분위기를 찾았어요` : '당신만의 분위기를 찾았어요'}</span>{!pair && gender && <GenderSelector value={gender} onChange={onGender} compact label="결과 캐릭터 성별" />}</div>
+    {!pair && gender && <p className="gender-note">어울리는 캐릭터를 골랐어요. 남자·여자 버튼으로 바꿀 수 있어요.</p>}
     {group && <div className="people-picker" role="group" aria-label={pair ? '궁합을 볼 두 사람 선택' : '결과를 볼 사람 선택'}>{people.map((person, index) => { const animal = getAnimal(person.scores[0].id); const active = pair ? pair.includes(index) : index === selected; return <button type="button" key={index} className={active ? 'selected' : ''} aria-pressed={active} onClick={() => pick(index)}><img src={person.thumbnail} alt="" width={64} height={64} /><span>{index + 1}번</span><strong>{animal.emoji} {animal.name}</strong></button>; })}</div>}
     {group && <div className="match-switch">{pair
       ? <>{people.length > 2 && <p>궁합을 볼 두 사람을 위에서 골라 주세요.</p>}<button type="button" className="button button-light" onClick={() => setPair(null)}>한 명씩 결과 보기</button></>
       : <button type="button" className="button button-primary" onClick={openMatch}><HeartHandshake size={18} />{people.length > 2 ? '두 사람 골라 궁합 보기' : '두 사람의 궁합 보기'}</button>}</div>}
-    {pair ? <MatchResult key={pair.join('-')} people={[people[pair[0]], people[pair[1]]]} photo={image.canvas} indexes={pair} onGender={onGender} /> : <>
+    {unanswered !== undefined && <GenderAsk key={unanswered} number={group ? unanswered + 1 : null} thumbnail={people[unanswered].thumbnail} onGender={(next) => onGender(next, unanswered)} />}
+    {pair && matched.length === 2 && <MatchResult key={pair.join('-')} people={[matched[0], matched[1]]} photo={image.canvas} indexes={pair} onGender={onGender} />}
+    {!pair && gender && <>
     <div className="result-grid">
       <div className="result-art"><CharacterImage animal={winner} gender={gender} eager sizes="(max-width: 700px) calc(100vw - 80px), 500px" /><span className="result-animal-sticker">{winner.emoji}</span><div className="result-photo"><img src={group ? thumbnail : image.preview} alt={group ? `${selected + 1}번 얼굴` : '내가 선택한 분석 사진'} /><span>MY PHOTO</span></div><span className="art-serial">VIBE NO. {String(ANIMALS.findIndex((animal) => animal.id === winner.id) + 1).padStart(2, '0')}</span></div>
       <div className="result-copy"><div className="eyebrow">YOUR ANIMAL VIBE · {GENDER_LABEL[gender]} 캐릭터</div><h3><small>{group ? `${selected + 1}번 얼굴상은` : '내 얼굴상은'}</small>{winner.name}<span>{winner.english} TYPE</span></h3><p className="result-headline">{winner.headline}</p><div className="result-tags">{winner.tags.map((tag) => <span key={tag}>#{tag}</span>)}</div><AppearanceSummary points={winner.appearance} /><ul className="trait-list">{winner.traits.map((trait, i) => <li key={trait}><span>0{i + 1}</span>{trait}</li>)}</ul></div>

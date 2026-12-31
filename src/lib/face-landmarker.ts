@@ -1,5 +1,7 @@
 import type { FaceLandmarker } from '@mediapipe/tasks-vision';
 import { averageMeasurements, measureFace, uprightFace, type Measurements } from './geometry';
+import type { Gender } from '../data/animals';
+import { chooseCharacter, loadGenderModel, readGender } from './gender';
 import { abortableDelay, waitForAnalysisPaint } from './analysis-session';
 import type { FaceScanData } from './scan-geometry';
 import type { Box } from './result-image';
@@ -63,11 +65,13 @@ function measureCloseUp(model: FaceLandmarker, photo: HTMLCanvasElement, landmar
   return { ...(readings.length ? averageMeasurements(readings) : whole), roll: whole.roll };
 }
 
-export interface FaceResult { measurements: Measurements; box: Box }
+/** `gender` is only a suggestion for the character, and null when the photo is not clear enough. */
+export interface FaceResult { measurements: Measurements; box: Box; gender: Gender | null }
 
 /** Finds and measures every person in the photo, from left to right. */
 export async function analyzeFaces(canvas: HTMLCanvasElement, onReady: () => void, signal: AbortSignal): Promise<{ faces: FaceResult[]; scans: FaceScanData[] }> {
-  const model = await loadLandmarker();
+  // Both files load side by side. Without the second one the person simply chooses the character.
+  const [model, genderModel] = await Promise.all([loadLandmarker(), loadGenderModel()]);
   signal.throwIfAborted();
   onReady();
   await waitForAnalysisPaint(signal);
@@ -106,7 +110,7 @@ export async function analyzeFaces(canvas: HTMLCanvasElement, onReady: () => voi
   for (const { landmarks, box } of people) {
     // One unreadable face must not hide everyone else's result.
     await abortableDelay(0, signal);
-    try { const measurements = measureCloseUp(model, canvas, landmarks, smiles.get(landmarks) ?? 0); faces.push({ measurements, box }); scans.push({ landmarks: landmarks.map(({ x, y }) => ({ x, y })), connections, measurements }); } catch (cause) { failure = cause; }
+    try { const measurements = measureCloseUp(model, canvas, landmarks, smiles.get(landmarks) ?? 0); faces.push({ measurements, box, gender: genderModel && chooseCharacter(readGender(genderModel, canvas, landmarks)) }); scans.push({ landmarks: landmarks.map(({ x, y }) => ({ x, y })), connections, measurements }); } catch (cause) { failure = cause; }
   }
   if (!faces.length) throw failure;
   return { faces, scans };

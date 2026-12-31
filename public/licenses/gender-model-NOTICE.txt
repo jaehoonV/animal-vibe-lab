@@ -1,0 +1,9 @@
+public/models/gender.bin is derived from age-gender-recognition-retail-0013,
+Copyright (c) Intel Corporation, part of the OpenVINO Open Model Zoo
+(https://github.com/openvinotoolkit/open_model_zoo).
+
+Licensed under the Apache License, Version 2.0. The full text is in
+MediaPipe-LICENSE.txt in this folder and at http://www.apache.org/licenses/LICENSE-2.0
+
+Changes: only the layers that lead to the gender output were kept, and their
+weights were converted to 8-bit integers (scripts/build-gender-model.mjs).

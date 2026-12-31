@@ -1,8 +1,6 @@
 import { useRef, useState, type ChangeEvent, type DragEvent } from 'react';
-import { ArrowRight, Camera, ImagePlus, LockKeyhole, ScanFace, Check, X, LoaderCircle, AlertCircle } from 'lucide-react';
-import type { Gender } from '../data/animals';
+import { ArrowRight, Camera, HeartHandshake, ImagePlus, LockKeyhole, ScanFace, Sparkles, Check, X, LoaderCircle, AlertCircle } from 'lucide-react';
 import type { PreparedImage } from '../lib/image';
-import { GenderSelector } from './GenderSelector';
 import { FaceScan } from './FaceScan';
 import type { FaceScanData } from '../lib/scan-geometry';
 import type { ScanPhase } from '../lib/analysis-session';
@@ -11,12 +9,11 @@ import { isPhone } from '../lib/share';
 export type AnalysisStage = 'idle' | 'preparing' | 'loading' | 'analyzing';
 const STAGE_LABEL = { idle: '내 동물상 분석하기', preparing: '사진을 준비하고 있어요', loading: '로컬 분석 모델을 불러오는 중', analyzing: '얼굴의 비율과 분위기를 살펴보는 중' };
 interface Props {
-  gender: Gender | null; onGender: (gender: Gender) => void;
   image: PreparedImage | null; onFile: (file: File) => void; onClear: () => void;
   stage: AnalysisStage; error: string | null; onAnalyze: () => void;
   scan: readonly FaceScanData[] | null; scanPhase: ScanPhase;
 }
-export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, error, onAnalyze, scan, scanPhase }: Props) {
+export function UploadPanel({ image, onFile, onClear, stage, error, onAnalyze, scan, scanPhase }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -30,14 +27,8 @@ export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, e
   const handlePick = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (file) onFile(file); event.target.value = ''; };
   return <div className="upload-panel" aria-busy={stage === 'preparing'}>
     <div className="upload-grid">
-      <div className="gender-step">
-        <div className="step-label"><span>01</span> 캐릭터 성별을 골라 주세요</div>
-        <p className="step-description">나와 닮은 캐릭터를 만나기 위한 첫 단계</p>
-        <GenderSelector value={gender} onChange={onGender} disabled={busy} />
-        <div className="photo-tip"><ScanFace size={23} strokeWidth={1.4} /><div><strong>이런 사진이면 더 좋아요</strong><p>얼굴이 잘 보이는 밝은 정면 사진<br />둘이 함께 나오면 궁합도 볼 수 있어요</p></div></div>
-      </div>
       <div className="photo-step">
-        <div className="step-label"><span>02</span> 얼굴 사진을 올려 주세요</div>
+        <div className="step-label">얼굴 사진을 올려 주세요</div>
         <input ref={inputRef} id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" aria-label="얼굴 사진 파일 선택" disabled={stage === 'preparing'}
           onChange={handlePick} />
         <div className={`dropzone ${isDragging ? 'dragging' : ''} ${image ? 'has-image' : ''} ${scanning ? 'is-scanning' : ''}`}
@@ -61,6 +52,11 @@ export function UploadPanel({ gender, onGender, image, onFile, onClear, stage, e
           <input ref={cameraRef} id="photo-camera" type="file" accept="image/*" capture="user" className="sr-only" tabIndex={-1} aria-hidden="true" disabled={busy} onChange={handlePick} />
           <button type="button" className="button button-light camera-button" onClick={() => cameraRef.current?.click()} disabled={busy}><Camera size={18} />{image ? '다시 찍기' : '사진 찍기'}</button>
         </>}
+      </div>
+      <div className="tip-step">
+        <div className="photo-tip"><ScanFace size={23} strokeWidth={1.4} /><div><strong>이런 사진이면 더 좋아요</strong><p>얼굴이 잘 보이는 밝은 정면 사진</p></div></div>
+        <div className="photo-tip"><HeartHandshake size={23} strokeWidth={1.4} /><div><strong>둘이 함께 나온 사진이라면</strong><p>두 사람의 동물상 궁합도 볼 수 있어요</p></div></div>
+        <div className="photo-tip"><Sparkles size={23} strokeWidth={1.4} /><div><strong>어울리는 캐릭터는 AI가 골라요</strong><p>남자·여자 캐릭터는 결과에서 바꿀 수 있어요</p></div></div>
       </div>
     </div>
     {error && <div className="error-message" role="alert"><AlertCircle size={18} /><span>{error}</span></div>}
