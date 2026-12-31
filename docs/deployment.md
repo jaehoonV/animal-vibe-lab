@@ -19,7 +19,7 @@
 
 `vite.config.ts`의 `base`는 `/animal-vibe-lab/`입니다. JavaScript·CSS·글꼴·아이콘은 빌드 경로를 사용하고, 인물 PNG는 `import.meta.env.BASE_URL`을 앞에 붙입니다. 모델과 WASM은 `new URL(BASE_URL, document.baseURI)`를 기준으로 읽습니다. 따라서 모델 다운로드 주소가 사이트 루트 `/models/`로 빠지지 않습니다.
 
-32개 캐릭터 PNG, 공유 카드 33장, 얼굴 모델, WASM과 라이선스는 `public`에 포함합니다. 가장 큰 개별 파일은 약 15MB로 GitHub의 100MB 제한 이내입니다. `node_modules`, `dist`, 테스트 산출물, `.env`, `.claude/`와 이미지 작업용 `output`은 커밋하지 않습니다. 기준값 보정용 인물 사진 64장은 배포하지 않습니다.
+캐릭터 32종의 크기별 WebP 96개(원본 크기는 무손실, 작은 크기는 품질 90), 공유 카드 33장, 얼굴 모델, WASM과 라이선스는 `public`에 포함합니다. 캐릭터 PNG 원본은 `assets/characters`에 보관하며 배포하지 않습니다. 원본을 바꾸면 `npm run setup:characters`로 WebP를 먼저 갱신합니다. 가장 큰 개별 파일은 약 15MB로 GitHub의 100MB 제한 이내입니다. `node_modules`, `dist`, 테스트 산출물, `.env`, `.claude/`와 이미지 작업용 `output`은 커밋하지 않습니다. 기준값 보정용 인물 사진 64장은 배포하지 않습니다.
 
 ## 확인
 

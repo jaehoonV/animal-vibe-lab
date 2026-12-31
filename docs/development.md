@@ -22,6 +22,8 @@
 
 ## 실행
 
+캐릭터 이미지는 2026-12-31부터 크기별 WebP(원본 크기는 무손실, 작은 크기는 품질 90)를 사용합니다. PNG 원본은 배포하지 않는 `assets/characters/`에 보관하며, 이미지 버전은 `20261231-webp-q90-v2`입니다. 그림의 내용과 점수 기준, SNS JPG 카드 버전 `4`는 유지했습니다. [생성·검증과 교체 방법](assets.md#이미지-경량화-2026-12-31)을 참고하세요.
+
 로컬 검증과 배포 워크플로의 기준 환경은 Node.js 24입니다.
 
 ```bash
@@ -37,13 +39,14 @@ npm run typecheck    # TypeScript 검사
 npm run build        # 타입 검사 + dist 프로덕션 빌드
 npm run preview      # 빌드 결과 미리보기
 npm run test:browser # 실제 모델을 사용하는 Playwright 테스트 (Microsoft Edge)
+npm run setup:characters # PNG 원본에서 무손실 WebP와 품질 90 화면용 이미지 생성·검증
 npm run calibrate    # 저장소의 측정 숫자로 교차 시험·기준값 재계산
 npm run calibrate:measure # 보정 전용 작업: 아래 재측정 주의사항 확인
 ```
 
 브라우저 테스트 기본값은 설치된 Microsoft Edge입니다. 다른 환경에서는 `playwright.config.ts`의 `channel`을 조정하고 Playwright 브라우저를 설치해 주세요.
 
-**보정 명령 주의:** 문구·캐릭터 이미지·문서 수정에는 `calibrate`와 `calibrate:measure`를 실행하지 않습니다. 특히 `measure-calibration.mjs`는 64장 외에 `public/characters`도 읽어 코·눈썹 참조값을 기록합니다. 현재 v5 이미지는 기준에 맞춰 만든 이미지이므로 보정 입력으로 쓰면 안 됩니다. 기준값을 재검토할 때는 원래 보정 사진과 v4 참조 자료를 확보하고 입력 경로를 먼저 점검해야 합니다. 저장된 v4 참조값을 현재 v5 이미지 측정값으로 교체하지 않습니다.
+**보정 명령 주의:** 문구·캐릭터 이미지·문서 수정에는 `calibrate`와 `calibrate:measure`를 실행하지 않습니다. 특히 `measure-calibration.mjs`는 64장 외에 `assets/characters`의 PNG 원본도 읽어 코·눈썹 참조값을 기록합니다. 현재 v5 이미지는 기준에 맞춰 만든 이미지이므로 보정 입력으로 쓰면 안 됩니다. 기준값을 재검토할 때는 원래 보정 사진과 v4 참조 자료를 확보하고 입력 경로를 먼저 점검해야 합니다. 저장된 v4 참조값을 현재 v5 이미지 측정값으로 교체하지 않습니다.
 
 ## 코드 구조
 

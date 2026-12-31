@@ -13,6 +13,7 @@
     "calibrate": "node scripts/calibrate.mjs",
     "calibrate:measure": "node scripts/measure-calibration.mjs",
     "setup:assets": "node scripts/setup-assets.mjs",
+    "setup:characters": "node scripts/optimize-characters.mjs",
     "setup:share-cards": "node scripts/generate-share-cards.mjs"
   },
   "dependencies": {
@@ -26,6 +27,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "sharp": "0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"

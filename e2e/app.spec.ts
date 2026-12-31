@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 
-const faceFile = resolve('public/characters/female/cat.png');
-const maleFile = resolve('public/characters/male/fox.png');
+const faceFile = resolve('assets/characters/female/cat.png');
+const maleFile = resolve('assets/characters/male/fox.png');
 const genderGroup = (page: Page) => page.locator('.upload-panel').getByRole('radiogroup');
 async function upload(page: Page, file = faceFile) {
   await page.locator('#photo-upload').setInputFiles(file);
@@ -14,7 +14,7 @@ async function generatedImage(page: Page, mode: 'blank' | 'tilted') {
     const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 1200;
     const ctx = canvas.getContext('2d')!; ctx.fillStyle = '#f0e7f5'; ctx.fillRect(0, 0, 1200, 1200);
     if (mode !== 'blank') {
-      const image = new Image(); image.src = './characters/female/cat.png'; await image.decode();
+      const image = new Image(); image.src = './characters/female/cat.webp'; await image.decode();
       ctx.translate(600, 600); ctx.rotate(18 * Math.PI / 180); ctx.drawImage(image, -390, -520, 780, 1040);
     }
     return canvas.toDataURL('image/png').split(',')[1];
@@ -33,14 +33,14 @@ test('requires gender and a photo, with no default selection', async ({ page }) 
 });
 
 test('renders all sixteen animals and handles an intentionally missing portrait', async ({ page }) => {
-  await page.route('**/characters/male/cat.png*', (route) => route.abort());
+  await page.route('**/characters/male/cat*.webp*', (route) => route.abort());
   await expect(page.locator('.animal-card')).toHaveCount(16);
   await page.getByRole('radiogroup', { name: '도감 캐릭터 성별' }).getByRole('radio', { name: '남자', exact: true }).click();
   await page.locator('.animal-card').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('dialog').getByRole('img', { name: '고양이상 남자 캐릭터 이미지 준비 중' })).toBeVisible();
   await page.getByRole('radiogroup', { name: '상세 캐릭터 성별' }).getByRole('radio', { name: '여자', exact: true }).click();
-  await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('src', /female\/cat.png/);
+  await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('src', /female\/cat.webp/);
   await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).not.toBeVisible();
 });
 
@@ -122,7 +122,7 @@ async function groupImage(page: Page, people: string[]) {
   const base64 = await page.evaluate(async (people) => {
     const rows = Math.ceil(people.length / 5), columns = Math.min(5, people.length), size = 256;
     const canvas = document.createElement('canvas'); canvas.width = columns * size; canvas.height = rows * size * 4 / 3;
-    for (const [i, person] of people.entries()) { const image = new Image(); image.src = `./characters/${person}.png`; await image.decode(); canvas.getContext('2d')!.drawImage(image, i % 5 * size, Math.floor(i / 5) * size * 4 / 3, size, size * 4 / 3); }
+    for (const [i, person] of people.entries()) { const image = new Image(); image.src = `./characters/${person}.webp`; await image.decode(); canvas.getContext('2d')!.drawImage(image, i % 5 * size, Math.floor(i / 5) * size * 4 / 3, size, size * 4 / 3); }
     return canvas.toDataURL('image/png').split(',')[1];
   }, people);
   await page.locator('#photo-upload').setInputFiles({ name: 'group.png', mimeType: 'image/png', buffer: Buffer.from(base64, 'base64') });
@@ -200,12 +200,12 @@ test('model failure displays a recoverable error and a retry succeeds', async ({
 
 test('drag and drop prepares an image', async ({ page }) => {
   const transfer = await page.evaluateHandle(async () => {
-    const blob = await (await fetch('./characters/female/cat.png')).blob();
-    const data = new DataTransfer(); data.items.add(new File([blob], 'dropped.png', { type: 'image/png' })); return data;
+    const blob = await (await fetch('./characters/female/cat.webp')).blob();
+    const data = new DataTransfer(); data.items.add(new File([blob], 'dropped.webp', { type: 'image/webp' })); return data;
   });
   await page.locator('.dropzone').dispatchEvent('drop', { dataTransfer: transfer });
   await expect(page.getByText('사진 준비 완료')).toBeVisible();
-  await expect(page.locator('.preview-info')).toContainText('dropped.png');
+  await expect(page.locator('.preview-info')).toContainText('dropped.webp');
 });
 
 test('desktop and mobile layouts have no horizontal overflow', async ({ page }) => {
@@ -218,6 +218,31 @@ test('desktop and mobile layouts have no horizontal overflow', async ({ page }) 
       outside: Array.from(document.querySelectorAll('body *')).filter((el) => el.getBoundingClientRect().right > innerWidth + 1).map((el) => ({ tag: el.tagName, cls: el.className, right: el.getBoundingClientRect().right })).slice(0, 20),
     }));
     expect(layout.scrollWidth, JSON.stringify(layout)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('responsive portraits stay sharp on desktop and high-density phones without loading PNG masters', async ({ browser, baseURL }) => {
+  for (const { width, density, imageWidth } of [{ width: 1440, density: 1, imageWidth: 384 }, { width: 390, density: 3, imageWidth: 648 }]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: density });
+    try {
+      const page = await context.newPage();
+      const portraits: string[] = [];
+      page.on('request', (request) => { if (request.url().includes('/characters/')) portraits.push(request.url()); });
+      await page.goto(baseURL!);
+      const images = await page.locator('.hero-character img').evaluateAll(async (nodes) => Promise.all(nodes.map(async (node) => {
+        const image = node as HTMLImageElement;
+        await image.decode();
+        const original = new Image(); original.src = image.currentSrc; await original.decode();
+        return { source: image.currentSrc, width: original.naturalWidth, needed: Math.max(image.clientWidth, image.clientHeight * 3 / 4) * devicePixelRatio };
+      })));
+      expect(images).toHaveLength(2);
+      for (const image of images) {
+        expect(image.source).toContain(`-${imageWidth}.webp`);
+        expect(image.width).toBeGreaterThanOrEqual(image.needed);
+      }
+      expect(portraits.length).toBeGreaterThanOrEqual(2);
+      expect(portraits.every((source) => new URL(source).pathname.endsWith('.webp'))).toBe(true);
+    } finally { await context.close(); }
   }
 });
 
@@ -254,13 +279,13 @@ test('all thirty-two portraits load and the six added animals open for both gend
       const card = page.locator('.animal-card').nth(i);
       await card.scrollIntoViewIfNeeded();
       const portrait = card.locator('img');
-      await expect(portrait).toHaveAttribute('src', new RegExp(`${gender}/${ids[i]}\\.png`));
+      await expect(portrait).toHaveAttribute('src', new RegExp(`${gender}/${ids[i]}\\.webp`));
       await expect.poll(() => portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       if (i >= 10) {
         await card.click();
         const dialog = page.getByRole('dialog');
         await expect(dialog).toBeVisible();
-        await expect(dialog.locator('img')).toHaveAttribute('src', new RegExp(`${gender}/${ids[i]}\\.png`));
+        await expect(dialog.locator('img')).toHaveAttribute('src', new RegExp(`${gender}/${ids[i]}\\.webp`));
         await expect(dialog.locator('.trait-list li')).toHaveCount(3);
         await expect(dialog.locator('.appearance-summary')).toContainText('외형 포인트');
         await page.keyboard.press('Escape');
@@ -273,8 +298,8 @@ test('all thirty-two portraits load and the six added animals open for both gend
 });
 
 test('horse and otter keep gender-aware fallbacks and portrait layout when images fail', async ({ page }) => {
-  await page.route('**/characters/**/horse.png*', (route) => route.abort());
-  await page.route('**/characters/**/otter.png*', (route) => route.abort());
+  await page.route('**/characters/**/horse*.webp*', (route) => route.abort());
+  await page.route('**/characters/**/otter*.webp*', (route) => route.abort());
   await page.reload();
   for (const gender of ['남자', '여자']) {
     await page.getByRole('radiogroup', { name: '도감 캐릭터 성별' }).getByRole('radio', { name: gender, exact: true }).click();
@@ -533,7 +558,7 @@ test('phones can take a photo directly while computers only see the file picker'
   await phone.locator('.upload-panel').screenshot({ path: 'test-results/upload-camera.png' });
   await genderGroup(phone).getByRole('radio', { name: '여자', exact: true }).click();
   const [chooser] = await Promise.all([phone.waitForEvent('filechooser'), phone.getByRole('button', { name: '사진 찍기' }).click()]);
-  await chooser.setFiles('public/characters/female/cat.png');
+  await chooser.setFiles('assets/characters/female/cat.png');
   await expect(phone.getByText('사진 준비 완료')).toBeVisible();
   await expect(phone.getByRole('button', { name: '다시 찍기' })).toBeVisible();
   await phone.locator('.upload-panel').screenshot({ path: 'test-results/upload-camera-ready.png' });

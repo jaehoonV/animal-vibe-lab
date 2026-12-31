@@ -59,7 +59,7 @@ try {
   // The site portraits only set the reference average and spread of the nose and brows. Dog and bear also show an animal's face, so they are left out.
   const portraits = [];
   for (const id of ids) for (const gender of ['male','female']) {
-    const base64 = (await readFile(resolve(root,'public/characters/'+gender+'/'+id+'.png'))).toString('base64');
+    const base64 = (await readFile(resolve(root,'assets/characters/'+gender+'/'+id+'.png'))).toString('base64');
     const faces = await page.evaluate(async base64 => {
       const { prepareImage } = await import('/animal-vibe-lab/src/lib/image.ts');
       const { analyzeFaces } = await import('/animal-vibe-lab/src/lib/face-landmarker.ts');

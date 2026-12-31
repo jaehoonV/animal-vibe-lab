@@ -19,6 +19,7 @@ export interface Animal {
   appearance: readonly [string, string, string];
   tags: readonly [string, string];
   images: Record<Gender, string>;
+  imageSrcSets: Record<Gender, string>;
   imagePosition?: Partial<Record<Gender, string>>;
   copy: Record<Gender, string>;
   profiles: Record<Gender, AnimalProfile>;
@@ -122,7 +123,8 @@ const APPEARANCE: Record<AnimalId, Animal['appearance']> = {
   ]
 };
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
-const CHARACTER_IMAGE_REVISION = '20261218-16types-v5-r2';
+const CHARACTER_IMAGE_REVISION = '20261231-webp-q90-v2';
+export const CHARACTER_IMAGE_WIDTHS = [384, 648, 1086] as const;
 
 function animal(
   id: AnimalId, name: string, english: string, emoji: string, color: string, background: string,
@@ -131,10 +133,13 @@ function animal(
 ): Animal {
   const weights: Features = { ...commonWeights, ...weightOverrides };
   const target: Features = calibration.targets[id];
+  const image = (gender: Gender, width = 1086) => asset(`characters/${gender}/${id}${width === 1086 ? '' : `-${width}`}.webp?v=${CHARACTER_IMAGE_REVISION}`);
+  const srcSet = (gender: Gender) => CHARACTER_IMAGE_WIDTHS.map((width) => `${image(gender, width)} ${width}w`).join(', ');
   return {
     id, name: `${name}상`, english, emoji, color, background, headline, traits, tags,
     appearance: APPEARANCE[id],
-    images: { male: asset(`characters/male/${id}.png?v=${CHARACTER_IMAGE_REVISION}`), female: asset(`characters/female/${id}.png?v=${CHARACTER_IMAGE_REVISION}`) },
+    images: { male: image('male'), female: image('female') },
+    imageSrcSets: { male: srcSet('male'), female: srcSet('female') },
     copy: { male: `${name}의 분위기를 담은 남자 캐릭터`, female: `${name}의 분위기를 담은 여자 캐릭터` },
     // No validated gender-specific calibration exists. Both profiles intentionally use the same criteria.
     profiles: {

@@ -2,7 +2,7 @@
 
 현재 구성은 **승인된 v5 편집본 25장(12-18 여자 쿼카와 이번 재작업 5장 포함) + v4 유지본 7장**입니다. 기존 인물·동물·배경·조명·옷·머리 모양·구도를 참조해 자연스럽고 매력적인 얼굴을 우선했습니다. 여자 쿼카의 자세·피부 톤·미소 재작업에 이어 남자 여우·토끼·알파카와 여자 토끼·알파카의 승인된 후보를 적용했습니다. 여자 알파카는 머리·목·어깨의 연결을 조정한 14번째 후보입니다.
 
-모든 PNG는 1086×1448이며 도감·상세·결과 카드에서 세로 3:4로 표시합니다. 이미지 경로의 버전 쿼리는 `20261218-16types-v5-r2`, SNS 공유 카드의 버전 쿼리는 `4`입니다. 공유 카드는 현재 이미지 조합으로 다시 만들었으며 메인의 남자 여우와 홈 공유 미리보기도 함께 갱신했습니다. 이 문서의 측정과 화면 검증은 현재 소스의 로컬 프로덕션 빌드 기준이며, 공개 서비스 반영은 GitHub Pages 배포 완료 후 확인합니다.
+원본 PNG는 모두 1086×1448이며 도감·상세·결과 카드에서 세로 3:4로 표시합니다. 웹에서는 원본과 픽셀이 같은 무손실 WebP와 품질 90의 화면용 작은 이미지를 사용합니다. 이미지 경로의 버전 쿼리는 `20261231-webp-q90-v2`, SNS 공유 카드의 버전 쿼리는 `4`입니다. 공유 카드는 현재 이미지 조합으로 다시 만들었으며 메인의 남자 여우와 홈 공유 미리보기도 함께 갱신했습니다. 이 문서의 측정과 화면 검증은 현재 소스의 로컬 프로덕션 빌드 기준이며, 공개 서비스 반영은 GitHub Pages 배포 완료 후 확인합니다.
 
 | 동물상 | 남자 | 여자 |
 |---|---|---|
@@ -60,15 +60,31 @@
 
 `src/tests/portrait-reference.json`은 v4 이미지에서 잰 값이며, v5 이미지로 다시 만들지 않는다. v5는 측정 기준에 맞춰 만든 이미지이므로 기준 계산이나 정확도 근거로 쓰지 않는다.
 
-## 이미지 교체
+## 이미지 경량화 (2026-12-31)
 
-아래 경로의 PNG 파일을 바꾸고 `src/data/animals.ts`의 `CHARACTER_IMAGE_REVISION`을 갱신한 뒤 다시 빌드합니다. 공유 카드에도 같은 이미지가 들어가므로 [공유 카드](sharing.md#sns-공유-카드)를 다시 만들고 `src/lib/share.ts`의 `CARD_REVISION`도 갱신합니다.
+승인된 원본 PNG 32장은 `assets/characters/{male,female}/`에 그대로 보관하고 배포하지 않습니다. `public/characters/`에는 384×512·648×864px 품질 90 WebP와 1086×1448px 무손실 WebP를 제공합니다. 전체 해상도의 WebP는 PNG와 디코딩한 픽셀을 전부 비교해 일치를 확인하며, 원본 해상도 32장의 합계는 74.56MiB에서 47.27MiB로 약 36.6% 줄었습니다. 작은 두 크기는 원본에서 Lanczos3로 축소한 뒤 품질 90으로 인코딩합니다.
 
-```text
-public/characters/{male,female}/{cat,fox,dog,rabbit,snake,owl,alpaca,hamster,leopard,bear,tiger,deer,wolf,quokka,horse,otter}.png
+`CharacterImage`의 `srcset`·`sizes`를 통해 브라우저가 표시 크기와 화면 배율에 맞는 파일을 고릅니다. 결과 이미지 저장은 전체 해상도의 무손실 파일을 사용합니다. 캐릭터 그림과 SNS 공유 JPG의 내용은 바꾸지 않았으며, 공유 카드 버전은 유지했습니다.
+
+첫 화면의 여자 고양이·남자 여우 두 이미지 합계는 기존 4.64MiB에서 PC 1440px·배율 1 기준 0.07MiB(98.6% 감소), 휴대폰 390px·배율 3 기준 0.18MiB(96.1% 감소)로 줄었습니다. 브라우저에서 실제 선택한 파일을 확인한 수치이며 페이지 전체 용량이나 실기기 로딩 시간은 아닙니다. 배포하는 모든 크기 96개를 합하면 51.51MiB이며, 방문자는 필요한 크기만 내려받습니다.
+
+```bash
+npm run setup:characters
 ```
 
-32개 경로에 각각 인물 한 명과 동물 한 마리가 있는 PNG를 제공합니다. `CharacterImage`의 로딩 실패 처리는 유지하며, 이미지가 없으면 동물 이름을 포함한 접근성 레이블·이모지·성별 배지를 표시합니다.
+이 명령은 개발 의존성 `sharp`로 WebP 96개를 생성하고, 원본 픽셀 일치·해상도·전체 크기의 용량 감소를 확인합니다. 파일별 숫자는 Git에서 제외한 `output/character-optimization/asset-report.json`에 기록합니다. 생성된 WebP도 저장소에 포함하며, 일반 빌드에서 매번 변환하지 않습니다.
+
+## 이미지 교체
+
+아래 경로의 PNG 원본을 바꾸고 `npm run setup:characters`를 실행한 뒤 `src/data/animals.ts`의 `CHARACTER_IMAGE_REVISION`을 갱신합니다. 캐릭터 그림을 바꾸면 [공유 카드](sharing.md#sns-공유-카드)도 다시 만들고 `src/lib/share.ts`의 `CARD_REVISION`도 갱신합니다. 원본 그림을 유지한 포맷·크기 최적화만으로는 SNS JPG 재생성이 필요하지 않습니다.
+
+```text
+assets/characters/{male,female}/{cat,fox,dog,rabbit,snake,owl,alpaca,hamster,leopard,bear,tiger,deer,wolf,quokka,horse,otter}.png
+public/characters/{male,female}/{동물}.webp
+public/characters/{male,female}/{동물}-{384,648}.webp
+```
+
+32개 원본에 각각 인물 한 명과 동물 한 마리가 있습니다. `CharacterImage`의 로딩 실패 처리는 유지하며, 이미지가 없으면 동물 이름을 포함한 접근성 레이블·이모지·성별 배지를 표시합니다.
 
 ## 도감 미리보기
 

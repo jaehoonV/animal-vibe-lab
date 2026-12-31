@@ -8,7 +8,7 @@ const root = process.cwd();
 const { module: { ANIMALS } } = await runnerImport(resolve(root, 'src/data/animals.ts'));
 const { module: share } = await runnerImport(resolve(root, 'src/lib/share.ts'));
 const dataUrl = async (path, type) => `data:${type};base64,${(await readFile(resolve(root, path))).toString('base64')}`;
-const portrait = (id, gender) => dataUrl(`public/characters/${gender}/${id}.png`, 'image/png');
+const portrait = (id, gender) => dataUrl(`assets/characters/${gender}/${id}.png`, 'image/png');
 const font = await dataUrl('src/assets/pretendard-variable.woff2', 'font/woff2');
 const out = resolve(root, 'public/share-cards');
 await mkdir(out, { recursive: true });

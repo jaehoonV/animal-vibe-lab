@@ -14,8 +14,8 @@ describe('sixteen animal profiles', () => {
     for (const animal of ANIMALS) {
       expect(animal.traits).toHaveLength(3);
       expect(animal.appearance).toHaveLength(3);
-      expect(animal.images.male).toContain(`/male/${animal.id}.png`);
-      expect(animal.images.female).toContain(`/female/${animal.id}.png`);
+      expect(animal.images.male).toContain(`/male/${animal.id}.webp`);
+      expect(animal.images.female).toContain(`/female/${animal.id}.webp`);
       for (const gender of ['male', 'female'] as const) expect(Object.keys(animal.profiles[gender].target)).toEqual(FEATURE_KEYS);
     }
   });
