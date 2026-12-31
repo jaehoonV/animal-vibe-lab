@@ -112,10 +112,12 @@ export function readGender(model: GenderModel, photo: HTMLCanvasElement, landmar
   });
 }
 
+/** A stuck download is given up, so that the next analysis starts a new one. */
+const DOWNLOAD_LIMIT_MS = 60_000;
 let modelPromise: Promise<GenderModel | null> | null = null;
 /** Null when the file cannot be loaded: the analysis still works and the person chooses. */
 export function loadGenderModel(): Promise<GenderModel | null> {
-  modelPromise ??= fetch(new URL(`${import.meta.env.BASE_URL}models/gender.bin`, document.baseURI)).then(async (response) => {
+  modelPromise ??= fetch(new URL(`${import.meta.env.BASE_URL}models/gender.bin`, document.baseURI), { signal: AbortSignal.timeout(DOWNLOAD_LIMIT_MS) }).then(async (response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return parseGenderModel(await response.arrayBuffer());
   }).catch((error: unknown) => { modelPromise = null; console.warn('Character model unavailable', error); return null; });

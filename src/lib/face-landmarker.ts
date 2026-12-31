@@ -65,13 +65,17 @@ function measureCloseUp(model: FaceLandmarker, photo: HTMLCanvasElement, landmar
   return { ...(readings.length ? averageMeasurements(readings) : whole), roll: whole.roll };
 }
 
+/** How much longer than the face model the small character model may take. */
+const GENDER_WAIT_MS = 4000;
+
 /** `gender` is only a suggestion for the character, and null when the photo is not clear enough. */
 export interface FaceResult { measurements: Measurements; box: Box; gender: Gender | null }
 
 /** Finds and measures every person in the photo, from left to right. */
 export async function analyzeFaces(canvas: HTMLCanvasElement, onReady: () => void, signal: AbortSignal): Promise<{ faces: FaceResult[]; scans: FaceScanData[] }> {
-  // Both files load side by side. Without the second one the person simply chooses the character.
-  const [model, genderModel] = await Promise.all([loadLandmarker(), loadGenderModel()]);
+  // Both files load side by side, but only the face model is worth waiting for.
+  const genderLoading = loadGenderModel();
+  const model = await loadLandmarker();
   signal.throwIfAborted();
   onReady();
   await waitForAnalysisPaint(signal);
@@ -105,6 +109,8 @@ export async function analyzeFaces(canvas: HTMLCanvasElement, onReady: () => voi
     mouth: FaceLandmarker.FACE_LANDMARKS_LIPS,
     mesh: FaceLandmarker.FACE_LANDMARKS_TESSELATION,
   };
+  // A download that hangs must not hold up the result: without this model the person simply chooses the character.
+  const genderModel = await Promise.race([genderLoading, abortableDelay(GENDER_WAIT_MS, signal).then(() => null)]);
   const faces: FaceResult[] = [], scans: FaceScanData[] = [];
   let failure: unknown;
   for (const { landmarks, box } of people) {

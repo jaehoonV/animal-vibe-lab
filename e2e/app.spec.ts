@@ -254,6 +254,15 @@ test('asks for the character when the photo gave no clear answer', async ({ page
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
+test('a stuck character model does not hold up the result', async ({ page }) => {
+  await page.route('**/models/gender.bin', () => {});
+  await upload(page); await analyze(page);
+  const result = page.getByTestId('result-panel');
+  await expect(result.getByTestId('gender-ask')).toContainText('어떤 캐릭터로 보여 드릴까요?');
+  await result.getByRole('radio', { name: '여자', exact: true }).click();
+  await expect(result.locator('.eyebrow')).toContainText('여자 캐릭터');
+});
+
 test('ten small faces are all found', async ({ page }) => {
   await groupImage(page, ['tiger', 'deer', 'wolf', 'quokka', 'horse'].flatMap((id) => [`female/${id}`, `male/${id}`])); await analyze(page);
   await expect(page.locator('.people-picker button')).toHaveCount(10);
