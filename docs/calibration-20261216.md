@@ -283,7 +283,7 @@ target[a,k]   = balancedCenter[k] + 0.75 × previous[a,k] + 0.25 × measured[a,k
 
 ## 재현과 검사
 
-아래 보정 명령은 기준값을 재검토하는 작업 전용입니다. 일반 문구·이미지·문서 수정에는 실행하지 않습니다. 특히 `measure-calibration.mjs`는 64장뿐 아니라 `public/characters`의 코·눈썹 참조값도 기록하므로, 현재 v5 이미지를 둔 채 실행하면 원래의 v4 참조와 달라집니다. 원래 보정 사진·v4 참조 자료·입력 경로를 먼저 확인하고, `src/tests/portrait-reference.json`을 v5 측정값으로 갱신하지 않습니다.
+아래 보정 명령은 기준값을 재검토하는 작업 전용입니다. 일반 문구·이미지·문서 수정에는 실행하지 않습니다. 특히 `measure-calibration.mjs`는 64장뿐 아니라 `assets/characters` PNG 원본의 코·눈썹 참조값도 기록하므로, 현재 v5 이미지를 둔 채 실행하면 원래의 v4 참조와 달라집니다. 원래 보정 사진·v4 참조 자료·입력 경로를 먼저 확인하고, `src/tests/portrait-reference.json`을 v5 측정값으로 갱신하지 않습니다.
 
 ```bash
 npm run calibrate:measure # 위 입력 조건을 갖춘 기준값 재검토 작업에서만 실행

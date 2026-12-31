@@ -17,9 +17,9 @@
 
 ## 경로와 파일
 
-`vite.config.ts`의 `base`는 `/animal-vibe-lab/`입니다. JavaScript·CSS·글꼴·아이콘은 빌드 경로를 사용하고, 인물 PNG는 `import.meta.env.BASE_URL`을 앞에 붙입니다. 모델과 WASM은 `new URL(BASE_URL, document.baseURI)`를 기준으로 읽습니다. 따라서 모델 다운로드 주소가 사이트 루트 `/models/`로 빠지지 않습니다.
+`vite.config.ts`의 `base`는 `/animal-vibe-lab/`입니다. JavaScript·CSS·글꼴·아이콘은 빌드 경로를 사용하고, 인물 WebP는 `import.meta.env.BASE_URL`을 앞에 붙입니다. 모델과 WASM은 `new URL(BASE_URL, document.baseURI)`를 기준으로 읽습니다. 따라서 모델 다운로드 주소가 사이트 루트 `/models/`로 빠지지 않습니다.
 
-캐릭터 32종의 크기별 WebP 96개(원본 크기는 무손실, 작은 크기는 품질 90), 공유 카드 33장, 얼굴 모델, WASM과 라이선스는 `public`에 포함합니다. 캐릭터 PNG 원본은 `assets/characters`에 보관하며 배포하지 않습니다. 원본을 바꾸면 `npm run setup:characters`로 WebP를 먼저 갱신합니다. 가장 큰 개별 파일은 약 15MB로 GitHub의 100MB 제한 이내입니다. `node_modules`, `dist`, 테스트 산출물, `.env`, `.claude/`와 이미지 작업용 `output`은 커밋하지 않습니다. 기준값 보정용 인물 사진 64장은 배포하지 않습니다.
+캐릭터 32종의 크기별 WebP 96개(원본 크기는 무손실, 작은 크기는 품질 90), 공유 카드 33장, 얼굴 모델과 캐릭터 선택 모델, WASM과 라이선스는 `public`에 포함합니다. 캐릭터 PNG 원본은 `assets/characters`에 보관하며 배포하지 않습니다. 원본을 바꾸면 `npm run setup:characters`로 WebP를 먼저 갱신합니다. 가장 큰 개별 파일은 약 15MB로 GitHub의 100MB 제한 이내입니다. `node_modules`, `dist`, 테스트 산출물, `.env`, `.claude/`와 이미지 작업용 `output`은 커밋하지 않습니다. 기준값 보정용 인물 사진 64장은 배포하지 않습니다.
 
 ## 확인
 
@@ -46,7 +46,7 @@ npm run test:browser
 
 ## 페이지 보안 정책
 
-프로덕션 빌드의 홈페이지와 32개 공유 HTML에는 CSP meta와 `referrer=no-referrer`가 포함됩니다. 홈페이지 정책은 로컬 MediaPipe 모델·WASM 실행과 카카오 SDK·공유, 설정한 경우 [익명 측정](metrics.md) 주소를 허용하며 임의의 외부 연결·인라인 JavaScript를 차단합니다. 공유 페이지는 JavaScript를 실행하지 않습니다. 개발 서버에는 프로덕션 CSP를 삽입하지 않아 Vite HMR을 유지합니다.
+프로덕션 빌드의 홈페이지, 개인 결과 공유 페이지 32개, 궁합 공유 페이지 528개에는 CSP meta와 `referrer=no-referrer`가 포함됩니다. 홈페이지 정책은 로컬 MediaPipe 모델·WASM 실행과 카카오 SDK·공유, 설정한 경우 [익명 측정](metrics.md) 주소를 허용하며 임의의 외부 연결·인라인 JavaScript를 차단합니다. 공유 페이지는 JavaScript를 실행하지 않습니다. 이 정책은 MediaPipe가 구글로 보내려는 사용 통계도 막으므로 `connect-src`에 구글 주소를 추가하지 않습니다([설명](security.md#mediapipe-사용-통계-차단)). 개발 서버에는 프로덕션 CSP를 삽입하지 않아 Vite HMR을 유지합니다.
 
 `netlify.toml`의 응답 헤더는 GitHub Pages에 적용되지 않습니다. CSP meta의 `frame-ancestors`도 동작하지 않으므로 이를 추가하지 않았습니다. 대신 앱은 iframe 안에서 사진 업로드·분석 UI를 렌더링하지 않고 사이트를 직접 여는 링크를 표시합니다. 이는 HTTP 프레임 차단 헤더와 동일한 기능이 아니며, 응답 헤더를 제어할 수 있는 호스팅에서는 `frame-ancestors`·`X-Frame-Options` 등을 추가할 수 있습니다.
 

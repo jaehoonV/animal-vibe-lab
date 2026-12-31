@@ -9,7 +9,7 @@
   "jobs": [
     {
       "path": "public/characters/male/cat.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\cat.png",
+      "referenceAtGeneration": "public/characters/male/cat.png",
       "originalReference": "output/character-archive/v1/male/cat.png",
       "age": 27,
       "appearance": [
@@ -21,7 +21,7 @@
     },
     {
       "path": "public/characters/female/fox.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\fox.png",
+      "referenceAtGeneration": "public/characters/female/fox.png",
       "originalReference": "output/character-archive/v1/female/fox.png",
       "age": 28,
       "appearance": [
@@ -33,7 +33,7 @@
     },
     {
       "path": "public/characters/male/dog.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\dog.png",
+      "referenceAtGeneration": "public/characters/male/dog.png",
       "originalReference": "output/character-archive/v1/male/dog.png",
       "age": 26,
       "appearance": [
@@ -45,7 +45,7 @@
     },
     {
       "path": "public/characters/female/dog.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\dog.png",
+      "referenceAtGeneration": "public/characters/female/dog.png",
       "originalReference": "output/character-archive/v1/female/dog.png",
       "age": 26,
       "appearance": [
@@ -57,7 +57,7 @@
     },
     {
       "path": "public/characters/male/rabbit.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\rabbit.png",
+      "referenceAtGeneration": "public/characters/male/rabbit.png",
       "originalReference": "output/character-archive/v1/male/rabbit.png",
       "age": 24,
       "appearance": [
@@ -69,7 +69,7 @@
     },
     {
       "path": "public/characters/female/rabbit.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\rabbit.png",
+      "referenceAtGeneration": "public/characters/female/rabbit.png",
       "originalReference": "output/character-archive/v1/female/rabbit.png",
       "age": 24,
       "appearance": [
@@ -81,7 +81,7 @@
     },
     {
       "path": "public/characters/male/snake.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\snake.png",
+      "referenceAtGeneration": "public/characters/male/snake.png",
       "originalReference": "output/character-archive/v1/male/snake.png",
       "age": 29,
       "appearance": [
@@ -93,7 +93,7 @@
     },
     {
       "path": "public/characters/female/snake.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\snake.png",
+      "referenceAtGeneration": "public/characters/female/snake.png",
       "originalReference": "output/character-archive/v1/female/snake.png",
       "age": 29,
       "appearance": [
@@ -105,7 +105,7 @@
     },
     {
       "path": "public/characters/male/owl.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\owl.png",
+      "referenceAtGeneration": "public/characters/male/owl.png",
       "originalReference": "output/character-archive/v1/male/owl.png",
       "age": 29,
       "appearance": [
@@ -117,7 +117,7 @@
     },
     {
       "path": "public/characters/female/owl.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\owl.png",
+      "referenceAtGeneration": "public/characters/female/owl.png",
       "originalReference": "output/character-archive/v1/female/owl.png",
       "age": 29,
       "appearance": [
@@ -129,7 +129,7 @@
     },
     {
       "path": "public/characters/male/alpaca.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\alpaca.png",
+      "referenceAtGeneration": "public/characters/male/alpaca.png",
       "originalReference": "output/character-archive/v1/male/alpaca.png",
       "age": 27,
       "appearance": [
@@ -141,7 +141,7 @@
     },
     {
       "path": "public/characters/female/alpaca.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\alpaca.png",
+      "referenceAtGeneration": "public/characters/female/alpaca.png",
       "originalReference": "output/character-archive/v1/female/alpaca.png",
       "age": 27,
       "appearance": [
@@ -153,7 +153,7 @@
     },
     {
       "path": "public/characters/male/hamster.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\hamster.png",
+      "referenceAtGeneration": "public/characters/male/hamster.png",
       "originalReference": "output/character-archive/v1/male/hamster.png",
       "age": 25,
       "appearance": [
@@ -165,7 +165,7 @@
     },
     {
       "path": "public/characters/female/hamster.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\hamster.png",
+      "referenceAtGeneration": "public/characters/female/hamster.png",
       "originalReference": "output/character-archive/v1/female/hamster.png",
       "age": 25,
       "appearance": [
@@ -177,7 +177,7 @@
     },
     {
       "path": "public/characters/male/leopard.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\leopard.png",
+      "referenceAtGeneration": "public/characters/male/leopard.png",
       "originalReference": "output/character-archive/v1/male/leopard.png",
       "age": 31,
       "appearance": [
@@ -189,7 +189,7 @@
     },
     {
       "path": "public/characters/female/leopard.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\leopard.png",
+      "referenceAtGeneration": "public/characters/female/leopard.png",
       "originalReference": "output/character-archive/v1/female/leopard.png",
       "age": 31,
       "appearance": [
@@ -201,7 +201,7 @@
     },
     {
       "path": "public/characters/male/bear.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\bear.png",
+      "referenceAtGeneration": "public/characters/male/bear.png",
       "originalReference": "output/character-archive/v1/male/bear.png",
       "age": 30,
       "appearance": [
@@ -213,7 +213,7 @@
     },
     {
       "path": "public/characters/female/bear.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\bear.png",
+      "referenceAtGeneration": "public/characters/female/bear.png",
       "originalReference": "output/character-archive/v1/female/bear.png",
       "age": 30,
       "appearance": [
@@ -225,7 +225,7 @@
     },
     {
       "path": "public/characters/male/tiger.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\tiger.png",
+      "referenceAtGeneration": "public/characters/male/tiger.png",
       "originalReference": "output/character-archive/v1/male/tiger.png",
       "age": 30,
       "appearance": [
@@ -237,7 +237,7 @@
     },
     {
       "path": "public/characters/female/tiger.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\tiger.png",
+      "referenceAtGeneration": "public/characters/female/tiger.png",
       "originalReference": "output/character-archive/v1/female/tiger.png",
       "age": 30,
       "appearance": [
@@ -249,7 +249,7 @@
     },
     {
       "path": "public/characters/male/deer.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\deer.png",
+      "referenceAtGeneration": "public/characters/male/deer.png",
       "originalReference": "output/character-archive/v1/male/deer.png",
       "age": 26,
       "appearance": [
@@ -261,7 +261,7 @@
     },
     {
       "path": "public/characters/female/deer.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\deer.png",
+      "referenceAtGeneration": "public/characters/female/deer.png",
       "originalReference": "output/character-archive/v1/female/deer.png",
       "age": 26,
       "appearance": [
@@ -273,7 +273,7 @@
     },
     {
       "path": "public/characters/male/wolf.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\wolf.png",
+      "referenceAtGeneration": "public/characters/male/wolf.png",
       "originalReference": "output/character-archive/v1/male/wolf.png",
       "age": 29,
       "appearance": [
@@ -285,7 +285,7 @@
     },
     {
       "path": "public/characters/female/wolf.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\wolf.png",
+      "referenceAtGeneration": "public/characters/female/wolf.png",
       "originalReference": "output/character-archive/v1/female/wolf.png",
       "age": 29,
       "appearance": [
@@ -297,7 +297,7 @@
     },
     {
       "path": "public/characters/male/quokka.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\male\\quokka.png",
+      "referenceAtGeneration": "public/characters/male/quokka.png",
       "originalReference": "output/character-archive/v1/male/quokka.png",
       "age": 27,
       "appearance": [
@@ -309,7 +309,7 @@
     },
     {
       "path": "public/characters/female/quokka.png",
-      "referenceAtGeneration": "C:\\jaehoonV\\workspace\\animal-vibe-lab\\public\\characters\\female\\quokka.png",
+      "referenceAtGeneration": "public/characters/female/quokka.png",
       "originalReference": "output/character-archive/v1/female/quokka.png",
       "age": 27,
       "appearance": [
