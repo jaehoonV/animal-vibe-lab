@@ -1,4 +1,4 @@
-import { FROM_SHARE, SITE_URL } from './share';
+import { FROM_SHARE, SITE_URL, type VisitSource } from './share';
 
 /**
  * KakaoTalk has no plain share URL: its official SDK needs a JavaScript key (public by design, limited to registered domains).
@@ -26,11 +26,11 @@ function loadSdk(key: string): Promise<KakaoSdk> {
   return sdk;
 }
 
-export interface KakaoCard { title: string; description: string; url: string; cardPath: string }
-export const kakaoFeed = ({ title, description, url, cardPath }: KakaoCard) => {
+export interface KakaoCard { title: string; description: string; url: string; cardPath: string; from?: VisitSource; start?: string }
+export const kakaoFeed = ({ title, description, url, cardPath, from = FROM_SHARE, start = '나도 동물상 찾기' }: KakaoCard) => {
   const link = { mobileWebUrl: url, webUrl: url };
-  const start = `${SITE_URL}?from=${FROM_SHARE}#test`;
-  const home = { mobileWebUrl: start, webUrl: start };
-  return { objectType: 'feed', content: { title, description, imageUrl: SITE_URL + cardPath, imageWidth: 1200, imageHeight: 630, link }, buttons: [{ title: '나도 동물상 찾기', link: home }] };
+  const test = `${SITE_URL}?from=${from}#test`;
+  const home = { mobileWebUrl: test, webUrl: test };
+  return { objectType: 'feed', content: { title, description, imageUrl: SITE_URL + cardPath, imageWidth: 1200, imageHeight: 630, link }, buttons: [{ title: start, link: home }] };
 };
 export async function shareToKakao(card: KakaoCard, key = KAKAO_KEY): Promise<void> { (await loadSdk(key)).Share.sendDefault(kakaoFeed(card)); }

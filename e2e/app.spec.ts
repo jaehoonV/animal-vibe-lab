@@ -167,6 +167,72 @@ test('every person in a group photo gets their own result, gender and image', as
   expect(pageErrors).toEqual([]);
 });
 
+test('two people can see and share their match, and go back to single results', async ({ page, context, baseURL }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const pageErrors: string[] = []; page.on('pageerror', (error) => pageErrors.push(error.message));
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await groupImage(page, ['female/tiger', 'male/deer']); await analyze(page);
+  const result = page.getByTestId('result-panel'), match = page.getByTestId('match-result'), people = result.locator('.people-picker button');
+  await expect(people).toHaveCount(2);
+  await people.nth(1).click();
+  await result.getByRole('button', { name: '두 사람의 궁합 보기' }).click();
+  await expect(match).toBeVisible();
+  // Everyone starts with the gender chosen before the analysis; each person can be changed right here.
+  const portraits = (gender: string) => match.locator('figure').getByRole('img', { name: new RegExp(`${gender} 캐릭터`) });
+  await expect(portraits('여자')).toHaveCount(2);
+  const choice = (person: number, gender: string) => match.getByRole('radiogroup', { name: `${person}번 캐릭터 성별` }).getByRole('radio', { name: gender, exact: true });
+  await choice(1, '남자').click(); await expect(portraits('남자')).toHaveCount(1);
+  await expect(match.locator('figure').first().getByRole('img', { name: /남자 캐릭터/ })).toBeVisible();
+  await choice(1, '여자').click(); await choice(2, '남자').click();
+  await expect(match.locator('figure').first().getByRole('img', { name: /여자 캐릭터/ })).toBeVisible();
+  await expect(result.locator('.result-grid')).toHaveCount(0);
+  for (const i of [0, 1]) {
+    await expect(people.nth(i)).toHaveAttribute('aria-pressed', 'true');
+    const animal = (await people.nth(i).locator('strong').innerText()).split(' ').at(-1)!;
+    await expect(match.locator('figure').nth(i)).toContainText(animal);
+    await expect(match.locator('.match-copy h3')).toContainText(animal);
+  }
+  await expect(match.locator('figure').nth(1).getByRole('img', { name: /남자 캐릭터/ })).toBeVisible();
+  const score = (await match.locator('.match-score strong').innerText()).replace(/\s/g, '');
+  expect(score).toMatch(/^\d{2}점$/);
+  const card = match.locator('.share-result>img');
+  await expect.poll(() => card.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1200);
+  await match.getByRole('button', { name: '링크 복사' }).click();
+  await expect(match.getByRole('status')).toContainText('링크를 복사했어요');
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  expect(url).toMatch(new RegExp(`^${baseURL}match/[a-z]+-(fe)?male-[a-z]+-(fe)?male/$`));
+  await page.evaluate(() => document.fonts.ready);
+  await result.screenshot({ path: 'test-results/match-desktop.png' });
+  for (const width of [390, 320]) { await page.setViewportSize({ width, height: 844 }); expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width); await result.screenshot({ path: `test-results/match-mobile-${width}.png` }); }
+  await result.getByRole('button', { name: '한 명씩 결과 보기' }).click();
+  await expect(match).toHaveCount(0);
+  await expect(result.locator('.result-copy h3')).toContainText('2번 얼굴상은');
+  await expect(result.locator('.eyebrow')).toContainText('남자 캐릭터');
+  await page.goto(url);
+  await expect(page.getByRole('heading')).toContainText(`궁합 ${score}!`);
+  await expect.poll(() => page.locator('main img').evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(1200);
+  await page.getByRole('link', { name: '우리 궁합도 보기' }).click();
+  await expect(page.locator('.upload-panel')).toBeVisible();
+  expect(pageErrors).toEqual([]);
+});
+
+test('any two people in a bigger group can be matched, and one person sees only a hint', async ({ page }) => {
+  await genderGroup(page).getByRole('radio', { name: '여자', exact: true }).click();
+  await groupImage(page, ['female/tiger', 'male/deer', 'female/wolf']); await analyze(page);
+  const result = page.getByTestId('result-panel'), people = result.locator('.people-picker button');
+  await expect(people).toHaveCount(3);
+  await result.getByRole('button', { name: '두 사람 골라 궁합 보기' }).click();
+  const numbers = () => result.locator('.match-hero figcaption small').allInnerTexts();
+  expect(await numbers()).toEqual(['1번', '2번']);
+  await people.nth(2).click(); expect(await numbers()).toEqual(['2번', '3번']);
+  await people.nth(2).click(); expect(await numbers()).toEqual(['2번', '3번']);
+  await expect(people.first()).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: '다른 사진으로 다시하기' }).click();
+  await upload(page); await analyze(page);
+  await expect(result.locator('.match-hint')).toContainText('궁합도 볼 수 있어요');
+  await expect(result.getByRole('button', { name: /궁합 보기/ })).toHaveCount(0);
+});
+
 test('ten small faces are all found', async ({ page }) => {
   await genderGroup(page).getByRole('radio', { name: '남자', exact: true }).click();
   await groupImage(page, ['tiger', 'deer', 'wolf', 'quokka', 'horse'].flatMap((id) => [`female/${id}`, `male/${id}`])); await analyze(page);
@@ -545,7 +611,7 @@ test('animal marquee loops without a gap, pauses on hover and stays still for re
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('.animal-ticker').screenshot({ path: 'test-results/ticker-mobile.png' });
   await page.locator('.faq summary').click();
-  await expect(page.locator('.faq li')).toHaveCount(6);
+  await expect(page.locator('.faq li')).toHaveCount(7);
   await page.locator('.faq').screenshot({ path: 'test-results/faq-mobile.png' });
 });
 

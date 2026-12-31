@@ -62,6 +62,24 @@ test('counts a shared visit, an analysis and a share with fixed names only', asy
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
 });
 
+test('counts looking at a match, sharing it and coming from it', async ({ page }) => {
+  const counted = await serve(page);
+  await page.goto(`${SITE}match/cat-female-dog-male/`);
+  await page.getByRole('link', { name: '우리 궁합도 보기' }).click();
+  await expect.poll(() => names(counted).sort()).toEqual(['/', 'visit-from-match']);
+  const base64 = await page.evaluate(async () => {
+    const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 600;
+    for (const [i, person] of ['female/tiger', 'male/deer'].entries()) { const image = new Image(); image.src = `./characters/${person}.webp`; await image.decode(); canvas.getContext('2d')!.drawImage(image, i * 450, 0, 450, 600); }
+    return canvas.toDataURL('image/png').split(',')[1];
+  });
+  await page.locator('.upload-panel').getByRole('radio', { name: '여자', exact: true }).click();
+  await page.locator('#photo-upload').setInputFiles({ name: 'two.png', mimeType: 'image/png', buffer: Buffer.from(base64, 'base64') });
+  await page.getByRole('button', { name: '내 동물상 분석하기' }).click();
+  await page.getByRole('button', { name: '두 사람의 궁합 보기' }).click();
+  await page.getByTestId('match-result').getByRole('button', { name: '링크 복사' }).click();
+  await expect.poll(() => names(counted).sort()).toEqual(['/', 'analysis-complete', 'match-share', 'match-view', 'visit-from-match']);
+});
+
 test('a blocked counter does not disturb the analysis', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));

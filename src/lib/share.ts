@@ -1,15 +1,19 @@
-import type { Animal, Gender } from '../data/animals';
+import { ANIMAL_IDS, type Animal, type Gender } from '../data/animals';
+import { matchAnimals } from '../data/matches';
 import { securityMeta } from './security';
 
 /** Social crawlers need absolute URLs and do not run JavaScript, so the deployed address is fixed here. */
 export const SITE_URL = 'https://jaehoonv.github.io/animal-vibe-lab/';
 /** Marks visits that start from a shared result. It says nothing about who shared it or which result it was. */
 export const FROM_SHARE = 'share';
+export const FROM_MATCH = 'match';
+export type VisitSource = typeof FROM_SHARE | typeof FROM_MATCH;
 export const SHARE_GENDERS: readonly Gender[] = ['female', 'male'];
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 630;
 /** Bump after regenerating the cards: social apps cache preview images by URL. */
 const CARD_REVISION = '4';
+const MATCH_CARD_REVISION = '1';
 
 export const shareSlug = (animal: Pick<Animal, 'id'>, gender: Gender): string => `${animal.id}-${gender}`;
 export const sharePagePath = (animal: Pick<Animal, 'id'>, gender: Gender): string => `share/${shareSlug(animal, gender)}/`;
@@ -48,11 +52,9 @@ export const homeMeta = (): string => socialMeta({
   imageAlt: '나는 어떤 동물상일까? ANIMAL VIBE LAB',
 });
 
+interface StaticPage { path: string; card: string; cardAlt: string; title: string; description: string; line: string; background: string; from: VisitSource; start: string }
 /** A small static page per result: crawlers read its card, people see the result and a link to the test. */
-export function renderSharePage(animal: Animal, gender: Gender): string {
-  const title = shareTitle(animal);
-  const description = `${animal.headline} · 사진 한 장으로 나의 동물상도 찾아보세요.`;
-  const card = shareCardPath(shareSlug(animal, gender));
+function renderPage({ path, card, cardAlt, title, description, line, background, from, start }: StaticPage): string {
   const e = escapeHtml;
   return `<!doctype html>
 <html lang="ko">
@@ -61,14 +63,14 @@ export function renderSharePage(animal: Animal, gender: Gender): string {
     ${securityMeta(true)}
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="${e(animal.background)}" />
+    <meta name="theme-color" content="${e(background)}" />
     <meta name="description" content="${e(description)}" />
-    ${socialMeta({ title, description, url: SITE_URL + sharePagePath(animal, gender), image: SITE_URL + card, imageAlt: `${title} ${animal.headline}` })}
+    ${socialMeta({ title, description, url: SITE_URL + path, image: SITE_URL + card, imageAlt: `${title} ${line}` })}
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
     <title>${e(title)} · ANIMAL VIBE LAB</title>
     <style>
       *{box-sizing:border-box}
-      body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:${e(animal.background)};color:#2d2933;font-family:Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;word-break:keep-all}
+      body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:${e(background)};color:#2d2933;font-family:Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;word-break:keep-all}
       main{width:min(640px,100%)}
       img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 18px 50px #3a274526}
       h1{margin:28px 0 6px;font-size:28px;line-height:1.35}
@@ -79,14 +81,48 @@ export function renderSharePage(animal: Animal, gender: Gender): string {
   </head>
   <body>
     <main>
-      <img src="../../${e(card)}" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" alt="${e(`${animal.name} 결과 카드`)}" />
+      <img src="../../${e(card)}" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" alt="${e(cardAlt)}" />
       <h1>${e(title)}</h1>
-      <p>${e(animal.headline)}</p>
-      <a href="../../?from=${FROM_SHARE}#test">나도 동물상 찾기</a>
+      <p>${e(line)}</p>
+      <a href="../../?from=${from}#test">${e(start)}</a>
     </main>
   </body>
 </html>
 `;
+}
+
+export const renderSharePage = (animal: Animal, gender: Gender): string => renderPage({
+  path: sharePagePath(animal, gender), card: shareCardPath(shareSlug(animal, gender)), cardAlt: `${animal.name} 결과 카드`,
+  title: shareTitle(animal), description: `${animal.headline} · 사진 한 장으로 나의 동물상도 찾아보세요.`, line: animal.headline,
+  background: animal.background, from: FROM_SHARE, start: '나도 동물상 찾기',
+});
+
+/** One of the 32 characters. Two of them make a match, always written in the same order so that each pair has one page. */
+export interface Character { animal: Animal; gender: Gender }
+export const orderPair = (pair: readonly [Character, Character]): [Character, Character] => {
+  const rank = ({ animal, gender }: Character) => ANIMAL_IDS.indexOf(animal.id) * 2 + SHARE_GENDERS.indexOf(gender);
+  return rank(pair[0]) <= rank(pair[1]) ? [pair[0], pair[1]] : [pair[1], pair[0]];
+};
+export function allPairs(animals: readonly Animal[]): [Character, Character][] {
+  const characters = animals.flatMap((animal) => SHARE_GENDERS.map((gender) => ({ animal, gender })));
+  return characters.flatMap((first, index) => characters.slice(index).map((second): [Character, Character] => orderPair([first, second])));
+}
+export const matchSlug = (pair: readonly [Character, Character]): string => orderPair(pair).map(({ animal, gender }) => shareSlug(animal, gender)).join('-');
+export const matchPagePath = (pair: readonly [Character, Character]): string => `match/${matchSlug(pair)}/`;
+export const matchCardPath = (pair: readonly [Character, Character]): string => `match-cards/${matchSlug(pair)}.jpg?v=${MATCH_CARD_REVISION}`;
+export const matchTitle = (pair: readonly [Character, Character]): string => {
+  const [a, b] = orderPair(pair);
+  return `${a.animal.name} × ${b.animal.name} 궁합 ${matchAnimals(a.animal.id, b.animal.id).score}점!`;
+};
+export const matchText = (pair: readonly [Character, Character]): string => `${matchTitle(pair)} 너희 둘은 몇 점일까?`;
+export function renderMatchPage(pair: readonly [Character, Character]): string {
+  const [a, b] = orderPair(pair);
+  const { title: line } = matchAnimals(a.animal.id, b.animal.id);
+  return renderPage({
+    path: matchPagePath(pair), card: matchCardPath(pair), cardAlt: `${a.animal.name}과 ${b.animal.name} 궁합 카드`,
+    title: matchTitle(pair), description: `${line} · 둘이 함께 나온 사진으로 동물상 궁합을 확인해 보세요.`, line,
+    background: '#f1eaf9', from: FROM_MATCH, start: '우리 궁합도 보기',
+  });
 }
 
 export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed';

@@ -8,8 +8,11 @@
 |---|---|
 | `/` | 홈페이지를 열 때 |
 | `visit-from-share` | 공유 페이지나 카카오톡 카드의 **나도 동물상 찾기**로 들어왔을 때 |
+| `visit-from-match` | 궁합 공유 페이지나 카카오톡 카드의 **우리 궁합도 보기**로 들어왔을 때 |
 | `analysis-complete` | 분석 결과가 나왔을 때 |
 | `share-click` | 결과의 카카오톡·페이스북·스레드·X·링크 복사·더보기를 누를 때 |
+| `match-view` | 궁합 보기를 누를 때 |
+| `match-share` | 궁합 결과의 공유 버튼을 누를 때 |
 
 GoatCounter는 같은 방문자의 같은 이름을 약 8시간 동안 한 번만 셉니다. 그래서 각 숫자는 누른 횟수보다 사람 수에 가깝습니다. 같은 통신망에서 같은 브라우저를 쓰는 사람은 한 명으로 합쳐질 수 있습니다.
 
@@ -17,7 +20,7 @@ GoatCounter는 같은 방문자의 같은 이름을 약 8시간 동안 한 번�
 
 ## 보내지 않는 것
 
-- 사진, 얼굴 측정값, 동물상, 성별, 페이지 주소, 이전 페이지 주소는 보내지 않습니다. 위 네 이름과 캐시 방지용 임의 문자만 보냅니다.
+- 사진, 얼굴 측정값, 동물상, 성별, 페이지 주소, 이전 페이지 주소는 보내지 않습니다. 위 이름과 캐시 방지용 임의 문자만 보냅니다.
 - 쿠키와 브라우저 저장소를 쓰지 않습니다. GoatCounter 스크립트도 불러오지 않습니다.
 - 요청을 받는 GoatCounter는 접속 IP와 브라우저 정보를 볼 수 있습니다. [GoatCounter 설명](https://www.goatcounter.com/help/privacy)에 따르면 IP와 전체 User-Agent는 저장하지 않고 브라우저 종류·운영체제·지역 같은 집계를 남깁니다.
 - 추적 거부(Do Not Track, Global Privacy Control)를 켠 사람, 자동화 브라우저, 로컬 주소, 카카오톡에서 저장하려고 넘어온 화면은 세지 않습니다.
@@ -39,5 +42,14 @@ GoatCounter는 같은 방문자의 같은 이름을 약 8시간 동안 한 번�
 | 분석 완료율 | `analysis-complete` ÷ `/` | 50% 이상 | 30% 미만 |
 | 공유 클릭률 | `share-click` ÷ `analysis-complete` | 15% 이상 | 5% 미만 |
 | 완료자 100명당 공유 유입 | `visit-from-share` ÷ `analysis-complete` × 100 | 30명 이상 | 10명 미만 |
+
+궁합이 공유에 도움이 되는지는 아래처럼 비교합니다. 궁합은 두 명 이상 나온 사진에서만 볼 수 있으므로 `match-view`가 작게 나오는 것은 자연스럽습니다.
+
+| 비교 | 개인 결과 | 궁합 |
+|---|---|---|
+| 공유 클릭률 | `share-click` ÷ `analysis-complete` | `match-share` ÷ `match-view` |
+| 공유 클릭 1명당 유입 | `visit-from-share` ÷ `share-click` | `visit-from-match` ÷ `match-share` |
+
+전체 공유 유입은 `visit-from-share`와 `visit-from-match`를 더해서 봅니다.
 
 코드는 `src/lib/metrics.ts`, 검사는 `src/tests/metrics.test.ts`와 `e2e/metrics.spec.ts`에 있습니다.
